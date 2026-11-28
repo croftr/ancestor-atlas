@@ -402,7 +402,7 @@ every stop narrated. Rob chose to polish next. Backlog, roughly in his order of 
   Anzick, Iwo Eleru, Kennewick Man, Linear Pottery, Yangshao/Jōmon, Yamnaya, Shum Laka, Corded Ware, Harappa, Bell
   Beaker, Andronovo and Teouma Lapita (`dna: "y"` and `paleo: true` on for the tour). Notes, synopsis and closing
   written by Claude (Rob to check against the book); notes and synopsis in the author voice
-  (`ELEVENLABS_AUTHOR_VOICE_ID`), title and closing in the usual one. Music "Passage Of Time" (Scott Buckley, CC BY
+  (`ELEVENLABS_AUTHOR_VOICE_ID`), title and closing in the usual one. Music "Aurora" (Scott Buckley, CC BY
   4.0) under its own key. Details in docs/book-tours.md.
 
 ## Ice Age geography, climate strip, routes, contemporaries (added 15 Oct 2026)

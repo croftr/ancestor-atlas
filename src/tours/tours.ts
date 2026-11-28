@@ -922,7 +922,7 @@ export const TOURS: Tour[] = [
     paleo: true,
     // Book stops (with a note) and the atlas's own cards, mixed in date order. Notes drafted from the book's
     // published summaries and the evidence it discusses (docs/book-tours.md); Rob checks each against the book.
-    music: { src: "music/tours/who-we-are-v1.mp3", credit: "Music: \"Passage Of Time\" by Scott Buckley (scottbuckley.com.au), CC BY 4.0" },
+    music: { src: "music/tours/who-we-are-v2.mp3", credit: "Music: Aurora by Scott Buckley (scottbuckley.com.au), CC BY 4.0" },
     announcement: { src: "narration/tours/who-we-are-v1.mp3", credit: "AI-generated narration (ElevenLabs)", text_hash: "1fcaf17836" },
     closingNarration: { src: "narration/tours/who-we-are-closing-v1.mp3", credit: "AI-generated narration (ElevenLabs)", text_hash: "6b574acd6f" },
     synopsisNarration: { src: "narration/books/who-we-are/synopsis-v1.mp3", credit: "AI-generated narration (ElevenLabs)", text_hash: "7d054f1933" },

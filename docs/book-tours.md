@@ -394,7 +394,7 @@ own AADR dataset) unfold across the globe.
 - **Pictures:** 46 Commons photos (free licences) in `public/images/books/who-we-are/<stop n>-<k>.webp`, none
   repeating the cards' own pictures. Cover from Rob (`public/images/books/who-we-are.webp`, credited to Oxford
   University Press).
-- **Music:** "Passage Of Time" (Scott Buckley, CC BY 4.0), under its own key `music/tours/who-we-are-v1.mp3`.
+- **Music:** "Aurora" (Scott Buckley, CC BY 4.0, 8:18), under its own key `music/tours/who-we-are-v2.mp3`.
 - **Notes are drafts** written from the book's published summaries and chapters: Rob checks each against the book
   and adds chapters. Points to check in particular: how much weight Reich gives Iwo Eleru alongside Mota and
   southern African foragers in Chapter 9, whether he discusses Cheddar Man by name alongside the Villabruna cluster
