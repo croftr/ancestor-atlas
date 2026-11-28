@@ -360,3 +360,45 @@ Iron Age Scythia. Turns `dna: "y"` on for the tour so viewers can watch the anci
   Ware (stop 19) and Volga–Don steppe horse (stop 23) notes, and how much weight Anthony gives Bell Beaker (stop 21)
   versus Danube Yamnaya and Corded Ware for the spread of Celtic and Italic.
 
+## Fifth book: *Who We Are and How We Got Here* (David Reich, 2018)
+
+Built 28 Nov 2026 (tour id `who-we-are`). *Who We Are and How We Got Here: Ancient DNA and the New Science of the
+Human Past*, Oxford University Press / Pantheon Books, 2018. Uses the atlas's existing items across all five
+categories (`species`, `culture`, `civilization`, `city`, `event`), with both `dna: "y"` and `paleo: true` switched
+on for the tour so viewers can watch Ice Age coastlines, land bridges and the ancient DNA layer (built from Reich's
+own AADR dataset) unfold across the globe.
+
+- **38 stops, 23 book stops and 15 cards**, oldest first, covering the book's three parts across every inhabited
+  continent: the oldest human DNA at Sima de los Huesos (`neanderthal@1`), the whole-genome mosaic versus
+  Mitochondrial Eve at Jebel Irhoud (`homo-sapiens@1`, `modern-humans-emerge`), the discovery of the Denisovans
+  and super-archaic admixture at Denisova Cave (`denisovan@1`), Denisovan DNA in Sahul and Oceania
+  (`sahul-seafaring`), Neanderthal interbreeding and X-chromosome Neanderthal deserts from Vindija Cave
+  (`archaic-human-admixture@1`), the recombination stopwatch at Ust'-Ishim and recent hybrid ancestry at Peștera cu
+  Oase (`homo-sapiens@9`), the early East Asian branch at Tianyuan Cave (`homo-sapiens@10`), Sunghir, Mal'ta and the
+  Ancient North Eurasian ghost population (`gravettian@1`), Beringia and Amazonia's "Population Y"
+  (`peopling-of-the-americas`), Europe's post-glacial Villabruna/Cheddar Man turnover (`homo-sapiens@34`), the
+  petrous-bone breakthrough, Natufians and Basal Eurasians (`natufian@1`), the Anzick Clovis genome (`clovis@4`),
+  Iwo Eleru and Africa's deep hunter-gatherer structure (`homo-sapiens@32`), Kennewick Man and Indigenous
+  engagement (`homo-sapiens@42`), the Anatolian farmer expansion into Europe (`linear-pottery` at `bylany`), China's
+  Yellow and Yangtze farming heartlands and Jōmon isolation (`yangshao@2`), the Yamnaya steppe migration
+  (`yamnaya` at `lopatino`), Shum Laka and the Bantu and pastoralist remaking of Africa (`bantu-farmers@1`), the
+  75% steppe turnover in Corded Ware (`corded-ware` at `esperstedt`), the Indus Valley and Ancestral South Indians
+  (`harappa`), the 90% Bell Beaker replacement in Stonehenge Britain and Bronze Age Y-chromosome inequality in
+  Iberia (`bell-beaker` at `amesbury`), Andronovo steppe migrations, Ancestral North Indians and caste endogamy
+  (`andronovo` at `kytmanovo`), and the first Lapita voyagers at Teouma in Vanuatu (`lapita@2`). Cards (all already
+  narrated): Emergence of anatomically modern humans, Denisovans, Archaic admixture with Neanderthals and
+  Denisovans, Gravettian, Peopling of the Americas, Natufian, Clovis, Linear Pottery (LBK), Yamnaya culture, Early
+  Bantu-speaking farmers, Corded Ware culture, Harappa, Bell Beaker culture, Andronovo culture, and Lapita culture.
+- **Voices:** title and closing line in the main narrator voice (`ELEVENLABS_VOICE_ID`); synopsis and all 23 notes
+  in the author voice (`ELEVENLABS_AUTHOR_VOICE_ID`). All 15 cards already had narration.
+- **Pictures:** 46 Commons photos (free licences) in `public/images/books/who-we-are/<stop n>-<k>.webp`, none
+  repeating the cards' own pictures. Cover from Rob (`public/images/books/who-we-are.webp`, credited to Oxford
+  University Press).
+- **Music:** "Passage Of Time" (Scott Buckley, CC BY 4.0), under its own key `music/tours/who-we-are-v1.mp3`.
+- **Notes are drafts** written from the book's published summaries and chapters: Rob checks each against the book
+  and adds chapters. Points to check in particular: how much weight Reich gives Iwo Eleru alongside Mota and
+  southern African foragers in Chapter 9, whether he discusses Cheddar Man by name alongside the Villabruna cluster
+  in Chapter 5, and the exact phrasing around "Population Y" in Chapter 7 and Yellow/Yangtze farming ghost
+  populations in Chapter 8.
+
+
