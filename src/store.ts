@@ -32,6 +32,7 @@ function loadBasemap(): string {
 }
 
 const PALEO_KEY = "history-globe.paleo";
+const GEOGRAPHY_KEY = "history-globe.geography";
 const ROUTES_KEY = "history-globe.routes";
 const GENE_FLOW_KEY = "history-globe.gene-flow";
 const DNA_KEY = "history-globe.dna";
@@ -103,6 +104,8 @@ interface AppState {
   basemap: string;
   /** Draw the coastlines and ice sheets of the time (map/paleo.ts). */
   paleo: boolean;
+  /** Draw shaded relief, rivers, natural lakes and zoom-in geography labels (map/geography.ts). */
+  geography: boolean;
   /** Draw the migration routes (routes/routes.ts). */
   routes: boolean;
   /** Draw interbreeding between human species (geneflow/geneflow.ts). */
@@ -240,6 +243,7 @@ interface AppState {
   setPlaying(p: boolean): void;
   setBasemap(name: string): void;
   setPaleo(on: boolean): void;
+  setGeography(on: boolean): void;
   setRoutes(on: boolean): void;
   setGeneFlow(on: boolean): void;
   setDna(on: boolean): void;
@@ -283,6 +287,7 @@ export const useStore = create<AppState>((set, get) => ({
   playing: false,
   basemap: loadBasemap(),
   paleo: loadOn(PALEO_KEY),
+  geography: loadOn(GEOGRAPHY_KEY),
   routes: loadOn(ROUTES_KEY),
   geneFlow: loadOn(GENE_FLOW_KEY),
   dna: loadOn(DNA_KEY),
@@ -526,6 +531,10 @@ export const useStore = create<AppState>((set, get) => ({
   setPaleo: (on) => {
     saveOn(PALEO_KEY, on);
     set({ paleo: on });
+  },
+  setGeography: (on) => {
+    saveOn(GEOGRAPHY_KEY, on);
+    set({ geography: on });
   },
   setRoutes: (on) => {
     saveOn(ROUTES_KEY, on);

@@ -1,0 +1,1317 @@
+# Curated physical geography & cartographic labels for the globe (built by scripts/geography.ts).
+#
+# Geometry for rivers and natural lakes comes from Natural Earth 1:10m (public domain), matched explicitly
+# by `rivernums` / `ne_names` so artificial reservoirs and ambiguous segments are never imported.
+#
+# Time bounds use astronomical years (1 CE = 1, 1 BCE = 0; e.g. -10000 ≈ 10,001 BCE).
+# Optional paleo conditions (evaluated against the active snapshot when Coastlines & Ice Sheets are on):
+#   min_sea_level  Hide when sea level is below this many metres (e.g. shallow seas that dried out)
+#   max_sea_level  Show ONLY when paleo is on AND sea level is at or below this many metres (exposed shelves / ice sheets)
+#   requires_ice   Show ONLY when paleo is on AND the active snapshot carries grounded ice (0–80 ka Gowan)
+#
+# Tiers control progressive zoom reveal (labels stay invisible at default globe/tour zoom 1.6–2.4):
+#   tier 1: major oceans, seas, mountain belts, rifts, great ancient rivers & Ice Age landmarks (z >= 2.8)
+#   tier 2: regional seas, straits, major rivers, natural lakes, plateaus & basins (z >= 3.8)
+#   tier 3: secondary historically important rivers, straits & landforms (z >= 5.0)
+
+rivers:
+  # --- Ancient major river corridors (broadly stable basins well before the Holocene) ---
+  - id: nile
+    name: Nile
+    rivernums: [4, 19, 20, 16, 17, 14, 9, 5, 73, 85, 67]
+    tier: 1
+    start_year: -800000
+    end_year: 1
+    note: Modern trans-Saharan Nile connected to Ethiopian/East African headwaters by the Mid-Pleistocene (~0.8 Ma).
+  - id: euphrates
+    name: Euphrates
+    rivernums: [62, 69, 65, 94]
+    tier: 1
+    start_year: -5000000
+    end_year: 1
+    note: Mesopotamian foreland drainage established since the Late Miocene (extended across the dry Persian Gulf during glacial lowstands).
+  - id: tigris
+    name: Tigris
+    rivernums: [135, 120]
+    tier: 1
+    start_year: -5000000
+    end_year: 1
+    note: Zagros–Mesopotamian foreland drainage established since the Late Miocene.
+  - id: indus
+    name: Indus
+    rivernums: [56, 63]
+    tier: 1
+    start_year: -5000000
+    end_year: 1
+    note: Himalayan foreland drainage active since the Miocene.
+  - id: ganges
+    name: Ganges
+    rivernums: [55, 307]
+    tier: 1
+    start_year: -5000000
+    end_year: 1
+    note: Himalayan foreland drainage active since the Miocene.
+  - id: brahmaputra
+    name: Brahmaputra
+    rivernums: [51, 47, 42, 31]
+    tier: 2
+    start_year: -5000000
+    end_year: 1
+    note: Yarlung Tsangpo–Brahmaputra Himalayan drainage established since the Miocene.
+  - id: yangtze
+    name: Yangtze
+    rivernums: [1, 18, 15, 13, 11]
+    tier: 1
+    start_year: -1200000
+    end_year: 1
+    note: East-flowing course through the Three Gorges established by at least the Early–Mid Pleistocene.
+  - id: mekong
+    name: Mekong
+    rivernums: [46, 40, 35]
+    tier: 2
+    start_year: -5000000
+    end_year: 1
+    note: Structural Tibetan–Indochina valley active since the Miocene.
+  - id: irrawaddy
+    name: Irrawaddy
+    rivernums: [138]
+    tier: 2
+    start_year: -5000000
+    end_year: 1
+    note: Structural Myanmar forearc/backarc basin since the Miocene.
+  - id: salween
+    name: Salween
+    rivernums: [153, 146, 134]
+    tier: 3
+    start_year: -5000000
+    end_year: 1
+    note: Deep structural gorge along the eastern Tibetan margin since the Miocene.
+  - id: danube
+    name: Danube
+    rivernums: [25, 38, 48, 49, 50]
+    tier: 1
+    start_year: -4000000
+    end_year: 1
+    note: Lower Danube breached the Iron Gates after Lake Pannon drained in the Pliocene (~4–5 Ma).
+  - id: amazon
+    name: Amazon
+    rivernums: [2, 10, 78, 91]
+    tier: 1
+    start_year: -5000000
+    end_year: 1
+    note: Transcontinental east-flowing Amazon established in the Late Miocene–Pliocene (~9–4.5 Ma).
+  - id: congo
+    name: Congo
+    rivernums: [45, 43, 41]
+    tier: 1
+    start_year: -3000000
+    end_year: 1
+    note: Atlantic outlet of the Congo Basin established in the Late Miocene–Pliocene.
+  - id: orinoco
+    name: Orinoco
+    rivernums: [75]
+    tier: 2
+    start_year: -5000000
+    end_year: 1
+    note: Northern Andean foreland drainage established in the Late Miocene.
+  - id: parana
+    name: Paraná
+    rivernums: [36, 99]
+    tier: 2
+    start_year: -5000000
+    end_year: 1
+    note: Ancient cratonic/foreland drainage of southern South America.
+  - id: zambezi
+    name: Zambezi
+    rivernums: [70]
+    tier: 2
+    start_year: -500000
+    end_year: 1
+    note: Modern integrated Zambezi course established by the Mid-Pleistocene.
+  - id: orange
+    name: Orange
+    rivernums: [98, 222]
+    tier: 2
+    start_year: -5000000
+    end_year: 1
+    note: Ancient cratonic drainage of southern Africa.
+  - id: colorado
+    name: Colorado
+    rivernums: [163]
+    tier: 2
+    start_year: -5000000
+    end_year: 1
+    note: Integrated to the Gulf of California ~5.3 Ma (Pliocene).
+  - id: rio-grande
+    name: Rio Grande
+    rivernums: [110]
+    tier: 2
+    start_year: -800000
+    end_year: 1
+    note: Integrated rift drainage through to the Gulf of Mexico by the Mid-Pleistocene.
+  - id: jordan
+    name: Jordan
+    rivernums: [229]
+    tier: 3
+    start_year: -500000
+    end_year: 1
+    note: Dead Sea Transform rift valley drainage (vital corridor for Out of Africa and the Levant).
+  - id: halys
+    name: Kızılırmak (Halys)
+    rivernums: [481]
+    tier: 3
+    start_year: -500000
+    end_year: 1
+    note: Major Anatolian plateau river enclosing the Hittite heartland.
+  - id: narmada
+    name: Narmada
+    rivernums: [308]
+    tier: 3
+    start_year: -5000000
+    end_year: 1
+    note: Structural rift valley in central India (site of the Narmada hominin).
+  - id: xi-pearl
+    name: Pearl (Xi)
+    rivernums: [96, 149, 148, 147]
+    tier: 2
+    start_year: -1000000
+    end_year: 1
+    note: Major southern Chinese drainage.
+
+  # --- Holocene / post-glacial rivers (courses reshaped by Ice Age ice sheets, shelves, or frequent avulsions) ---
+  - id: yellow-river
+    name: Yellow River
+    rivernums: [95, 66]
+    tier: 1
+    start_year: -10000
+    end_year: 1
+    note: Lower course shifted across the North China Plain; shown in the Holocene (Neolithic–Han China).
+  - id: volga
+    name: Volga
+    rivernums: [68, 699]
+    tier: 1
+    start_year: -10000
+    end_year: 1
+    note: Lower course inundated during Late Pleistocene Caspian transgressions; key steppe corridor from the Holocene.
+  - id: don
+    name: Don
+    rivernums: [277]
+    tier: 2
+    start_year: -10000
+    end_year: 1
+    note: Pontic–Caspian steppe river (Yamnaya and Indo-European steppe heartland).
+  - id: dnieper
+    name: Dnieper
+    rivernums: [116, 121]
+    tier: 2
+    start_year: -10000
+    end_year: 1
+    note: Pontic steppe & Cucuteni–Trypillia frontier river.
+  - id: dniester
+    name: Dniester
+    rivernums: [231]
+    tier: 3
+    start_year: -10000
+    end_year: 1
+    note: Steppe–Carpathian frontier river (Cucuteni–Trypillia).
+  - id: ural
+    name: Ural
+    rivernums: [111]
+    tier: 2
+    start_year: -10000
+    end_year: 1
+    note: Eastern steppe & Sintashta–Yamnaya corridor.
+  - id: rhine
+    name: Rhine
+    rivernums: [150, 140, 105, 141, 142, 151]
+    tier: 2
+    start_year: -10000
+    end_year: 1
+    note: Flowed into the Channel River across exposed shelf during glacial lowstands; modern mouth is Holocene.
+  - id: seine
+    name: Seine
+    rivernums: [129]
+    tier: 3
+    start_year: -10000
+    end_year: 1
+    note: Tributary of the Channel River during glacial lowstands; modern course is Holocene.
+  - id: loire
+    name: Loire
+    rivernums: [178]
+    tier: 3
+    start_year: -10000
+    end_year: 1
+    note: Western European river (Holocene coastline).
+  - id: rhone
+    name: Rhône
+    rivernums: [255]
+    tier: 2
+    start_year: -10000
+    end_year: 1
+    note: Key Mediterranean–Alpine corridor into western Europe.
+  - id: po
+    name: Po
+    rivernums: [219]
+    tier: 3
+    start_year: -10000
+    end_year: 1
+    note: Extended far across the dry northern Adriatic plain during glacial lowstands.
+  - id: tiber
+    name: Tiber
+    rivernums: [443]
+    tier: 3
+    start_year: -10000
+    end_year: 1
+    note: River of Rome and Etruria.
+  - id: thames
+    name: Thames
+    rivernums: [302]
+    tier: 3
+    start_year: -10000
+    end_year: 1
+    note: Joined the Rhine–Channel River system during glacial lowstands.
+  - id: elbe
+    name: Elbe
+    rivernums: [160]
+    tier: 3
+    start_year: -10000
+    end_year: 1
+    note: Reshaped by Scandinavian glaciations; modern lower course is post-glacial.
+  - id: oder
+    name: Oder
+    rivernums: [130]
+    tier: 3
+    start_year: -10000
+    end_year: 1
+    note: Reshaped by Scandinavian glaciations; modern course is post-glacial.
+  - id: vistula
+    name: Vistula
+    rivernums: [166]
+    tier: 3
+    start_year: -10000
+    end_year: 1
+    note: Reshaped by Scandinavian glaciations; modern course is post-glacial.
+  - id: ebro
+    name: Ebro
+    rivernums: [155]
+    tier: 3
+    start_year: -10000
+    end_year: 1
+    note: Major Iberian Mediterranean river.
+  - id: tagus
+    name: Tagus
+    rivernums: [198]
+    tier: 3
+    start_year: -10000
+    end_year: 1
+    note: Major Iberian Atlantic river.
+  - id: amu-darya
+    name: Amu Darya (Oxus)
+    rivernums: [199]
+    tier: 2
+    start_year: -10000
+    end_year: 1
+    note: Central Asian river (BMAC / Oxus civilization); lower delta shifted between Aral and Caspian.
+  - id: syr-darya
+    name: Syr Darya
+    rivernums: [170]
+    tier: 2
+    start_year: -10000
+    end_year: 1
+    note: Central Asian steppe corridor river.
+  - id: tarim
+    name: Tarim
+    rivernums: [349]
+    tier: 3
+    start_year: -10000
+    end_year: 1
+    note: Endorheic basin river of the Silk Road / Tarim mummies.
+  - id: helmand
+    name: Helmand
+    rivernums: [305]
+    tier: 3
+    start_year: -10000
+    end_year: 1
+    note: Iranian–Afghan plateau river (Helmand civilization / Shahr-e Sukhteh).
+  - id: niger
+    name: Niger
+    rivernums: [59]
+    tier: 2
+    start_year: -12000
+    end_year: 1
+    note: Modern connected bend course stabilized in the terminal Pleistocene–Holocene.
+  - id: mississippi
+    name: Mississippi
+    rivernums: [3, 156, 8, 92]
+    tier: 1
+    start_year: -10000
+    end_year: 1
+    note: Upper basin and Missouri–Ohio tributaries were heavily rerouted by the Laurentide Ice Sheet until the Holocene.
+  - id: st-lawrence
+    name: St. Lawrence
+    rivernums: [23]
+    tier: 2
+    start_year: -8500
+    end_year: 1
+    note: Post-glacial outlet of the Great Lakes after Laurentide retreat.
+  - id: yukon
+    name: Yukon
+    rivernums: [53]
+    tier: 2
+    start_year: -10000
+    end_year: 1
+    note: Major unglaciated Beringian–Alaskan corridor (modern mouth is Holocene).
+  - id: mackenzie
+    name: Mackenzie
+    rivernums: [34]
+    tier: 2
+    start_year: -9000
+    end_year: 1
+    note: Post-glacial Arctic drainage after Laurentide retreat.
+  - id: ob
+    name: Ob
+    rivernums: [24, 114]
+    tier: 2
+    start_year: -10000
+    end_year: 1
+    note: Dammed into West Siberian glacial lakes during ice maxima; modern drainage is post-glacial.
+  - id: yenisei
+    name: Yenisei
+    rivernums: [113]
+    tier: 2
+    start_year: -10000
+    end_year: 1
+    note: Modern lower drainage is post-glacial (ice-dammed during northern maxima).
+  - id: lena
+    name: Lena
+    rivernums: [12]
+    tier: 2
+    start_year: -10000
+    end_year: 1
+    note: Major Siberian Arctic river (modern delta is Holocene).
+  - id: amur
+    name: Amur
+    rivernums: [72, 93]
+    tier: 2
+    start_year: -10000
+    end_year: 1
+    note: Northeast Asian river (modern mouth is Holocene).
+  - id: murray-darling
+    name: Murray–Darling
+    rivernums: [54, 97, 86]
+    tier: 2
+    start_year: -10000
+    end_year: 1
+    note: Major southeastern Australian basin (Willandra / Kow Swamp region).
+
+lakes:
+  # --- Ancient tectonic & rift lakes (safe across deep time; zero artificial reservoirs) ---
+  - id: lake-baikal
+    name: Lake Baikal
+    ne_names: ["Baikal"]
+    tier: 2
+    start_year: -8000000
+    end_year: 1
+    note: Rift lake ~25 Ma old.
+  - id: lake-tanganyika
+    name: Lake Tanganyika
+    ne_names: ["Tanganyika"]
+    tier: 2
+    start_year: -8000000
+    end_year: 1
+    note: East African Rift lake ~10–12 Ma old.
+  - id: lake-malawi
+    name: Lake Malawi
+    ne_names: ["Malawi"]
+    tier: 2
+    start_year: -5000000
+    end_year: 1
+    note: East African Rift lake ~5–9 Ma old.
+  - id: lake-turkana
+    name: Lake Turkana
+    ne_names: ["Turkana"]
+    tier: 2
+    start_year: -4000000
+    end_year: 1
+    note: East African Rift lake (~4 Ma; core hominin fossil basin).
+  - id: dead-sea
+    name: Dead Sea
+    ne_names: ["Dead Sea"]
+    tier: 3
+    start_year: -3000000
+    end_year: 1
+    note: Dead Sea Transform basin (expanded as Lake Lisan in glacials, shrank in Holocene).
+  - id: lake-titicaca
+    name: Lake Titicaca
+    ne_names: ["Titicaca"]
+    tier: 2
+    start_year: -3000000
+    end_year: 1
+    note: High Andean tectonic basin (~3 Ma).
+  - id: lake-issyk-kul
+    name: Issyk-Kul
+    ne_names: ["Issyk-Kul"]
+    tier: 3
+    start_year: -5000000
+    end_year: 1
+    note: Ancient Tian Shan tectonic lake.
+  - id: lake-van
+    name: Lake Van
+    ne_names: ["Van"]
+    tier: 3
+    start_year: -600000
+    end_year: 1
+    note: Volcanic-dammed Anatolian highland lake (~0.6 Ma).
+  - id: lake-urmia
+    name: Lake Urmia
+    ne_names: ["Urmia"]
+    tier: 3
+    start_year: -1000000
+    end_year: 1
+    note: Tectonic highland basin in northwestern Iran.
+  - id: lake-qinghai
+    name: Lake Qinghai
+    ne_names: ["Qinghai"]
+    tier: 3
+    start_year: -1000000
+    end_year: 1
+    note: Tectonic basin on the northeastern Tibetan Plateau.
+  - id: lake-albert
+    name: Lake Albert
+    ne_names: ["Albert"]
+    tier: 3
+    start_year: -5000000
+    end_year: 1
+    note: Albertine Rift lake.
+  - id: lake-tana
+    name: Lake Tana
+    ne_names: ["Tana"]
+    tier: 3
+    start_year: -5000000
+    end_year: 1
+    note: Ethiopian highland source of the Blue Nile.
+
+  # --- Post-glacial & refilled Holocene lakes ---
+  - id: lake-victoria
+    name: Lake Victoria
+    ne_names: ["Nyanza"]
+    tier: 2
+    start_year: -12600
+    end_year: 1
+    note: Desiccated completely during the LGM (~18–15 ka) and refilled ~14.6 ka.
+  - id: great-lakes
+    name: Great Lakes
+    ne_names: ["Superior", "Michigan", "Huron", "Erie", "Ontario"]
+    tier: 2
+    start_year: -9500
+    end_year: 1
+    note: Formed after the retreat of the Laurentide Ice Sheet.
+  - id: lake-ladoga
+    name: Lake Ladoga
+    ne_names: ["Ladoga"]
+    tier: 3
+    start_year: -9500
+    end_year: 1
+    note: Post-glacial Fennoscandian lake.
+  - id: lake-onega
+    name: Lake Onega
+    ne_names: ["Onega"]
+    tier: 3
+    start_year: -9500
+    end_year: 1
+    note: Post-glacial Fennoscandian lake.
+  - id: lake-great-bear
+    name: Great Bear Lake
+    ne_names: ["Great Bear"]
+    tier: 3
+    start_year: -8500
+    end_year: 1
+    note: Post-glacial Canadian Shield lake.
+  - id: lake-great-slave
+    name: Great Slave Lake
+    ne_names: ["Great Slave"]
+    tier: 3
+    start_year: -8500
+    end_year: 1
+    note: Post-glacial Canadian Shield lake.
+  - id: lake-winnipeg
+    name: Lake Winnipeg
+    ne_names: ["Winnipeg"]
+    tier: 3
+    start_year: -6500
+    end_year: 1
+    note: Remnant of glacial Lake Agassiz after drainage (~8.2 ka).
+  - id: lake-balkhash
+    name: Lake Balkhash
+    ne_names: ["Balkhash"]
+    tier: 3
+    start_year: -10000
+    end_year: 1
+    note: Endorheic Central Asian steppe lake.
+  - id: lake-chad
+    name: Lake Chad
+    ne_names: ["Chad"]
+    tier: 3
+    start_year: -3500
+    end_year: 1
+    note: Modern small extent only after Mega-Lake Chad shrank at the end of the African Humid Period (~5.5 ka).
+
+seas:
+  # --- Major oceans (always present) ---
+  - id: atlantic-ocean
+    name: Atlantic Ocean
+    kind: ocean
+    at: [-34.0, 26.0]
+    tier: 1
+    start_year: -8000000
+    end_year: 1
+  - id: south-atlantic
+    name: South Atlantic Ocean
+    kind: ocean
+    at: [-18.0, -24.0]
+    tier: 1
+    start_year: -8000000
+    end_year: 1
+  - id: pacific-ocean
+    name: Pacific Ocean
+    kind: ocean
+    at: [-148.0, 14.0]
+    tier: 1
+    start_year: -8000000
+    end_year: 1
+  - id: south-pacific
+    name: South Pacific Ocean
+    kind: ocean
+    at: [-130.0, -26.0]
+    tier: 1
+    start_year: -8000000
+    end_year: 1
+  - id: indian-ocean
+    name: Indian Ocean
+    kind: ocean
+    at: [78.0, -18.0]
+    tier: 1
+    start_year: -8000000
+    end_year: 1
+  - id: arctic-ocean
+    name: Arctic Ocean
+    kind: ocean
+    at: [10.0, 81.5]
+    tier: 1
+    start_year: -8000000
+    end_year: 1
+
+  # --- Major & regional seas (with geological / sea-level gating where needed) ---
+  - id: mediterranean-sea
+    name: Mediterranean Sea
+    kind: sea
+    at: [18.5, 34.8]
+    tier: 1
+    start_year: -5330000
+    end_year: 1
+    note: Refilled by the Zanclean flood at ~5.33 Ma after the Messinian Salinity Crisis.
+  - id: black-sea
+    name: Black Sea
+    kind: sea
+    at: [34.2, 43.3]
+    tier: 1
+    start_year: -8000000
+    end_year: 1
+    note: Deep Paratethyan basin continuously water-filled (brackish lake during lowstands, marine after Bosporus reconnection).
+  - id: caspian-sea
+    name: Caspian Sea
+    kind: sea
+    at: [50.7, 42.0]
+    tier: 1
+    start_year: -8000000
+    end_year: 1
+    note: Endorheic Paratethyan basin (already cut out in land.geojson).
+  - id: red-sea
+    name: Red Sea
+    kind: sea
+    at: [38.5, 20.5]
+    tier: 1
+    start_year: -8000000
+    end_year: 1
+    note: Deep rift sea continuously water-filled since the Miocene.
+  - id: arabian-sea
+    name: Arabian Sea
+    kind: sea
+    at: [64.5, 15.5]
+    tier: 1
+    start_year: -8000000
+    end_year: 1
+  - id: bay-of-bengal
+    name: Bay of Bengal
+    kind: sea
+    at: [88.0, 14.5]
+    tier: 1
+    start_year: -8000000
+    end_year: 1
+  - id: south-china-sea
+    name: South China Sea
+    kind: sea
+    at: [114.5, 13.5]
+    tier: 1
+    start_year: -8000000
+    end_year: 1
+  - id: east-china-sea
+    name: East China Sea
+    kind: sea
+    at: [125.5, 29.0]
+    tier: 2
+    start_year: -8000000
+    end_year: 1
+    min_sea_level: -65
+    note: Shallow continental shelf exposed during deep glacial lowstands.
+  - id: yellow-sea
+    name: Yellow Sea
+    kind: sea
+    at: [122.8, 35.8]
+    tier: 2
+    start_year: -8000000
+    end_year: 1
+    min_sea_level: -45
+    note: Shallow shelf (~44 m average depth) exposed as dry land during glacial lowstands.
+  - id: sea-of-japan
+    name: Sea of Japan
+    kind: sea
+    at: [134.8, 39.8]
+    tier: 2
+    start_year: -8000000
+    end_year: 1
+  - id: sea-of-okhotsk
+    name: Sea of Okhotsk
+    kind: sea
+    at: [148.5, 53.5]
+    tier: 2
+    start_year: -8000000
+    end_year: 1
+  - id: bering-sea
+    name: Bering Sea
+    kind: sea
+    at: [-175.0, 56.5]
+    tier: 2
+    start_year: -8000000
+    end_year: 1
+  - id: caribbean-sea
+    name: Caribbean Sea
+    kind: sea
+    at: [-75.5, 15.2]
+    tier: 1
+    start_year: -8000000
+    end_year: 1
+  - id: gulf-of-mexico
+    name: Gulf of Mexico
+    kind: sea
+    at: [-90.2, 25.0]
+    tier: 1
+    start_year: -8000000
+    end_year: 1
+  - id: coral-sea
+    name: Coral Sea
+    kind: sea
+    at: [154.5, -17.5]
+    tier: 2
+    start_year: -8000000
+    end_year: 1
+  - id: tasman-sea
+    name: Tasman Sea
+    kind: sea
+    at: [160.5, -37.5]
+    tier: 2
+    start_year: -8000000
+    end_year: 1
+  - id: philippine-sea
+    name: Philippine Sea
+    kind: sea
+    at: [134.0, 20.0]
+    tier: 2
+    start_year: -8000000
+    end_year: 1
+  - id: andaman-sea
+    name: Andaman Sea
+    kind: sea
+    at: [95.5, 11.5]
+    tier: 2
+    start_year: -8000000
+    end_year: 1
+  - id: aegean-sea
+    name: Aegean Sea
+    kind: sea
+    at: [25.2, 38.2]
+    tier: 2
+    start_year: -5330000
+    end_year: 1
+  - id: adriatic-sea
+    name: Adriatic Sea
+    kind: sea
+    at: [15.8, 42.6]
+    tier: 2
+    start_year: -5330000
+    end_year: 1
+    min_sea_level: -70
+    note: Northern half exposed during LGM, southern basin remained marine.
+  - id: tyrrhenian-sea
+    name: Tyrrhenian Sea
+    kind: sea
+    at: [12.3, 40.1]
+    tier: 3
+    start_year: -5330000
+    end_year: 1
+  - id: ionian-sea
+    name: Ionian Sea
+    kind: sea
+    at: [18.5, 37.5]
+    tier: 3
+    start_year: -5330000
+    end_year: 1
+  - id: levantine-sea
+    name: Levantine Sea
+    kind: sea
+    at: [31.5, 34.0]
+    tier: 3
+    start_year: -5330000
+    end_year: 1
+  - id: gulf-of-aden
+    name: Gulf of Aden
+    kind: sea
+    at: [47.5, 12.6]
+    tier: 2
+    start_year: -8000000
+    end_year: 1
+  - id: bay-of-biscay
+    name: Bay of Biscay
+    kind: sea
+    at: [-4.5, 45.4]
+    tier: 2
+    start_year: -8000000
+    end_year: 1
+  - id: norwegian-sea
+    name: Norwegian Sea
+    kind: sea
+    at: [3.0, 67.5]
+    tier: 2
+    start_year: -8000000
+    end_year: 1
+  - id: barents-sea
+    name: Barents Sea
+    kind: sea
+    at: [37.0, 74.5]
+    tier: 2
+    start_year: -8000000
+    end_year: 1
+    min_sea_level: -50
+    note: Covered by the Barents–Kara Ice Sheet during glacial maxima.
+  - id: labrador-sea
+    name: Labrador Sea
+    kind: sea
+    at: [-53.0, 58.0]
+    tier: 2
+    start_year: -8000000
+    end_year: 1
+  - id: gulf-of-california
+    name: Gulf of California
+    kind: sea
+    at: [-110.8, 26.8]
+    tier: 3
+    start_year: -5300000
+    end_year: 1
+  - id: sea-of-azov
+    name: Sea of Azov
+    kind: sea
+    at: [36.8, 46.1]
+    tier: 3
+    start_year: -6000
+    end_year: 1
+    min_sea_level: -15
+    note: Very shallow (<14 m); dry river plain until the mid-Holocene Black Sea rise.
+
+  # --- Shallow seas & shelves (hidden when sea level drops or ice sheets cover them) ---
+  - id: persian-gulf
+    name: Persian Gulf
+    kind: sea
+    at: [51.6, 26.8]
+    tier: 2
+    start_year: -8000000
+    end_year: 1
+    min_sea_level: -40
+    note: Shallow (~35 m average); dry river valley (Ur-Schatt) during glacial lowstands, flooded ~10–6 ka.
+  - id: north-sea
+    name: North Sea
+    kind: sea
+    at: [3.5, 56.2]
+    tier: 2
+    start_year: -8000000
+    end_year: 1
+    min_sea_level: -40
+    note: Southern floor exposed as Doggerland during glacial lowstands.
+  - id: english-channel
+    name: English Channel
+    kind: strait
+    at: [-2.0, 50.0]
+    tier: 3
+    start_year: -8000000
+    end_year: 1
+    min_sea_level: -40
+    note: Dry river valley (Channel River) during glacial lowstands; Britain became an island ~8.2 ka.
+  - id: irish-sea
+    name: Irish Sea
+    kind: sea
+    at: [-4.8, 53.6]
+    tier: 3
+    start_year: -8000000
+    end_year: 1
+    min_sea_level: -45
+  - id: baltic-sea
+    name: Baltic Sea
+    kind: sea
+    at: [19.4, 57.5]
+    tier: 2
+    start_year: -7500
+    end_year: 1
+    min_sea_level: -30
+    note: Under Fennoscandian ice until ~15 ka, then ice-dammed lakes before marine Littorina Sea (~8.5 ka).
+  - id: hudson-bay
+    name: Hudson Bay
+    kind: sea
+    at: [-85.0, 60.0]
+    tier: 2
+    start_year: -6500
+    end_year: 1
+    min_sea_level: -30
+    note: Covered by the Laurentide Ice Sheet until ~8.2 ka.
+  - id: java-sea
+    name: Java Sea
+    kind: sea
+    at: [110.5, -5.0]
+    tier: 2
+    start_year: -8000000
+    end_year: 1
+    min_sea_level: -45
+    note: Part of dry Sundaland during glacial lowstands.
+  - id: gulf-of-thailand
+    name: Gulf of Thailand
+    kind: sea
+    at: [101.8, 9.6]
+    tier: 3
+    start_year: -8000000
+    end_year: 1
+    min_sea_level: -45
+    note: Part of dry Sundaland during glacial lowstands.
+  - id: arafura-sea
+    name: Arafura Sea
+    kind: sea
+    at: [135.5, -9.2]
+    tier: 2
+    start_year: -8000000
+    end_year: 1
+    min_sea_level: -45
+    note: Part of the dry Sahul land bridge joining Australia and New Guinea during lowstands.
+
+  # --- Key straits (vital chokepoints in human migrations and ancient trade) ---
+  - id: strait-of-gibraltar
+    name: Strait of Gibraltar
+    kind: strait
+    at: [-5.6, 35.95]
+    tier: 3
+    start_year: -5330000
+    end_year: 1
+  - id: bosporus
+    name: Bosporus
+    kind: strait
+    at: [29.1, 41.2]
+    tier: 3
+    start_year: -7500
+    end_year: 1
+    min_sea_level: -35
+    note: Reconnected the Mediterranean and Black Sea ~9.4–7.5 ka.
+  - id: bab-el-mandeb
+    name: Bab-el-Mandeb
+    kind: strait
+    at: [43.35, 12.6]
+    tier: 3
+    start_year: -8000000
+    end_year: 1
+    note: Narrow southern Red Sea crossing (~25 km, even narrower at lowstands) along the Out of Africa corridor.
+  - id: strait-of-hormuz
+    name: Strait of Hormuz
+    kind: strait
+    at: [56.3, 26.5]
+    tier: 3
+    start_year: -8000000
+    end_year: 1
+    min_sea_level: -50
+  - id: bering-strait
+    name: Bering Strait
+    kind: strait
+    at: [-168.9, 65.8]
+    tier: 2
+    start_year: -8000000
+    end_year: 1
+    min_sea_level: -45
+    note: Exposed as the Beringia land bridge whenever sea level fell below ~−50 m.
+  - id: strait-of-malacca
+    name: Strait of Malacca
+    kind: strait
+    at: [100.8, 3.2]
+    tier: 3
+    start_year: -8000000
+    end_year: 1
+    min_sea_level: -45
+  - id: taiwan-strait
+    name: Taiwan Strait
+    kind: strait
+    at: [119.4, 24.1]
+    tier: 3
+    start_year: -8000000
+    end_year: 1
+    min_sea_level: -55
+    note: Exposed during glacial maxima; Austronesian expansion crossed it ~3000 BCE.
+
+# --- Mountain ranges, tectonic rifts, plateaus & basins (geologically stable across 8 Ma) ---
+landforms:
+  # Curved label lines along major mountain chains & rifts
+  - id: himalayas
+    name: HIMALAYAS
+    kind: range
+    tier: 1
+    line: [[75.5, 34.0], [79.5, 30.8], [84.5, 28.5], [89.5, 27.7], [94.5, 28.6]]
+    start_year: -8000000
+    end_year: 1
+  - id: alps
+    name: ALPS
+    kind: range
+    tier: 1
+    line: [[6.3, 44.6], [8.5, 46.5], [11.5, 47.1], [14.8, 47.2]]
+    start_year: -8000000
+    end_year: 1
+  - id: andes
+    name: ANDES
+    kind: range
+    tier: 1
+    line: [[-76.0, 2.0], [-77.5, -7.5], [-71.5, -16.5], [-68.5, -26.0], [-70.5, -36.5], [-72.5, -46.5]]
+    start_year: -8000000
+    end_year: 1
+  - id: rocky-mountains
+    name: ROCKY MOUNTAINS
+    kind: range
+    tier: 1
+    line: [[-124.0, 56.0], [-116.5, 50.5], [-111.5, 44.5], [-106.5, 38.5]]
+    start_year: -8000000
+    end_year: 1
+  - id: east-african-rift
+    name: EAST AFRICAN RIFT
+    kind: rift
+    tier: 1
+    line: [[40.5, 11.2], [38.2, 7.0], [36.2, 2.0], [35.8, -3.5], [34.5, -9.5]]
+    start_year: -8000000
+    end_year: 1
+    note: Tectonic cradle of hominin evolution from the Miocene onward.
+  - id: zagros-mountains
+    name: ZAGROS MOUNTAINS
+    kind: range
+    tier: 2
+    line: [[44.8, 36.8], [47.5, 34.0], [50.5, 31.2], [53.8, 28.5]]
+    start_year: -8000000
+    end_year: 1
+  - id: caucasus-mountains
+    name: CAUCASUS
+    kind: range
+    tier: 2
+    line: [[39.8, 43.9], [43.2, 42.9], [46.8, 41.7], [49.0, 40.9]]
+    start_year: -8000000
+    end_year: 1
+  - id: carpathian-mountains
+    name: CARPATHIANS
+    kind: range
+    tier: 2
+    line: [[18.5, 49.1], [22.5, 48.7], [25.8, 46.8], [24.8, 45.4], [22.2, 45.2]]
+    start_year: -8000000
+    end_year: 1
+  - id: ural-mountains
+    name: URAL MOUNTAINS
+    kind: range
+    tier: 1
+    line: [[60.5, 65.5], [59.8, 60.5], [59.2, 56.0], [58.3, 52.0]]
+    start_year: -8000000
+    end_year: 1
+  - id: atlas-mountains
+    name: ATLAS MOUNTAINS
+    kind: range
+    tier: 2
+    line: [[-8.5, 31.2], [-4.5, 33.0], [1.0, 35.0], [7.5, 36.0]]
+    start_year: -8000000
+    end_year: 1
+  - id: taurus-mountains
+    name: TAURUS MOUNTAINS
+    kind: range
+    tier: 2
+    line: [[30.2, 37.0], [33.5, 37.0], [36.8, 37.7], [39.5, 38.4]]
+    start_year: -8000000
+    end_year: 1
+  - id: altai-mountains
+    name: ALTAI MOUNTAINS
+    kind: range
+    tier: 2
+    line: [[83.5, 51.0], [87.5, 49.4], [91.5, 47.4], [95.5, 45.5]]
+    start_year: -8000000
+    end_year: 1
+  - id: tian-shan
+    name: TIAN SHAN
+    kind: range
+    tier: 2
+    line: [[71.5, 41.2], [76.5, 42.1], [82.0, 42.8], [88.5, 43.3]]
+    start_year: -8000000
+    end_year: 1
+  - id: hindu-kush
+    name: HINDU KUSH
+    kind: range
+    tier: 2
+    line: [[67.5, 34.8], [70.5, 35.9], [73.5, 37.1]]
+    start_year: -8000000
+    end_year: 1
+  - id: pyrenees
+    name: PYRENEES
+    kind: range
+    tier: 3
+    line: [[-1.5, 43.1], [0.8, 42.7], [3.0, 42.4]]
+    start_year: -8000000
+    end_year: 1
+  - id: apennines
+    name: APENNINES
+    kind: range
+    tier: 3
+    line: [[9.5, 44.4], [12.3, 43.2], [14.3, 41.6], [16.0, 39.8]]
+    start_year: -8000000
+    end_year: 1
+  - id: scandinavian-mountains
+    name: SCANDINAVIAN MOUNTAINS
+    kind: range
+    tier: 2
+    line: [[7.5, 60.5], [11.5, 64.0], [16.5, 67.5], [21.5, 69.5]]
+    start_year: -8000000
+    end_year: 1
+  - id: appalachian-mountains
+    name: APPALACHIANS
+    kind: range
+    tier: 2
+    line: [[-84.5, 34.5], [-80.5, 37.5], [-77.0, 40.5], [-72.5, 44.0]]
+    start_year: -8000000
+    end_year: 1
+  - id: sierra-madre
+    name: SIERRA MADRE
+    kind: range
+    tier: 2
+    line: [[-108.5, 29.0], [-105.5, 24.5], [-102.5, 20.0]]
+    start_year: -8000000
+    end_year: 1
+  - id: drakensberg
+    name: DRAKENSBERG
+    kind: range
+    tier: 3
+    line: [[27.0, -31.5], [29.0, -29.2], [30.6, -26.5]]
+    start_year: -8000000
+    end_year: 1
+  - id: great-dividing-range
+    name: GREAT DIVIDING RANGE
+    kind: range
+    tier: 2
+    line: [[145.5, -18.5], [149.5, -25.0], [151.5, -31.0], [148.5, -36.5]]
+    start_year: -8000000
+    end_year: 1
+  - id: kunlun-mountains
+    name: KUNLUN MOUNTAINS
+    kind: range
+    tier: 3
+    line: [[78.0, 36.2], [84.0, 36.4], [91.0, 36.2], [97.0, 35.6]]
+    start_year: -8000000
+    end_year: 1
+  - id: elburz-mountains
+    name: ALBORZ
+    kind: range
+    tier: 3
+    line: [[49.5, 36.9], [52.0, 36.1], [54.8, 36.6]]
+    start_year: -8000000
+    end_year: 1
+
+  # Point labels for plateaus, highlands & major geological/historical basins
+  - id: tibetan-plateau
+    name: Tibetan Plateau
+    kind: plateau
+    tier: 1
+    at: [88.5, 33.2]
+    start_year: -8000000
+    end_year: 1
+  - id: ethiopian-highlands
+    name: Ethiopian Highlands
+    kind: plateau
+    tier: 2
+    at: [38.6, 9.5]
+    start_year: -8000000
+    end_year: 1
+  - id: anatolian-plateau
+    name: Anatolian Plateau
+    kind: plateau
+    tier: 2
+    at: [34.2, 39.2]
+    start_year: -8000000
+    end_year: 1
+  - id: iranian-plateau
+    name: Iranian Plateau
+    kind: plateau
+    tier: 2
+    at: [55.2, 32.8]
+    start_year: -8000000
+    end_year: 1
+  - id: deccan-plateau
+    name: Deccan Plateau
+    kind: plateau
+    tier: 2
+    at: [77.5, 17.5]
+    start_year: -8000000
+    end_year: 1
+  - id: tarim-basin
+    name: Tarim Basin
+    kind: basin
+    tier: 2
+    at: [83.5, 39.6]
+    start_year: -8000000
+    end_year: 1
+  - id: pamir-mountains
+    name: Pamir Mountains
+    kind: plateau
+    tier: 3
+    at: [73.2, 38.4]
+    start_year: -8000000
+    end_year: 1
+  - id: mesopotamia
+    name: Mesopotamia
+    kind: basin
+    tier: 2
+    at: [44.2, 33.0]
+    start_year: -10000
+    end_year: 1
+    note: Alluvial plain between Tigris and Euphrates.
+  - id: pontic-caspian-steppe
+    name: Pontic–Caspian Steppe
+    kind: basin
+    tier: 2
+    at: [42.8, 47.6]
+    start_year: -10000
+    end_year: 1
+    note: Holocene grassland corridor north of the Black and Caspian Seas.
+  - id: levant
+    name: Levant
+    kind: basin
+    tier: 3
+    at: [36.2, 33.5]
+    start_year: -100000
+    end_year: 1
+  - id: tibesti-mountains
+    name: Tibesti Mountains
+    kind: plateau
+    tier: 3
+    at: [17.8, 20.8]
+    start_year: -8000000
+    end_year: 1
+  - id: hoggar-mountains
+    name: Hoggar Mountains
+    kind: plateau
+    tier: 3
+    at: [6.0, 23.3]
+    start_year: -8000000
+    end_year: 1
+  - id: central-siberian-plateau
+    name: Central Siberian Plateau
+    kind: plateau
+    tier: 2
+    at: [103.0, 64.5]
+    start_year: -8000000
+    end_year: 1
+  - id: mongolian-plateau
+    name: Mongolian Plateau
+    kind: plateau
+    tier: 2
+    at: [104.5, 46.2]
+    start_year: -8000000
+    end_year: 1
+
+# --- Paleogeographic / Ice Age landmarks (shown ONLY when Coastlines & Ice Sheets are ON and conditions match) ---
+paleo_labels:
+  - id: doggerland
+    name: Doggerland
+    kind: paleo-land
+    tier: 1
+    at: [2.8, 54.4]
+    start_year: -798000
+    end_year: -5500
+    max_sea_level: -40
+    note: Exposed North Sea shelf joining Britain to continental Europe during glacial lowstands.
+  - id: beringia
+    name: Beringia
+    kind: paleo-land
+    tier: 1
+    at: [-168.5, 62.5]
+    start_year: -798000
+    end_year: -9000
+    max_sea_level: -45
+    note: Exposed Bering shelf joining Asia and North America during glacial lowstands.
+  - id: sunda
+    name: Sunda
+    kind: paleo-land
+    tier: 1
+    at: [109.5, -1.5]
+    start_year: -798000
+    end_year: -7000
+    max_sea_level: -45
+    note: Exposed Southeast Asian continental shelf joining Sumatra, Java and Borneo to mainland Asia.
+  - id: sahul
+    name: Sahul
+    kind: paleo-land
+    tier: 1
+    at: [134.5, -10.5]
+    start_year: -798000
+    end_year: -7000
+    max_sea_level: -45
+    note: Exposed continental shelf joining Australia, New Guinea and Tasmania during glacial lowstands.
+  - id: laurentide-ice-sheet
+    name: Laurentide Ice Sheet
+    kind: paleo-ice
+    tier: 1
+    at: [-92.0, 56.5]
+    start_year: -75000
+    end_year: -6500
+    max_sea_level: -35
+    requires_ice: true
+    note: Continental ice sheet over eastern and central North America (Gowan et al. 2021).
+  - id: fennoscandian-ice-sheet
+    name: Fennoscandian Ice Sheet
+    kind: paleo-ice
+    tier: 1
+    at: [18.0, 61.0]
+    start_year: -75000
+    end_year: -8000
+    max_sea_level: -40
+    requires_ice: true
+    note: Continental ice sheet over Scandinavia and the Baltic basin (Gowan et al. 2021).
+  - id: cordilleran-ice-sheet
+    name: Cordilleran Ice Sheet
+    kind: paleo-ice
+    tier: 2
+    at: [-126.5, 56.5]
+    start_year: -75000
+    end_year: -9500
+    max_sea_level: -45
+    requires_ice: true
+    note: Mountain ice sheet across western Canada and southern Alaska (Gowan et al. 2021).
+  - id: patagonian-ice-sheet
+    name: Patagonian Ice Sheet
+    kind: paleo-ice
+    tier: 2
+    at: [-72.5, -47.5]
+    start_year: -75000
+    end_year: -10500
+    max_sea_level: -50
+    requires_ice: true
+    note: Ice sheet over the southern Andes (Gowan et al. 2021).

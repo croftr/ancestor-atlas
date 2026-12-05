@@ -14,6 +14,8 @@
     "data:fetch:pbdb": "tsx scripts/fetch/pbdb.ts",
     "data:fetch:paleo": "cross-env NODE_USE_ENV_PROXY=1 tsx scripts/fetch/paleo.ts",
     "data:paleo": "tsx scripts/paleo.ts",
+    "data:relief": "tsx scripts/relief.ts",
+    "data:geography": "cross-env NODE_USE_ENV_PROXY=1 tsx scripts/geography.ts",
     "data:climate": "tsx scripts/climate.ts",
     "data:areas": "tsx scripts/areas.ts",
     "data:ingest:road": "tsx scripts/ingest/road.ts",

@@ -11,7 +11,17 @@ import { eventTolerance, getData, isActive, loadData, useFeatures } from "./data
 import SpaceBackground, { SKY_MARGIN } from "./SpaceBackground";
 import { SkyHits } from "../sky/SkyObjects";
 import { navWidth } from "../ui/cardWidth";
-import { loadPaleo, paleoUrl, snapshotAt } from "./paleo";
+import { loadPaleo, paleoUrl, snapshotAt, type PaleoIndex } from "./paleo";
+import {
+  GEO_ALL_LAYERS,
+  GEO_FILTERED_LAYERS,
+  applyGeographyTheme,
+  geoFilter,
+  geographyLabelLayers,
+  landPhysicalLayers,
+  oceanReliefLayer,
+  paleoStateAt,
+} from "./geography";
 import { ROUTES } from "../routes/routes";
 import { routesGeoJSON, timeline, type TimedPoint } from "../routes/geometry";
 import { GENE_FLOWS, type GeneFlow } from "../geneflow/geneflow";
@@ -288,12 +298,13 @@ export default function MapView() {
     if (!container) return;
 
     const theme = BASEMAP_THEMES[useStore.getState().basemap];
+    const origin = window.location.origin;
     const inset = bottomInset(container);
     const map = new maplibregl.Map({
       container,
       center: [30, 20],
       zoom: initialZoom(container, inset),
-      maxZoom: 6, // no point zooming into detail the basemap (and the data) doesn't have
+      maxZoom: 8,
       // Right-drag and Shift+drag slide the globe aside instead (below), in place of MapLibre's
       // tilt-and-turn and box zoom.
       dragRotate: false,
@@ -302,9 +313,10 @@ export default function MapView() {
       style: {
         version: 8,
         projection: { type: "globe" },
+        glyphs: `${origin}/fonts/{fontstack}/{range}.pbf`,
         sources: {
-          // Stylised, undated basemap: modern coastlines only, no imagery. Terrain, vegetation,
-          // farmland and coastlines all differed hugely over 10 million years.
+          // Stylised basemap: modern coastlines plus ETOPO shaded relief and time-gated rivers,
+          // natural lakes and cartographic labels (map/geography.ts).
           land: {
             type: "geojson",
             data: "/data/basemap/land.geojson",
@@ -312,12 +324,33 @@ export default function MapView() {
           },
           // The coastlines and ice sheets of the slider's year (map/paleo.ts), set as the year changes.
           paleo: { type: "geojson", data: EMPTY },
+          // Shaded mountain relief and subtle ocean bathymetry built from ETOPO 2022 (scripts/relief.ts).
+          "relief-ocean": {
+            type: "raster",
+            tiles: [`${origin}/data/basemap/relief/ocean/{z}/{x}/{y}.webp`],
+            tileSize: 512,
+            minzoom: 0,
+            maxzoom: 2,
+          },
+          "relief-land": {
+            type: "raster",
+            tiles: [`${origin}/data/basemap/relief/land/{z}/{x}/{y}.webp`],
+            tileSize: 512,
+            minzoom: 0,
+            maxzoom: 3,
+          },
+          // Curated time-gated rivers, natural lakes and geography labels (scripts/geography.ts).
+          "geo-lakes": { type: "geojson", data: "/data/basemap/lakes.geojson" },
+          "geo-rivers": { type: "geojson", data: "/data/basemap/rivers.geojson" },
+          "geo-labels": { type: "geojson", data: "/data/basemap/labels.geojson" },
         },
         layers: [
           { id: "bg", type: "background", paint: { "background-color": theme.bg } },
+          oceanReliefLayer(theme),
           // Land then that is sea today, under today's land; today's coastline stays drawn across it.
           { id: "paleo-land", type: "fill", source: "paleo", filter: ["==", ["get", "kind"], "land"], paint: { "fill-color": theme.fill } },
           { id: "land-fill", type: "fill", source: "land", paint: { "fill-color": theme.fill } },
+          ...landPhysicalLayers(theme),
           // Sea then over today's land (land pressed down by the ice sheets, or higher seas).
           { id: "paleo-sea", type: "fill", source: "paleo", filter: ["==", ["get", "kind"], "sea"], paint: { "fill-color": theme.bg } },
           {
@@ -340,6 +373,7 @@ export default function MapView() {
             filter: ["==", ["get", "kind"], "ice"],
             paint: { "line-color": theme.ice, "line-width": 1, "line-opacity": 0.9 },
           },
+          ...geographyLabelLayers(theme),
         ],
       },
     });
@@ -582,13 +616,28 @@ export default function MapView() {
 
     // Coastlines and ice sheets: swap the snapshot when the year crosses into another one.
     let paleoShown: string | null = null;
+    let paleoIndex: PaleoIndex | null = null;
+    const applyGeographyVisibility = () => {
+      const vis = useStore.getState().geography ? "visible" : "none";
+      for (const id of GEO_ALL_LAYERS) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", vis);
+    };
+    const applyGeographyFilters = () => {
+      const { year, paleo } = useStore.getState();
+      const state = paleoStateAt(paleoIndex, year, paleo);
+      for (const layer of GEO_FILTERED_LAYERS) {
+        if (map.getLayer(layer.id)) map.setFilter(layer.id, geoFilter(year, state, layer.kinds));
+      }
+    };
     const applyPaleo = () => {
       loadPaleo().then((index) => {
+        paleoIndex = index;
         const { year, paleo } = useStore.getState();
         const id = index && paleo ? snapshotAt(index, year) : null;
-        if (id === paleoShown) return;
-        paleoShown = id;
-        (map.getSource("paleo") as maplibregl.GeoJSONSource | undefined)?.setData(id ? paleoUrl(id) : EMPTY);
+        if (id !== paleoShown) {
+          paleoShown = id;
+          (map.getSource("paleo") as maplibregl.GeoJSONSource | undefined)?.setData(id ? paleoUrl(id) : EMPTY);
+        }
+        if (loaded) applyGeographyFilters();
       });
     };
 
@@ -1010,6 +1059,8 @@ export default function MapView() {
       applyHighlight();
       if (useStore.getState().tour?.epilogue) startEpilogue(pathPoints);
       applyPaleo();
+      applyGeographyVisibility();
+      applyGeographyFilters();
       applyDna();
       applyDnaSelection();
       applyPlace();
@@ -1291,6 +1342,7 @@ export default function MapView() {
         map.setPaintProperty("paleo-sea", "fill-color", t.bg);
         map.setPaintProperty("paleo-ice", "fill-color", t.ice);
         map.setPaintProperty("paleo-ice-line", "line-color", t.ice);
+        applyGeographyTheme(map, t);
       }
       if (state.year !== prev.year || state.enabled !== prev.enabled) {
         // Auto-deselect if the selected entity is no longer visible.
@@ -1331,9 +1383,13 @@ export default function MapView() {
       }
       if (state.year !== prev.year) {
         cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(applyFilters);
+        raf = requestAnimationFrame(() => {
+          applyFilters();
+          applyGeographyFilters();
+        });
       }
       if (state.year !== prev.year || state.paleo !== prev.paleo) applyPaleo();
+      if (state.geography !== prev.geography) applyGeographyVisibility();
       if (state.year !== prev.year || state.routes !== prev.routes) applyRoutes();
       if (state.year !== prev.year || state.geneFlow !== prev.geneFlow) applyGeneFlow();
       if (state.year !== prev.year || state.dna !== prev.dna || state.dnaColour !== prev.dnaColour) applyDna();

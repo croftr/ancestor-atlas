@@ -21,6 +21,8 @@ export default function SettingsContent() {
   const setBasemap = useStore((s) => s.setBasemap);
   const paleo = useStore((s) => s.paleo);
   const setPaleo = useStore((s) => s.setPaleo);
+  const geography = useStore((s) => s.geography);
+  const setGeography = useStore((s) => s.setGeography);
   const routes = useStore((s) => s.routes);
   const setRoutes = useStore((s) => s.setRoutes);
   const geneFlow = useStore((s) => s.geneFlow);
@@ -64,6 +66,13 @@ export default function SettingsContent() {
         <span>
           Coastlines and ice sheets of the time
           <span className="muted">Sea level for the last 800,000 years; ice sheets for the last 80,000.</span>
+        </span>
+      </label>
+      <label className="settings-check">
+        <input type="checkbox" checked={geography} onChange={(e) => setGeography(e.target.checked)} />
+        <span>
+          Terrain, rivers and labels
+          <span className="muted">Shaded mountain relief plus time-gated rivers, seas, landforms and Ice Age names as you zoom in.</span>
         </span>
       </label>
       <label className="settings-check">

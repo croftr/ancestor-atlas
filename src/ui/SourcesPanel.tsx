@@ -58,8 +58,16 @@ export default function SourcesContent() {
       <div className="settings-label sources-map-label">Map</div>
       <ul className="sources-list">
         <li>
-          Land outlines: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a>{" "}
+          Land outlines, rivers and natural lakes: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a>{" "}
           <span className="muted">· public domain</span>
+        </li>
+        <li>
+          Shaded relief and bathymetry: <a href="https://doi.org/10.25921/fd45-gt74" target="_blank" rel="noreferrer">ETOPO 2022 (NOAA NCEI)</a>{" "}
+          <span className="muted">· public domain</span>
+        </li>
+        <li>
+          Map labels typeface: <a href="https://fonts.google.com/noto/specimen/Noto+Sans" target="_blank" rel="noreferrer">Noto Sans</a>{" "}
+          <span className="muted">· SIL OFL 1.1</span>
         </li>
         <li>
           Globe rendering: <a href="https://maplibre.org/" target="_blank" rel="noreferrer">MapLibre GL JS</a>{" "}

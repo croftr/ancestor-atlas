@@ -48,14 +48,117 @@ export interface BasemapTheme {
   line: string;
   /** Ice sheets of the time (map/paleo.ts). */
   ice: string;
+  /** Physical geography & cartographic labels (map/geography.ts). */
+  river: string;
+  lake: string;
+  reliefLand: number;
+  reliefOcean: number;
+  waterLabel: string;
+  waterHalo: string;
+  riverLabel: string;
+  riverHalo: string;
+  landLabel: string;
+  landHalo: string;
+  iceLabel: string;
+  iceHalo: string;
 }
 
 export const BASEMAP_THEMES: Record<string, BasemapTheme> = {
-  slate: { label: "Slate", bg: "#3b4f66", fill: "#8d9bab", line: "#c3ccd6", ice: "#e8eff6" },
-  atlas: { label: "Atlas", bg: "#a9c6d9", fill: "#ece3c8", line: "#9c8f69", ice: "#ffffff" },
-  natural: { label: "Natural", bg: "#8fb3c4", fill: "#b9c79a", line: "#6f8a5c", ice: "#f2f7fa" },
-  dusk: { label: "Dusk", bg: "#1f3a54", fill: "#d9c9a3", line: "#8a7b57", ice: "#eef3f8" },
-  night: { label: "Night", bg: "#0a1424", fill: "#2a3652", line: "#5b6f96", ice: "#9fb2d1" },
+  slate: {
+    label: "Slate",
+    bg: "#3b4f66",
+    fill: "#8d9bab",
+    line: "#c3ccd6",
+    ice: "#e8eff6",
+    river: "#4b6a87",
+    lake: "#425b75",
+    reliefLand: 0.42,
+    reliefOcean: 0.24,
+    waterLabel: "#c3d7ea",
+    waterHalo: "rgba(42, 58, 77, 0.82)",
+    riverLabel: "#21364c",
+    riverHalo: "rgba(141, 155, 171, 0.85)",
+    landLabel: "#26313d",
+    landHalo: "rgba(141, 155, 171, 0.82)",
+    iceLabel: "#3e556e",
+    iceHalo: "rgba(232, 239, 246, 0.85)",
+  },
+  atlas: {
+    label: "Atlas",
+    bg: "#a9c6d9",
+    fill: "#ece3c8",
+    line: "#9c8f69",
+    ice: "#ffffff",
+    river: "#5b89a8",
+    lake: "#8fb3ca",
+    reliefLand: 0.40,
+    reliefOcean: 0.22,
+    waterLabel: "#2d516b",
+    waterHalo: "rgba(169, 198, 217, 0.82)",
+    riverLabel: "#2d5876",
+    riverHalo: "rgba(236, 227, 200, 0.88)",
+    landLabel: "#5b4f35",
+    landHalo: "rgba(236, 227, 200, 0.85)",
+    iceLabel: "#4a6178",
+    iceHalo: "rgba(255, 255, 255, 0.88)",
+  },
+  natural: {
+    label: "Natural",
+    bg: "#8fb3c4",
+    fill: "#b9c79a",
+    line: "#6f8a5c",
+    ice: "#f2f7fa",
+    river: "#4d7d94",
+    lake: "#769eb1",
+    reliefLand: 0.42,
+    reliefOcean: 0.22,
+    waterLabel: "#234659",
+    waterHalo: "rgba(143, 179, 196, 0.82)",
+    riverLabel: "#265066",
+    riverHalo: "rgba(185, 199, 154, 0.86)",
+    landLabel: "#3d4d2f",
+    landHalo: "rgba(185, 199, 154, 0.84)",
+    iceLabel: "#455e73",
+    iceHalo: "rgba(242, 247, 250, 0.88)",
+  },
+  dusk: {
+    label: "Dusk",
+    bg: "#1f3a54",
+    fill: "#d9c9a3",
+    line: "#8a7b57",
+    ice: "#eef3f8",
+    river: "#4d7899",
+    lake: "#375e7d",
+    reliefLand: 0.44,
+    reliefOcean: 0.24,
+    waterLabel: "#b7d3e8",
+    waterHalo: "rgba(18, 36, 54, 0.8)",
+    riverLabel: "#2a4f6d",
+    riverHalo: "rgba(217, 201, 163, 0.85)",
+    landLabel: "#564830",
+    landHalo: "rgba(217, 201, 163, 0.82)",
+    iceLabel: "#415975",
+    iceHalo: "rgba(238, 243, 248, 0.85)",
+  },
+  night: {
+    label: "Night",
+    bg: "#0a1424",
+    fill: "#2a3652",
+    line: "#5b6f96",
+    ice: "#9fb2d1",
+    river: "#4b719e",
+    lake: "#15253d",
+    reliefLand: 0.36,
+    reliefOcean: 0.28,
+    waterLabel: "#89aed1",
+    waterHalo: "rgba(10, 20, 36, 0.85)",
+    riverLabel: "#8fb7de",
+    riverHalo: "rgba(42, 54, 82, 0.88)",
+    landLabel: "#a8b8d4",
+    landHalo: "rgba(42, 54, 82, 0.85)",
+    iceLabel: "#1e2e47",
+    iceHalo: "rgba(159, 178, 209, 0.85)",
+  },
 };
 
 export const DEFAULT_BASEMAP = "dusk";
