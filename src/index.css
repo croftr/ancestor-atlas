@@ -716,7 +716,79 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .time-slider .chips {
   /* Wraps and centres rather than scrolling; at normal widths everything fits on one row. */
   flex-wrap: wrap; justify-content: center; overflow: visible;
-  gap: 4px; padding: 8px 0 2px; margin-top: 2px; border-top: 1px solid rgba(255, 255, 255, 0.06);
+  gap: 4px; padding: 6px 0 1px; margin-top: 2px; border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.time-slider .chips.collapsed { display: none; }
+.chips-toggle {
+  margin-left: auto;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 500; line-height: 1.4;
+  color: #9aa8c4;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.chips-toggle:hover { background: rgba(255, 255, 255, 0.12); color: #e8ecf4; border-color: rgba(255, 255, 255, 0.2); }
+.chips-toggle.open { color: #cbd6eb; border-color: rgba(142, 197, 255, 0.24); background: rgba(142, 197, 255, 0.08); }
+.chips-toggle:focus-visible { outline: 2px solid #8ec5ff; outline-offset: 2px; }
+
+/* Desktop: put transport controls beside the year readout so the bar stays compact with the period strips. */
+@media (min-width: 901px) {
+  .app:not(.touring) .time-slider {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 14px;
+    padding: 10px 14px 8px;
+  }
+  .app:not(.touring) .time-slider .year-readout {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 1.55rem;
+    line-height: 1.15;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .app:not(.touring) .time-slider .controls {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+  .app:not(.touring) .time-slider .controls button { padding: 4px 10px; }
+  .app:not(.touring) .time-slider .controls .ctl-tour { padding: 4px 10px; }
+  .app:not(.touring) .time-slider .year-sub {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 2px;
+    align-items: center;
+  }
+  .app:not(.touring) .time-slider .range-wrap,
+  .app:not(.touring) .time-slider .span-track,
+  .app:not(.touring) .time-slider .time-strips,
+  .app:not(.touring) .time-slider .ticks,
+  .app:not(.touring) .time-slider .chips {
+    grid-column: 1 / -1;
+  }
+  .app:not(.touring) .time-slider .range { height: 24px; margin: 0; }
+  .app:not(.touring) .time-slider .preset-mark { top: 1px; }
+  .app:not(.touring) .time-slider .ticks { height: 16px; }
+
+  /* If a dragged info card narrows the desktop bar below 600px, stack controls cleanly below the sub-line. */
+  @container (max-width: 600px) {
+    .app:not(.touring) .time-slider .year-readout { grid-column: 1 / -1; }
+    .app:not(.touring) .time-slider .controls {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      justify-content: center;
+      margin: 4px 0 2px;
+    }
+  }
 }
 .era-chip {
   display: inline-flex; align-items: center; gap: 4px;

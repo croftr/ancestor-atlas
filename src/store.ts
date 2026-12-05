@@ -50,6 +50,7 @@ const CLIMATE_PANEL_KEY = "history-globe.climate-panel";
 const LEGEND_PANEL_KEY = "history-globe.legend-panel";
 const AGES_STRIP_KEY = "history-globe.ages-strip";
 const GEO_STRIP_KEY = "history-globe.geo-strip";
+const ERA_CHIPS_KEY = "history-globe.era-chips";
 
 /** A layer setting that is on unless turned off in Settings (remembered per browser). */
 function loadOn(key: string): boolean {
@@ -121,6 +122,8 @@ interface AppState {
   agesStrip: boolean | null;
   /** Show the geological epochs strip on the globe's time slider (null = on on desktop, off on mobile). */
   geoStrip: boolean | null;
+  /** Show the jump-to era shortcut chips on the globe's time slider (desktop; remembered per browser). */
+  eraChips: boolean;
   introOpen: boolean;
   /** Camera request for the map; a new object each time so repeated requests still fire. */
   /** `gentle`: pan there without zooming out (stepping through sites). */
@@ -263,6 +266,7 @@ interface AppState {
   setLegendPanel(on: boolean): void;
   setAgesStrip(on: boolean): void;
   setGeoStrip(on: boolean): void;
+  setEraChips(on: boolean): void;
   setIntroOpen(open: boolean): void;
 }
 
@@ -292,6 +296,7 @@ export const useStore = create<AppState>((set, get) => ({
   legendPanel: loadOn(LEGEND_PANEL_KEY),
   agesStrip: loadTri(AGES_STRIP_KEY),
   geoStrip: loadTri(GEO_STRIP_KEY),
+  eraChips: loadOn(ERA_CHIPS_KEY),
   introOpen: isIntroHash(),
   flyTo: null,
   tour: null,
@@ -630,6 +635,10 @@ export const useStore = create<AppState>((set, get) => ({
   setGeoStrip: (on) => {
     saveOn(GEO_STRIP_KEY, on);
     set({ geoStrip: on });
+  },
+  setEraChips: (on) => {
+    saveOn(ERA_CHIPS_KEY, on);
+    set({ eraChips: on });
   },
 }));
 

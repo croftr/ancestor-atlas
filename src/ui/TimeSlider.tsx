@@ -105,6 +105,8 @@ export default function TimeSlider() {
   const stacked = useMediaQuery(STACKED_QUERY);
   const agesStripPref = useStore((s) => s.agesStrip);
   const geoStripPref = useStore((s) => s.geoStrip);
+  const eraChips = useStore((s) => s.eraChips);
+  const setEraChips = useStore((s) => s.setEraChips);
   const showAgesStrip = resolveStrip(agesStripPref, stacked);
   const showGeoStrip = resolveStrip(geoStripPref, stacked);
   // Jump-to chips, each landing on its event's year (snapped to the slider, so the event is in view).
@@ -259,6 +261,28 @@ export default function TimeSlider() {
             )}
           </button>
         )}
+        {!stacked && presets.length > 0 && (
+          <button
+            type="button"
+            className={`chips-toggle${eraChips ? " open" : ""}`}
+            onClick={() => setEraChips(!eraChips)}
+            aria-expanded={eraChips}
+            aria-controls="era-shortcuts"
+            title={eraChips ? "Hide jump-to shortcuts" : "Show jump-to shortcuts"}
+          >
+            Jump to
+            <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+              <path
+                d={eraChips ? "M2.5 7.5 6 4l3.5 3.5" : "M2.5 4.5 6 8l3.5-3.5"}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+        )}
       </div>
       {touring ? (
         <TourBar />
@@ -327,7 +351,11 @@ export default function TimeSlider() {
       {climateOpen && climate && (
         <ClimatePopover climate={climate} year={null} left={yearToPos(year)} onClose={() => setClimateOpen(false)} />
       )}
-      <div id="era-shortcuts" className={`chips${shortcutsOpen ? " open" : ""}`} style={touring ? { display: "none" } : undefined}>
+      <div
+        id="era-shortcuts"
+        className={`chips${shortcutsOpen ? " open" : ""}${!stacked && !eraChips ? " collapsed" : ""}`}
+        style={touring ? { display: "none" } : undefined}
+      >
         {presets.map((e) => (
           <button
             key={e.label}
