@@ -2029,6 +2029,29 @@
     - { url: /images/extra/canaanite-city-states-2.webp, credit: "Daderot, CC0, via Wikimedia Commons", caption: "Ivory plaque of a griffin from Megiddo, Late Bronze Age, 1300–1200 BCE (Oriental Institute Museum, Chicago)", source: "https://commons.wikimedia.org/wiki/File:Griffin_plaque,_Megiddo,_Stratum_VIIA,_Late_Bronze_IIB,_1300-1200_BC,_ivory_-_Oriental_Institute_Museum,_University_of_Chicago_-_DSC07715.JPG" }
     - { url: /images/extra/canaanite-city-states-3.webp, credit: "Jastrow, CC BY 2.5, via Wikimedia Commons", caption: "Amarna letter EA 362 from Rib-Hadda of Byblos to the pharaoh, 14th century BCE (Louvre)", source: "https://commons.wikimedia.org/wiki/File:Letter_Rib_Addi_Louvre_AO7093.jpg" }
     - { url: /images/extra/canaanite-city-states-4.webp, credit: "Gary Todd, CC0, via Wikimedia Commons", caption: "Basalt stele from the holy of holies of the Orthostat Temple at Hazor, 15th–13th century BCE (Israel Museum, Jerusalem)", source: "https://commons.wikimedia.org/wiki/File:Basalt_Stele,_Holy_of_Holies,_Orthostat_Temple,_Hazor,_15th-13th_C._BC_(43167790192).jpg" }
+# Span from English Wikipedia: Elshanka_culture@1380619940 (7th millennium BC; pots dated from 6700 BC onwards,
+# succeeded by the Middle Volga culture after the cooling around 6200 BC).
+- id: elshanka
+  name: Elshanka culture
+  category: culture
+  start_year: -6999
+  end_year: -5999
+  description: "In the 7th millennium BCE, hunter-gatherers and fishers along the Samara and Sok rivers of the middle Volga made the oldest pottery known in Europe. Without permanent villages or farming, the people of the Elshanka culture camped seasonally where rivers met, leaving small clusters of individual graves. From around 6700 BCE they coiled pots from clay-rich pond mud and fired them in open fires, leaving them plain or lightly decorated. Their ceramic tradition is thought to have spread west across the steppe toward the Dnieper and the Bug–Dniester region. After a sharp cooling around 6200 BCE, Elshanka gave way to the Middle Volga and later Samara cultures."
+  wikipedia_url: https://en.wikipedia.org/wiki/Elshanka_culture
+  wikidata: Q4175160
+  related_ids: [bug-dniester]
+  source_ids: []
+# Span from English Wikipedia: Bug–Dniester_culture@1383604126 (6300-5000 BC).
+- id: bug-dniester
+  name: Bug–Dniester culture
+  category: culture
+  start_year: -6299
+  end_year: -4999
+  description: "Between about 6300 and 5000 BCE, communities along the Dniester and Southern Bug rivers in today's Moldova and Ukraine bridged the worlds of steppe foragers and Balkan farmers. Growing out of local Mesolithic groups who hunted aurochs, deer and boar and fished the rivers, they began making pointed-base pots around 6200 BCE in a style linked to the Elshanka culture of the middle Volga. When Körös farmers reached the Prut and Siret valleys around 5800–5700 BCE, Bug–Dniester people copied their pottery and took up einkorn, emmer, spelt, barley, cattle and pigs—some of the earliest farming and herding on the edge of the Pontic–Caspian steppe. Its late phase merged into the Linear Pottery tradition."
+  wikipedia_url: https://en.wikipedia.org/wiki/Bug%E2%80%93Dniester_culture
+  wikidata: Q1002169
+  related_ids: [elshanka, starcevo-koros-cris, linear-pottery, cucuteni-trypillia]
+  source_ids: []
 # Span from English Wikipedia: Halaf_culture@1372302292.
 - id: halaf
   name: Halaf culture
