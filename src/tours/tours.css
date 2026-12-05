@@ -82,6 +82,7 @@
 .app.touring .time-slider .year-sub,
 .app.touring .time-slider .preset-marks,
 .app.touring .time-slider .span-track,
+.app.touring .time-slider .time-strips,
 .app.touring .time-slider .ticks { display: none; }
 .app.touring .time-slider .range-wrap { margin-bottom: 2px; }
 /* Desktop: the tour's name and stop lead on the left; the year sits on the right, above the buttons.
@@ -190,6 +191,7 @@
   .app.view-globe.touring .year-sub,
   .app.view-globe.touring .range-wrap,
   .app.view-globe.touring .span-track,
+  .app.view-globe.touring .time-strips,
   .app.view-globe.touring .ticks,
   .app.view-globe.touring .tour-bar-title,
   .app.view-globe.touring .tour-bar-stop { display: none; }

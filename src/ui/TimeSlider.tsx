@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { useStore } from "../store";
+import { resolveStrip, useStore } from "../store";
 import { CATEGORY_STYLE, ERA_PRESETS, STACKED_QUERY, TIMELINE_ERAS } from "../config";
 import { erasFor } from "../timeline/layout";
 import { useMediaQuery } from "./useMediaQuery";
 import { useData } from "../map/data";
 import EraIcon from "./EraIcon";
 import ClimatePopover from "./ClimatePopover";
+import TimeStrips from "./TimeStrips";
 import { kaOf, stageAt, stageName, useClimate, valueAt } from "../time/climate";
 import { usePaleo, snapshotAt } from "../map/paleo";
 import TourBar, { TourPicker } from "../tours/TourBar";
@@ -99,6 +100,10 @@ export default function TimeSlider() {
   const eras = useMemo(() => (data ? erasFor(data.entities, TIMELINE_ERAS) : []), [data]);
   const era = eras.find((e) => year < e.end) ?? eras.at(-1);
   const stacked = useMediaQuery(STACKED_QUERY);
+  const agesStripPref = useStore((s) => s.agesStrip);
+  const geoStripPref = useStore((s) => s.geoStrip);
+  const showAgesStrip = resolveStrip(agesStripPref, stacked);
+  const showGeoStrip = resolveStrip(geoStripPref, stacked);
   // Jump-to chips, each landing on its event's year (snapped to the slider, so the event is in view).
   const presets = useMemo(
     () =>
@@ -302,6 +307,12 @@ export default function TimeSlider() {
           />
         )}
       </div>
+      <TimeStrips
+        year={year}
+        showAges={showAgesStrip}
+        showGeo={showGeoStrip}
+        suppressTooltip={climateOpen || touring}
+      />
       <div className="ticks">
         {POS_BREAKS.map((p, i) => (
           <span key={i} className="tick" style={{ left: `${p * 100}%` }}>

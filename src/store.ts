@@ -48,6 +48,8 @@ function loadDnaColour(): DnaColour {
 }
 const CLIMATE_PANEL_KEY = "history-globe.climate-panel";
 const LEGEND_PANEL_KEY = "history-globe.legend-panel";
+const AGES_STRIP_KEY = "history-globe.ages-strip";
+const GEO_STRIP_KEY = "history-globe.geo-strip";
 
 /** A layer setting that is on unless turned off in Settings (remembered per browser). */
 function loadOn(key: string): boolean {
@@ -57,6 +59,21 @@ function loadOn(key: string): boolean {
     return true;
   }
 }
+
+/** A setting whose default depends on screen size (null = use device default: on on desktop, off on mobile). */
+function loadTri(key: string): boolean | null {
+  try {
+    const v = localStorage.getItem(key);
+    if (v === "on") return true;
+    if (v === "off") return false;
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+/** Resolves a tri-state timebar strip preference: desktop defaults on, small screens default off. */
+export const resolveStrip = (pref: boolean | null, stacked: boolean): boolean => pref ?? !stacked;
 
 function saveOn(key: string, on: boolean) {
   try {
@@ -100,6 +117,10 @@ interface AppState {
   climatePanel: boolean;
   /** Show the legend panel (top left; ui/Legend.tsx). */
   legendPanel: boolean;
+  /** Show the archaeological ages strip on the globe's time slider (null = on on desktop, off on mobile). */
+  agesStrip: boolean | null;
+  /** Show the geological epochs strip on the globe's time slider (null = on on desktop, off on mobile). */
+  geoStrip: boolean | null;
   introOpen: boolean;
   /** Camera request for the map; a new object each time so repeated requests still fire. */
   /** `gentle`: pan there without zooming out (stepping through sites). */
@@ -240,6 +261,8 @@ interface AppState {
   setPlaceMode(on: boolean): void;
   setClimatePanel(on: boolean): void;
   setLegendPanel(on: boolean): void;
+  setAgesStrip(on: boolean): void;
+  setGeoStrip(on: boolean): void;
   setIntroOpen(open: boolean): void;
 }
 
@@ -267,6 +290,8 @@ export const useStore = create<AppState>((set, get) => ({
   placeMode: false,
   climatePanel: loadOn(CLIMATE_PANEL_KEY),
   legendPanel: loadOn(LEGEND_PANEL_KEY),
+  agesStrip: loadTri(AGES_STRIP_KEY),
+  geoStrip: loadTri(GEO_STRIP_KEY),
   introOpen: isIntroHash(),
   flyTo: null,
   tour: null,
@@ -597,6 +622,14 @@ export const useStore = create<AppState>((set, get) => ({
   setLegendPanel: (on) => {
     saveOn(LEGEND_PANEL_KEY, on);
     set({ legendPanel: on });
+  },
+  setAgesStrip: (on) => {
+    saveOn(AGES_STRIP_KEY, on);
+    set({ agesStrip: on });
+  },
+  setGeoStrip: (on) => {
+    saveOn(GEO_STRIP_KEY, on);
+    set({ geoStrip: on });
   },
 }));
 

@@ -183,10 +183,14 @@
   .app.view-globe .controls button:focus-visible { outline: 2px solid #8ec5ff; outline-offset: 1px; }
   .app.view-globe .range-wrap,
   .app.view-globe .span-track,
+  .app.view-globe .time-strips,
   .app.view-globe .ticks { grid-column: 1 / -1; }
 
   .app.view-globe .span-track { height: 3px; margin: -2px 10px 2px; }
   .app.view-globe .span-band { height: 3px; }
+  .app.view-globe .time-strips { margin: 1px 10px 3px; gap: 2px; }
+  .app.view-globe .time-strip-row { height: 14px; }
+  .app.view-globe .time-strip-label { font-size: 0.58rem; }
   .app.view-globe .ticks { height: 14px; margin: 0 10px; }
   .app.view-globe .tick { font-size: 0.62rem; color: #6f7a92; }
   .app.view-globe .tick-long { display: none; }

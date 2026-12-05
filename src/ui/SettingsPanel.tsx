@@ -1,6 +1,6 @@
 import { BASEMAP_THEMES, STACKED_QUERY } from "../config";
 import { useMediaQuery } from "./useMediaQuery";
-import { useStore } from "../store";
+import { resolveStrip, useStore } from "../store";
 
 /** The keyboard shortcuts the app already listens for (TimeSlider, InfoPanel, SearchBox). */
 const SHORTCUTS: [keys: string[], what: string][] = [
@@ -31,8 +31,14 @@ export default function SettingsContent() {
   const setLegendPanel = useStore((s) => s.setLegendPanel);
   const climatePanel = useStore((s) => s.climatePanel);
   const setClimatePanel = useStore((s) => s.setClimatePanel);
+  const agesStripPref = useStore((s) => s.agesStrip);
+  const setAgesStrip = useStore((s) => s.setAgesStrip);
+  const geoStripPref = useStore((s) => s.geoStrip);
+  const setGeoStrip = useStore((s) => s.setGeoStrip);
   // The climate panel needs room beside the globe: not offered on small screens.
   const stacked = useMediaQuery(STACKED_QUERY);
+  const agesStrip = resolveStrip(agesStripPref, stacked);
+  const geoStrip = resolveStrip(geoStripPref, stacked);
 
   return (
     <div className="settings-group">
@@ -97,6 +103,21 @@ export default function SettingsContent() {
           </span>
         </label>
       )}
+      <div className="settings-label">On the time bar</div>
+      <label className="settings-check">
+        <input type="checkbox" checked={agesStrip} onChange={(e) => setAgesStrip(e.target.checked)} />
+        <span>
+          Archaeological ages
+          <span className="muted">Paleolithic, Mesolithic, Neolithic, Bronze and Iron Ages aligned with the slider.</span>
+        </span>
+      </label>
+      <label className="settings-check">
+        <input type="checkbox" checked={geoStrip} onChange={(e) => setGeoStrip(e.target.checked)} />
+        <span>
+          Geological epochs
+          <span className="muted">Miocene, Pliocene, Pleistocene and Holocene aligned with the slider.</span>
+        </span>
+      </label>
       {hasKeyboard && (
         <>
           <div className="settings-label">Keyboard shortcuts</div>

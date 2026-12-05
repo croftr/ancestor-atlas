@@ -4,6 +4,7 @@
 // stay last. A new stylesheet goes here; styles.test.ts fails if a component imports one itself.
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./index.css";
+import "./ui/time-strips.css";
 import "./dna/dna.css";
 import "./ui/events.css";
 import "./audio/listen.css";
