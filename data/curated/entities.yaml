@@ -2037,10 +2037,20 @@
   start_year: -6999
   end_year: -5999
   description: "In the 7th millennium BCE, hunter-gatherers and fishers along the Samara and Sok rivers of the middle Volga made the oldest pottery known in Europe. Without permanent villages or farming, the people of the Elshanka culture camped seasonally where rivers met, leaving small clusters of individual graves. From around 6700 BCE they coiled pots from clay-rich pond mud and fired them in open fires, leaving them plain or lightly decorated. Their ceramic tradition is thought to have spread west across the steppe toward the Dnieper and the Bug–Dniester region. After a sharp cooling around 6200 BCE, Elshanka gave way to the Middle Volga and later Samara cultures."
+  narration: { src: narration/cultures/elshanka-v1.mp3, credit: "AI-generated narration (ElevenLabs)", text_hash: "0dee005584" }
+  image_url: /images/cultures/elshanka.webp
+  image_credit: AI-generated illustration
+  video: { src: video/cultures/elshanka-v1.mp4, credit: "AI-generated video (Google Veo)" }
+  image_caption: "Seasonal camp of the Elshanka culture at a river confluence on the middle Volga: hide-and-branch shelters, a potter coiling and firing plain and dot-impressed pots in an open hearth, and a fisherman mending a net beside a dugout canoe and freshly caught fish"
   wikipedia_url: https://en.wikipedia.org/wiki/Elshanka_culture
   wikidata: Q4175160
   related_ids: [bug-dniester]
   source_ids: []
+  extra_images:
+    - { url: /images/extra/elshanka-1.webp, credit: "Hetane, public domain, via Wikimedia Commons", caption: "The Sok River in Krasnoyarsky District, Samara Oblast, where the Lebyazhinka IV Elshanka burial site lies", source: "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B5%D0%BA%D0%B0_%D0%A1%D0%BE%D0%BA_%D0%B2_%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D1%8F%D1%80%D1%81%D0%BA%D0%BE%D0%BC_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5_%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B9_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D0%B8.jpg" }
+    - { url: /images/extra/elshanka-2.webp, credit: "Алексей Задонский, CC BY-SA 4.0, via Wikimedia Commons", caption: "The Sok River meeting the Volga facing the Zhiguli Hills at the Samara Bend, heartland of the Elshanka culture", source: "https://commons.wikimedia.org/wiki/File:63_%D0%92%D0%B8%D0%B4_%D1%81_%D1%80%D1%83%D1%81%D0%BB%D0%B0_%D1%80%D0%B5%D0%BA%D0%B8_%D0%A1%D0%BE%D0%BA_%D0%B2_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D1%83_%D0%B5%D0%B5_%D1%83%D1%81%D1%82%D1%8C%D1%8F_%D0%B8_%D0%96%D0%B8%D0%B3%D1%83%D0%BB%D1%91%D0%B2%D1%81%D0%BA%D0%B8%D1%85_%D0%B3%D0%BE%D1%80_%D0%B1%D0%BB%D0%B8%D0%B7_%D0%B3._%D0%92%D0%BE%D0%BB%D0%B6%D1%81%D0%BA%D0%B8%D0%B9.jpg" }
+    - { url: /images/extra/elshanka-3.webp, credit: "Сергей Владимирович, CC BY-SA 3.0, via Wikimedia Commons", caption: "Panorama of the Samara Bend and Zhiguli Hills from the mouth of the Sok River", source: "https://commons.wikimedia.org/wiki/File:Samarskaya_luka.jpg" }
+    - { url: /images/extra/elshanka-4.webp, credit: "Zarinafil, CC BY-SA 4.0, via Wikimedia Commons", caption: "Forest-steppe river landscape in the Buzuluk area of Orenburg Oblast, where the Elshanka type sites lie along the Samara valley", source: "https://commons.wikimedia.org/wiki/File:%D0%A0._%D0%91%D0%BE%D1%80%D0%BE%D0%B2%D0%BA%D0%B0_%D0%91%D1%83%D0%B7%D1%83%D0%BB%D1%83%D0%BA%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B1%D0%BE%D1%80%D0%B0.jpg" }
 # Span from English Wikipedia: Bug–Dniester_culture@1383604126 (6300-5000 BC).
 - id: bug-dniester
   name: Bug–Dniester culture
@@ -2048,10 +2058,20 @@
   start_year: -6299
   end_year: -4999
   description: "Between about 6300 and 5000 BCE, communities along the Dniester and Southern Bug rivers in today's Moldova and Ukraine bridged the worlds of steppe foragers and Balkan farmers. Growing out of local Mesolithic groups who hunted aurochs, deer and boar and fished the rivers, they began making pointed-base pots around 6200 BCE in a style linked to the Elshanka culture of the middle Volga. When Körös farmers reached the Prut and Siret valleys around 5800–5700 BCE, Bug–Dniester people copied their pottery and took up einkorn, emmer, spelt, barley, cattle and pigs—some of the earliest farming and herding on the edge of the Pontic–Caspian steppe. Its late phase merged into the Linear Pottery tradition."
+  narration: { src: narration/cultures/bug-dniester-v1.mp3, credit: "AI-generated narration (ElevenLabs)", text_hash: "db7745ecb9" }
+  image_url: /images/cultures/bug-dniester.webp
+  image_credit: AI-generated illustration
+  video: { src: video/cultures/bug-dniester-v1.mp4, credit: "AI-generated video (Google Veo)" }
+  image_caption: "Neolithic riverside village of the Bug–Dniester culture: a potter incising wavy lines on a pointed-bottom jar beside a basket of wheat and a hearth, cattle and pigs by a wattle pen, and a hunter-fisher returning from the river with pike"
   wikipedia_url: https://en.wikipedia.org/wiki/Bug%E2%80%93Dniester_culture
   wikidata: Q1002169
   related_ids: [elshanka, starcevo-koros-cris, linear-pottery, cucuteni-trypillia]
   source_ids: []
+  extra_images:
+    - { url: /images/extra/bug-dniester-1.webp, credit: "Михайло Потупчик, CC BY-SA 4.0, via Wikimedia Commons", caption: "Neolithic settlement site of the Bug–Dniester culture at Ostapkivtsi in the Southern Bug basin, Ukraine", source: "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D1%82%D0%B0%D0%BF%D0%BA%D1%96%D0%B2%D1%86%D1%96_%D0%B1%D1%83%D0%B3%D0%BE-%D0%B4%D0%BD%D1%96%D1%81%D1%82%D1%80%D0%BE%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_1.jpg" }
+    - { url: /images/extra/bug-dniester-2.webp, credit: "Михайло Потупчик, CC BY-SA 4.0, via Wikimedia Commons", caption: "Landscape of the Bug–Dniester Neolithic site at Ostapkivtsi, Ukraine", source: "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D1%82%D0%B0%D0%BF%D0%BA%D1%96%D0%B2%D1%86%D1%96_%D0%B1%D1%83%D0%B3%D0%BE-%D0%B4%D0%BD%D1%96%D1%81%D1%82%D1%80%D0%BE%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_2.jpg" }
+    - { url: /images/extra/bug-dniester-3.webp, credit: "Haidamac, CC BY-SA 4.0, via Wikimedia Commons", caption: "Granite rapids of the Southern Bug near Hrushivka in Buh's Gard, where many Bug–Dniester fishing camps lay", source: "https://commons.wikimedia.org/wiki/File:Buh_rapids_near_Hrushivka_48-203-5004_DSC_4390.jpg" }
+    - { url: /images/extra/bug-dniester-4.webp, credit: "Avereanu, CC BY-SA 4.0, via Wikimedia Commons", caption: "The Dniester River near Soroca in northern Moldova, close to the early Bug–Dniester sites of Soroki II and V", source: "https://commons.wikimedia.org/wiki/File:Nistru_la_s._Oclanda,_Soroca_1.jpg" }
 # Span from English Wikipedia: Halaf_culture@1372302292.
 - id: halaf
   name: Halaf culture
