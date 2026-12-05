@@ -813,5 +813,13 @@ export const AMBIENCE: Record<string, Ambience> = {
     prompt: "Muffled resonant clinking of bronze khopesh swords and spear shafts, crackle of flickering oil torches and braziers, bare feet shifting on ancient stone flagstones, and echoes of deep ceremonial breathing within the cavernous stone hall",
     sound: { src: "ambience/civilizations/ankhwennefer-v1.mp3", credit: "AI-generated sound (Google Veo)", prompt_hash: "331cf151ac" },
   },
+  elshanka: {
+    prompt: "Gentle river water lapping against a muddy bank and wooden dugout canoe, soft crackling of an open hearth fire with pottery firing in embers, quiet rustle of reeds and birch leaves in a late-afternoon steppe breeze, and distant river birds",
+    sound: { src: "ambience/cultures/elshanka-v1.mp3", credit: "AI-generated sound (Google Veo)", prompt_hash: "0566f01533" },
+  },
+  "bug-dniester": {
+    prompt: "Crackling stone-ringed campfire beside a riverside village, soft wooden stylus scraping wet clay, distant cattle lowing and pigs grunting near a wattle pen, gentle river water and breeze rustling weeping willows and reeds",
+    sound: { src: "ambience/cultures/bug-dniester-v1.mp3", credit: "AI-generated sound (Google Veo)", prompt_hash: "4cea7151ee" },
+  },
 };
 
