@@ -7,6 +7,7 @@ import { useData } from "../map/data";
 import EraIcon from "./EraIcon";
 import ClimatePopover from "./ClimatePopover";
 import TimeStrips from "./TimeStrips";
+import { sliderEraLabel } from "../time/periods";
 import { kaOf, stageAt, stageName, useClimate, valueAt } from "../time/climate";
 import { usePaleo, snapshotAt } from "../map/paleo";
 import TourBar, { TourPicker } from "../tours/TourBar";
@@ -95,10 +96,12 @@ export default function TimeSlider() {
     if (touring) setClimateOpen(false);
   }, [touring]);
 
-  // The era the year falls in ("Early Homo"), as on the timeline and Events page. On small
-  // screens it's also the button that opens the jump-to shortcuts (hidden there for space).
+  // The era label under the year: human-evolution eras before the Mesolithic, then the
+  // archaeological age strip's period (Mesolithic onward) regardless of whether the strip is shown.
+  // On small screens it's also the button that opens the jump-to shortcuts (hidden there for space).
   const eras = useMemo(() => (data ? erasFor(data.entities, TIMELINE_ERAS) : []), [data]);
   const era = eras.find((e) => year < e.end) ?? eras.at(-1);
+  const eraLabel = sliderEraLabel(year, era?.label);
   const stacked = useMediaQuery(STACKED_QUERY);
   const agesStripPref = useStore((s) => s.agesStrip);
   const geoStripPref = useStore((s) => s.geoStrip);
@@ -210,7 +213,7 @@ export default function TimeSlider() {
         {formatYear(year).includes(" million ") && <span className="year-short">{formatYear(year).replace(" million ", "M ")}</span>}
       </div>
       <div className="year-sub">
-        {era &&
+        {eraLabel &&
           (stacked ? (
             <button
               className="era-btn"
@@ -219,13 +222,13 @@ export default function TimeSlider() {
               aria-controls="era-shortcuts"
               title="Jump to a moment"
             >
-              {era.label}
+              {eraLabel}
               <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
                 <path d={shortcutsOpen ? "M2.5 7.5 6 4l3.5 3.5" : "M2.5 4.5 6 8l3.5-3.5"} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
           ) : (
-            <span className="era-name">{era.label}</span>
+            <span className="era-name">{eraLabel}</span>
           ))}
         <span className="muted resolution">
           Each step: {resolution.toLocaleString("en-US")} years

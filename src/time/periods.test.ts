@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MAX_YEAR, MIN_YEAR } from "./scale";
-import { ARCHAEOLOGICAL_AGES, GEOLOGICAL_EPOCHS, periodAt, periodBounds, periodLabel, type TimePeriod } from "./periods";
+import { ARCHAEOLOGICAL_AGES, GEOLOGICAL_EPOCHS, periodAt, periodBounds, periodLabel, sliderEraLabel, type TimePeriod } from "./periods";
 
 function expectContiguous(periods: TimePeriod[]) {
   expect(periods[0].startYear).toBe(MIN_YEAR);
@@ -52,5 +52,16 @@ describe("time periods", () => {
     expect(periodLabel(meso, 90)).toBe("Mesolithic");
     expect(periodLabel(meso, 44)).toBe("Meso.");
     expect(periodLabel(meso, 18)).toBe("");
+  });
+
+  it("uses the archaeological age label on the slider from Mesolithic onward", () => {
+    expect(sliderEraLabel(-1_799_999, "Early Homo")).toBe("Early Homo");
+    expect(sliderEraLabel(-10_000, "Late Ice Age")).toBe("Late Ice Age");
+    expect(sliderEraLabel(-9_999, "Neolithic")).toBe("Mesolithic");
+    expect(sliderEraLabel(-7_999, "Neolithic")).toBe("Neolithic");
+    expect(sliderEraLabel(-3_399, "Civilizations")).toBe("Neolithic");
+    expect(sliderEraLabel(-3_299, "Civilizations")).toBe("Bronze Age");
+    expect(sliderEraLabel(-1_199, "Civilizations")).toBe("Iron Age");
+    expect(sliderEraLabel(MAX_YEAR, "Civilizations")).toBe("Iron Age");
   });
 });

@@ -198,3 +198,15 @@ export function periodLabel(period: TimePeriod, widthPx: number): string {
   if (widthPx >= shortMin) return period.shortLabel;
   return "";
 }
+
+const MESOLITHIC_START = ARCHAEOLOGICAL_AGES.find((p) => p.id === "mesolithic")!.startYear;
+
+/**
+ * Era label shown under the year on the globe's time slider: from the Mesolithic onward it
+ * always matches the archaeological age strip (even if the strip is hidden); earlier on it
+ * keeps the broader human-evolution era label ("Earliest hominins", "Early Homo", etc.).
+ */
+export function sliderEraLabel(year: number, fallbackEra?: string): string | undefined {
+  if (year >= MESOLITHIC_START) return periodAt(ARCHAEOLOGICAL_AGES, year)?.label ?? fallbackEra;
+  return fallbackEra;
+}
