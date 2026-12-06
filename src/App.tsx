@@ -20,7 +20,7 @@ import { readTourHash, useGlobeLink } from "./globeLink";
 import { usePageTitle } from "./pageTitle";
 import { useAnalytics } from "./analytics";
 
-// The pages and the intro dialog load when first opened, so a visit to the globe downloads only the
+// The pages load when first opened, so a visit to the globe downloads only the
 // globe (their stylesheets are in styles.ts with the rest).
 const ToursPage = lazy(() => import("./tours/ToursPage"));
 const NewsPage = lazy(() => import("./news/NewsPage"));
@@ -31,7 +31,7 @@ const SpeciesPage = lazy(() => import("./browse/SpeciesPage"));
 const CivilizationsPage = lazy(() => import("./browse/CivilizationsPage"));
 const CitiesPage = lazy(() => import("./browse/CitiesPage"));
 const SkyPage = lazy(() => import("./sky/SkyPage"));
-const IntroModal = lazy(() => import("./ui/IntroModal"));
+const AboutPage = lazy(() => import("./about/AboutPage"));
 
 export default function App() {
   const view = useView();
@@ -39,20 +39,15 @@ export default function App() {
   useGlobeLink(view);
   usePageTitle();
   useAnalytics();
-  const introOpen = useStore((s) => s.introOpen);
-  const setIntroOpen = useStore((s) => s.setIntroOpen);
 
   useEffect(() => {
     const onHash = () => {
-      if (/^#\/?(intro|about)$/i.test(window.location.hash)) {
-        setIntroOpen(true);
-      }
       const tour = readTourHash(window.location.hash);
       if (tour && useStore.getState().tour?.id !== tour) useStore.getState().startTour(tour, { gate: true });
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
-  }, [setIntroOpen]);
+  }, []);
 
   // An open info card on the globe: the time slider narrows so the two never overlap.
   const hasCard = useStore(
@@ -122,16 +117,12 @@ export default function App() {
             {view === "sky" && <SkyPage />}
             {view === "tours" && <ToursPage />}
             {view === "news" && <NewsPage />}
+            {view === "about" && <AboutPage />}
           </Suspense>
         </ErrorBoundary>
       )}
       <PageTabs />
       <SideNav />
-      {introOpen && (
-        <Suspense fallback={null}>
-          <IntroModal />
-        </Suspense>
-      )}
     </div>
   );
 }

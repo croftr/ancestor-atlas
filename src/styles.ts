@@ -18,7 +18,7 @@ import "./tours/tours-page.css";
 import "./region/place.css";
 import "./tours/tours.css";
 import "./ui/page-tabs.css";
-import "./ui/intro-modal.css";
+import "./about/about.css";
 import "./news/news.css";
 import "./timeline/timeline.css";
 import "./browse/family-tree.css";

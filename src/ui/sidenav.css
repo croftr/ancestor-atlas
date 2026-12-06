@@ -66,7 +66,7 @@
 .side-nav.expanded .nav-label { opacity: 1; transition-delay: 0.06s; }
 .nav-collapse { height: 36px; margin-top: 4px; color: #7e899f; }
 
-/* Flyout panel beside the rail (Settings, Sources), from the rail's foot, never taller than the window (anchored to
+/* Flyout panel beside the rail (Settings), from the rail's foot, never taller than the window (anchored to
    its own item at the foot of the rail, a tall one ran off the top of the screen, heading and all). */
 .nav-flyout {
   position: absolute;
@@ -82,11 +82,6 @@
   max-height: calc(100% - 20px);
   overflow-y: auto;
 }
-/* Sources: wider, and the list scrolls with the panel rather than on its own. */
-.nav-flyout:has(.sources-panel) { width: 360px; }
-.nav-flyout .sources-list { max-height: none; overflow: visible; }
-.sources-intro { margin: 0 0 8px; font-size: 0.85em; line-height: 1.4; }
-.sources-map-label { margin-top: 12px; }
 .nav-flyout h2 { margin: 0 0 10px; font-size: 1rem; }
 
 /* Small-screen menu button and drawer backdrop (hidden on desktop). */
@@ -148,7 +143,7 @@
   }
   .nav-backdrop { display: block; position: absolute; inset: 0; z-index: 39; background: rgba(0, 0, 0, 0.45); }
   /* In the drawer the flyout opens inline, under its item. */
-  .nav-flyout, .nav-flyout:has(.sources-panel) { position: static; width: auto; max-height: none; margin-top: 6px; }
+  .nav-flyout { position: static; width: auto; max-height: none; margin-top: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

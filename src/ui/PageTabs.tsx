@@ -1,6 +1,5 @@
 import { useEffect, type CSSProperties, type ReactNode } from "react";
 import { navigate, useOpenItem, useView, type View } from "../route";
-import { useStore } from "../store";
 import { CATEGORY_STYLE } from "../config";
 import { CategoryIcon } from "./CategoryIcon";
 import { SkyIcon } from "../sky/SkyCard";
@@ -12,7 +11,7 @@ import { useMediaQuery } from "./useMediaQuery";
  * Phones only (the width below which the side rail becomes a drawer): a tab bar across the top of
  * the Timeline, Events, Species, Cultures, Civilizations, Cities, Sky and Tours pages. The current tab shows its name,
  * so it stands in for the page title (the page's own <h1> stays for screen readers). Swipe left or
- * right on the page to move to the next or previous tab. The globe, intro, sources and settings
+ * right on the page to move to the next or previous tab. The globe, news, about and settings
  * stay in the menu drawer, whose button sits at the left end of the bar.
  */
 export const TABS_QUERY = "(max-width: 700px)";
@@ -69,7 +68,7 @@ function inSidewaysScroller(el: Element | null): boolean {
   return false;
 }
 
-/** Something on top of the page (an open entry, the drawer, the intro, the timeline's full card). */
+/** Something on top of the page (an open entry, the drawer, the timeline's full card). */
 const somethingOnTop = () =>
   !!document.querySelector(".ev-overlay, .side-nav.expanded, .timeline-page .info-panel");
 
@@ -79,7 +78,7 @@ function useSwipeTabs(view: View, enabled: boolean) {
     let start: { x: number; y: number; t: number } | null = null;
     const onStart = (e: TouchEvent) => {
       start = null;
-      if (e.touches.length !== 1 || useStore.getState().introOpen || somethingOnTop()) return;
+      if (e.touches.length !== 1 || somethingOnTop()) return;
       const target = e.target as Element | null;
       if (!target?.closest(".events-page, .timeline-page") || target.closest(NO_SWIPE) || inSidewaysScroller(target)) return;
       const t = e.touches[0];

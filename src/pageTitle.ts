@@ -19,6 +19,7 @@ const VIEW_LABELS: Record<Exclude<View, "globe">, string> = {
   civilizations: "Civilizations",
   cities: "Cities",
   sky: "In the Sky",
+  about: "About",
 };
 
 /** Compute the page title for a given view and selection state. */

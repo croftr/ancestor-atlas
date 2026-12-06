@@ -85,9 +85,6 @@ function saveOn(key: string, on: boolean) {
   }
 }
 
-const isIntroHash = () =>
-  typeof window !== "undefined" && /^(#\/?(intro|about))$/i.test(window.location.hash);
-
 interface AppState {
   year: number;
   enabled: Record<Category, boolean>;
@@ -127,7 +124,6 @@ interface AppState {
   geoStrip: boolean | null;
   /** Show the jump-to era shortcut chips on the globe's time slider (desktop; remembered per browser). */
   eraChips: boolean;
-  introOpen: boolean;
   /** Camera request for the map; a new object each time so repeated requests still fire. */
   /** `gentle`: pan there without zooming out (stepping through sites). */
   /** `turn`: rotate the globe to it without zooming in (era chips). */
@@ -271,7 +267,6 @@ interface AppState {
   setAgesStrip(on: boolean): void;
   setGeoStrip(on: boolean): void;
   setEraChips(on: boolean): void;
-  setIntroOpen(open: boolean): void;
 }
 
 /** What a tour ending puts back: the viewer's layers, and their ancient DNA layer setting. */
@@ -302,7 +297,6 @@ export const useStore = create<AppState>((set, get) => ({
   agesStrip: loadTri(AGES_STRIP_KEY),
   geoStrip: loadTri(GEO_STRIP_KEY),
   eraChips: loadOn(ERA_CHIPS_KEY),
-  introOpen: isIntroHash(),
   flyTo: null,
   tour: null,
   tourFinale: null,
@@ -315,12 +309,6 @@ export const useStore = create<AppState>((set, get) => ({
   setGlobeOffset: (o) => set({ globeOffset: o }),
   setYear: (y) => set({ year: snapYear(y) }), // leaves a tour playing: only its pause button pauses it
   toggleCategory: (c) => set((s) => ({ enabled: { ...s.enabled, [c]: !s.enabled[c] } })),
-  setIntroOpen: (open) => {
-    if (!open && isIntroHash()) {
-      window.location.hash = "#/";
-    }
-    set({ introOpen: open });
-  },
   select: (id, hits) =>
     set((s) => ({
       selectedId: id,

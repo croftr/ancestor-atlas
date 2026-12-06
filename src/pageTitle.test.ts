@@ -36,5 +36,6 @@ describe("pageTitleFor", () => {
       "Homo neanderthalensis · Species · Ancestor Atlas",
     );
     expect(pageTitleFor({ view: "events", openItemName: "Control of fire" })).toBe("Control of fire · Events · Ancestor Atlas");
+    expect(pageTitleFor({ view: "about" })).toBe("About · Ancestor Atlas");
   });
 });

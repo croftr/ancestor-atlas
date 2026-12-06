@@ -26,7 +26,6 @@ const seen = () => {
  */
 export default function WelcomeHint() {
   const [open, setOpen] = useState(() => !seen());
-  const setIntroOpen = useStore((s) => s.setIntroOpen);
   const data = useData();
   const tour = tourById(FEATURED_TOUR);
 
@@ -108,15 +107,6 @@ export default function WelcomeHint() {
         )}
       </ul>
       <div className="welcome-actions">
-        <button
-          className="welcome-video-btn"
-          onClick={() => {
-            setIntroOpen(true);
-            setOpen(false);
-          }}
-        >
-          <span aria-hidden>▶</span> Watch intro video
-        </button>
         <button className="welcome-ok" onClick={() => setOpen(false)}>
           Got it
         </button>
