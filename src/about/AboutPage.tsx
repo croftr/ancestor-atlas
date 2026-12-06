@@ -62,22 +62,23 @@ export default function AboutPage() {
               </div>
             </div>
             <p>
-              Ancestor Atlas is a free, non-commercial hobby project created by Robin Croft out of a fascination with
-              human prehistory — how our earliest ancestors evolved, spread across the continents, and built the first
-              towns, cultures, and civilizations.
+              Ancestor Atlas is a free, non-commercial hobby project created by Robin Croft to bring the many strands of
+              human prehistory together in one place — hominin fossils, archaeological cultures, ancient DNA, shifting
+              Ice Age coastlines, early cities, and the first civilizations.
             </p>
             <p>
-              Accuracy matters here. Sites, dates, ancient genomes, and Ice Age coastlines are drawn from open,
-              peer-reviewed scientific datasets and verified references. Every item links to its underlying evidence in
-              its info card, and where the record is uncertain, it is clearly marked or left out.
+              While there are many great resources covering these topics individually, little brings them all together
+              so you can follow how they unfold and interact across both geography and deep time. Sites, dates, and
+              climate records come from open, peer-reviewed datasets linked in each info card, with uncertain details
+              clearly marked or left out.
             </p>
           </section>
 
           <section className="ab-card ab-contact" aria-labelledby="ab-contact-heading">
             <h2 id="ab-contact-heading">Contact &amp; feedback</h2>
             <p className="muted">
-              Spotted a misdated site, a wrong location, or something missing? Or just want to say hello? I&apos;d be
-              glad to hear from you.
+              Corrections to anything in the atlas are always welcome, as are requests to add missing cultures,
+              civilizations, cities, or events — or just a note to say hello.
             </p>
             <div className="ab-links">
               <a className="ab-link-row" href={`mailto:${EMAIL}`}>
