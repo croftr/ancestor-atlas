@@ -669,6 +669,7 @@ About 2,530 points: 32 cultures plus H. sapiens. Rules:
 - **Conventions**:
   - **Events**: 1000×1000 square WebP (quality 85) in `public/images/events/`. Title is painted directly into the upper scene in warm cream serif lettering with subtle drop shadow.
   - **Cultures & Civilizations**: 1200×900 (4:3) WebP in `public/images/cultures/` or `public/images/civilisations/`, plus a 600×450 companion (`<name>-600.webp`). NO painted lettering.
+  - **Style (Rob's call, 6 Dec 2026)**: Any new or replacement bespoke illustrations MUST use a **realistic painterly museum-reconstruction oil-painting style** (like `public/images/civilisations/nabataean-kingdom.webp` and `antigonid-dynasty-600.webp`) — realistic human proportions, natural golden daylight and shadows, rich material textures, and atmospheric depth. **Never** use cartoon, comic-book, or black ink-outline styles.
   - **Authentic Museum Galleries (`extra_images`)**: High-res artifact photos from Wikimedia Commons (CC / Public Domain) in `public/images/extra/<id>-<n>.webp` (max dimension 1200px, quality 85). Every item needs `url`, `credit`, `caption`, and `source` (https URL).
 - **Check the Queue**: Run `npm run images:check` at any time to inspect placeholder groups and missing artwork.
 - **Small copies**: every event title card has a 500×500 `<name>-500.webp` beside it for the Events page tiles
