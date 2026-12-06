@@ -829,5 +829,9 @@ export const AMBIENCE: Record<string, Ambience> = {
     prompt: "Processional Way of Babylon before the glazed-brick Ishtar Gate: footsteps on limestone paving, quiet city murmurs, distant donkey hooves, gentle Euphrates river water, and warm wind rustling date palms",
     sound: { src: "ambience/civilizations/neo-babylonian-empire-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "6429b9dfd3" },
   },
+  mamertines: {
+    prompt: "Fortified harbor of Messana on the Strait of Sicily: Mediterranean waves lapping stone seawalls and wooden war galleys, creaking rigging, footsteps and cargo thuds on the stone quay, faint clinks of bronze armor, seagulls, and a brisk sea breeze",
+    sound: { src: "ambience/civilizations/mamertines-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "95bb7d0103" },
+  },
 };
 

@@ -2398,6 +2398,7 @@
   image_url: /images/civilisations/mamertines.webp
   image_caption: Campanian mercenaries holding the fortified harbor of Messana on the Strait of Sicily, guarding the strategic maritime gateway between Sicily and the Italian mainland.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/mamertines-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/mamertines-1.webp, credit: "Reinhard Saczewski, public domain, via Wikimedia Commons", caption: "Bronze coin of the Mamertines of Messana (Münzkabinett, Berlin)", source: "https://commons.wikimedia.org/wiki/File:Mamertini_-_Münzkabinett,_Berlin_-_5562061.jpg" }
   media:
