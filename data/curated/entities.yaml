@@ -2636,7 +2636,7 @@
   image_url: /images/civilisations/mitanni.webp
   image_caption: Hurrian capital of Washukanni with maryannu chariot warriors in pointed bronze helmets and scale armor driving war chariots outside fortified city walls.
   image_credit: AI-generated illustration
-  video: { src: video/civilizations/mitanni-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
+  video: { src: video/civilizations/mitanni-v2.mp4, credit: "AI-generated video (Google Veo)" }
   extra_images:
     - { url: /images/extra/mitanni-1.webp, credit: "CaptMondo, CC BY 2.5, via Wikimedia Commons", caption: "Amarna letter from King Tushratta of Mitanni to Amenhotep III of Egypt, negotiating a royal marriage, 14th century BCE (British Museum)", source: "https://commons.wikimedia.org/wiki/File:AmarnaLetterOfMarriageNegotiation-BritishMuseum-August19-08.jpg" }
     - { url: /images/extra/mitanni-2.webp, credit: "Daderot, CC0, via Wikimedia Commons", caption: "Painted Nuzi ware, the fine pottery of the Mitanni kingdom (Oriental Institute Museum, Chicago)", source: "https://commons.wikimedia.org/wiki/File:Mitanni_or_Nuzi_ware_-_Oriental_Institute_Museum,_University_of_Chicago_-_DSC07021.JPG" }

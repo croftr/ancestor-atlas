@@ -823,7 +823,7 @@ export const AMBIENCE: Record<string, Ambience> = {
   },
   mitanni: {
     prompt: "Wooden chariot wheels and horses' hooves on dry dirt outside mud-brick city walls, quiet market murmurs and clinking Nuzi pottery jars, and gentle canal water flowing in a warm breeze",
-    sound: { src: "ambience/civilizations/mitanni-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "9c57580723" },
+    sound: { src: "ambience/civilizations/mitanni-v2.mp3", credit: "AI-generated sound (Google Veo)", prompt_hash: "9c57580723" },
   },
 };
 
