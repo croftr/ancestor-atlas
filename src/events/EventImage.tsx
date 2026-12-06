@@ -1,3 +1,4 @@
+import { imageUrl } from "../config";
 import type { Entity } from "../types";
 import type { Picture } from "../tours/tourPicture";
 import type { ReactNode } from "react";
@@ -32,7 +33,7 @@ export default function EventImage({
   if (picture)
     return (
       <div className={`ev-img ${className}`} onClick={onClick}>
-        <img key={picture.url} className="picture-in" src={picture.url} alt={picture.caption ?? event.name} />
+        <img key={picture.url} className="picture-in" src={imageUrl(picture.url)} alt={picture.caption ?? event.name} />
         {children}
       </div>
     );
@@ -41,8 +42,8 @@ export default function EventImage({
       <div className={`ev-img ${className}`} onClick={onClick}>
         <img
           key={event.image_url}
-          src={event.image_url}
-          {...(sizes && smallEventImage(event.image_url) && { srcSet: `${smallEventImage(event.image_url)} 500w, ${event.image_url} 1000w`, sizes })}
+          src={imageUrl(event.image_url)}
+          {...(sizes && smallEventImage(event.image_url) && { srcSet: `${imageUrl(smallEventImage(event.image_url)!)} 500w, ${imageUrl(event.image_url)} 1000w`, sizes })}
           alt={event.name}
           loading="lazy"
         />

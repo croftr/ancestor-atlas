@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { CATEGORY_STYLE, mediaUrl } from "../config";
+import { CATEGORY_STYLE, imageUrl, mediaUrl } from "../config";
 import { useData } from "../map/data";
 import { navigate, PAGE_OF, type BrowseView } from "../route";
 import { useStore } from "../store";
@@ -169,7 +169,7 @@ export default function EntityDetail({
                 <video
                   key={clip.src}
                   src={mediaUrl(clip.src)}
-                  poster={picture?.url}
+                  poster={picture?.url ? imageUrl(picture.url) : undefined}
                   controls
                   autoPlay
                   playsInline
@@ -203,10 +203,10 @@ export default function EntityDetail({
               )}
               <img
                 key={shown.url}
-                src={shown.url}
+                src={imageUrl(shown.url)}
                 {...(/^\/images\/(cultures|civilisations|cities)\//.test(shown.url) && !shown.url.includes("-600.webp")
                   ? {
-                      srcSet: `${shown.url.replace(/\.webp$/, "-600.webp")} 600w, ${shown.url} 1200w`,
+                      srcSet: `${imageUrl(shown.url.replace(/\.webp$/, "-600.webp"))} 600w, ${imageUrl(shown.url)} 1200w`,
                       sizes: "(max-width: 640px) 100vw, 600px",
                     }
                   : {})}

@@ -174,5 +174,9 @@ export const MEDIA_BASE = (
 ).replace(/\/+$/, "");
 export const mediaUrl = (src: string) => (/^https?:\/\//.test(src) ? src : `${MEDIA_BASE}/${src.replace(/^\/+/, "")}`);
 
+// Images under public/images/ are synced to S3/CloudFront (`npm run images:upload`) and omitted
+// from dist/ in production builds; local `npm run dev` still serves public/images/ directly.
+export const imageUrl = (url: string) => (!import.meta.env.DEV && url.startsWith("/images/") ? `${MEDIA_BASE}${url}` : url);
+
 /** The small globe at the top left while the picture viewer is open (map/MapView.tsx, ui/PictureViewer.tsx). */
 export const MINI_GLOBE = { left: 20, top: 20, size: 168 };

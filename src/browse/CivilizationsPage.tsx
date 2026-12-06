@@ -1,6 +1,6 @@
 import DataLoading from "../ui/DataLoading";
 import { Fragment, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { CATEGORY_STYLE } from "../config";
+import { CATEGORY_STYLE, imageUrl } from "../config";
 import { useData } from "../map/data";
 import { navigate, useOpenItem } from "../route";
 import { formatRange, MAX_YEAR } from "../time/scale";
@@ -36,7 +36,7 @@ const readView = (): View => {
   }
 };
 
-const small = (url: string) => url.replace(/\.webp$/, "-600.webp");
+const small = (url: string) => imageUrl(url.replace(/\.webp$/, "-600.webp"));
 
 /** The page's text with the searched words marked. */
 function Marked({ text, query }: { text: string; query: string }) {

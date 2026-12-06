@@ -2,7 +2,7 @@ import DataLoading from "../ui/DataLoading";
 import { useMemo, useState, type CSSProperties } from "react";
 import { useData } from "../map/data";
 import { formatYear } from "../time/scale";
-import { CATEGORY_STYLE } from "../config";
+import { CATEGORY_STYLE, imageUrl } from "../config";
 import { SkyPicture } from "../sky/SkyCard";
 import { SKY_STYLE } from "../sky/sky";
 import { CategoryBadge } from "../ui/CategoryIcon";
@@ -27,7 +27,7 @@ function StopPicture({ stop, className }: { stop: StopSummary; className: string
   return (
     <span className={`${className}${cat === "event" ? " is-event" : ""}`} style={{ "--tint": tint } as CSSProperties}>
       {stop.picture ? (
-        <img src={stop.picture.url} alt="" loading="lazy" onError={(e) => (e.currentTarget.style.display = "none")} />
+        <img src={imageUrl(stop.picture.url)} alt="" loading="lazy" onError={(e) => (e.currentTarget.style.display = "none")} />
       ) : (
         <CategoryBadge category={cat} decorative />
       )}
@@ -64,8 +64,8 @@ function TourCard({ tour, stops, mins }: { tour: Tour; stops: StopSummary[]; min
       <button className="tp-cover" onClick={() => watchTour(tour.id)} aria-label={`Watch ${tour.title}`}>
         {book?.cover ? (
           // A book tour shows the book: whole, over a blurred copy of itself.
-          <span className="tp-book-cover" style={{ "--cover": `url(${book.cover.url})` } as CSSProperties} title={book.cover.credit}>
-            <img src={book.cover.url} alt={`Cover of ${book.title}`} loading="lazy" />
+          <span className="tp-book-cover" style={{ "--cover": `url(${imageUrl(book.cover.url)})` } as CSSProperties} title={book.cover.credit}>
+            <img src={imageUrl(book.cover.url)} alt={`Cover of ${book.title}`} loading="lazy" />
           </span>
         ) : (
           <span className={`tp-mosaic n${cover.length}`}>

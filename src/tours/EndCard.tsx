@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from "react";
 import { useStore } from "../store";
-import { STACKED_QUERY } from "../config";
+import { imageUrl, STACKED_QUERY } from "../config";
 import { useData } from "../map/data";
 import { navigate } from "../route";
 import { formatYear } from "../time/scale";
@@ -51,7 +51,7 @@ export default function EndCard({ tour }: { tour: Tour }) {
     {!stacked && <CardResizer panel={panelEl} />}
     <section ref={setPanelEl} className={`tour-end${paused ? " paused" : ""}`} aria-label={`End of the tour: ${tour.title}`}>
       <div className="tour-end-kicker">Journey's end</div>
-      {tour.book?.cover && <img className="tour-end-cover" src={tour.book.cover.url} alt={`Cover of ${tour.book.title}`} title={tour.book.cover.credit} />}
+      {tour.book?.cover && <img className="tour-end-cover" src={imageUrl(tour.book.cover.url)} alt={`Cover of ${tour.book.title}`} title={tour.book.cover.credit} />}
       <h2 className="tour-end-title">{tour.title}</h2>
       {tour.book && <p className="tour-end-by">{tour.book.author}</p>}
       <p className="tour-end-span">
@@ -67,7 +67,7 @@ export default function EndCard({ tour }: { tour: Tour }) {
               aria-label={`Back to stop ${i + 1}, ${s.name}`}
             >
               {s.picture ? (
-                <img src={s.picture.url} alt="" loading="lazy" />
+                <img src={imageUrl(s.picture.url)} alt="" loading="lazy" />
               ) : s.sky ? (
                 <SkyPicture e={s.sky} />
               ) : (

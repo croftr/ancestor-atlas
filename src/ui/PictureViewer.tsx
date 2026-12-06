@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type TouchEvent } from
 import { createPortal } from "react-dom";
 import { useStore } from "../store";
 import { tourById } from "../tours/tours";
-import { MINI_GLOBE } from "../config";
+import { imageUrl, MINI_GLOBE } from "../config";
 import { CategoryBadge } from "./CategoryIcon";
 import { creditLine, isAiCredit } from "./PictureNav";
 import TourVideo from "./TourVideo";
@@ -129,7 +129,7 @@ export default function PictureViewer({
     >
       {/* The picture again, blurred and dimmed, filling the screen around it. */}
       <div className="pv-ambient" aria-hidden="true">
-        <img key={picture.url} className="picture-in" src={picture.url} alt="" />
+        <img key={picture.url} className="picture-in" src={imageUrl(picture.url)} alt="" />
       </div>
       <div
         className="pv-stage"
@@ -139,7 +139,7 @@ export default function PictureViewer({
         <img
           key={picture.url}
           className={`pv-img picture-in${touring && !(shownIndex === 0 && video) ? " pv-drift" : ""}`}
-          src={picture.url}
+          src={imageUrl(picture.url)}
           alt={label}
           style={touring && tour?.phase === "hold" ? ({ animationPlayState: tour.paused ? "running, paused" : "running, running" } as CSSProperties) : undefined}
         />

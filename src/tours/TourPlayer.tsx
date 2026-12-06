@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { imageUrl } from "../config";
 import { useStore } from "../store";
 import { isActive, unionBBox, useData, type BBox } from "../map/data";
 import { skyById } from "../sky/sky";
@@ -231,7 +232,7 @@ export default function TourPlayer() {
     if (nextVoice) preloadNarration(nextVoice.src);
     if (!note && entity) preloadPictures(entity);
     if (nextEntity && !nextStop.note) preloadPictures(nextEntity);
-    for (const x of [...(note?.images ?? []), ...(nextStop?.note?.images ?? [])]) new Image().src = x.url;
+    for (const x of [...(note?.images ?? []), ...(nextStop?.note?.images ?? [])]) new Image().src = imageUrl(x.url);
     // The stop's ambient sound, if it has one (tours/ambience.ts), comes in as its card opens.
     const sound = note ? undefined : AMBIENCE[sky ? sky.kind : entity!.id]?.sound;
     const nextSound = nextStop && !nextStop.note && (nextSky || nextEntity) ? AMBIENCE[nextSky ? nextSky.kind : nextEntity!.id]?.sound : undefined;

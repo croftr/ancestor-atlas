@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { imageUrl } from "../config";
 import { useStore } from "../store";
 import { useData } from "../map/data";
 import { navigate } from "../route";
@@ -78,7 +79,7 @@ export function TourPicker() {
                 }}
               >
                 <span className={`tour-item-thumb${t.book?.cover ? " is-book" : ""}${!cover && first?.sky ? " sky-thumb" : ""}`}>
-                  {cover ? <img src={cover.url} alt="" loading="lazy" /> : first?.sky && <SkyPicture e={first.sky} />}
+                  {cover ? <img src={imageUrl(cover.url)} alt="" loading="lazy" /> : first?.sky && <SkyPicture e={first.sky} />}
                 </span>
                 <span className="tour-item-text">
                   <span className="tour-item-title">{t.title}</span>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { imageUrl } from "../config";
 import { useData } from "../map/data";
 import { navigate } from "../route";
 import { useStore } from "../store";
@@ -431,7 +432,7 @@ export default function SpeciesCompare({
         <div className="sc-col-head">
           <div className="sc-col-img">
             {pic ? (
-              <img src={pic.url} alt={s.name} loading="lazy" />
+              <img src={imageUrl(pic.url)} alt={s.name} loading="lazy" />
             ) : (
               <div style={{ width: "100%", height: "100%", display: "grid", placeItems: "center" }}>
                 <CategoryBadge category="species" size={36} decorative />

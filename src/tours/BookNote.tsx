@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from "react";
 import { useStore } from "../store";
 import { useData } from "../map/data";
-import { STACKED_QUERY } from "../config";
+import { imageUrl, STACKED_QUERY } from "../config";
 import { CardIcon } from "../ui/CardParts";
 import CardResizer from "../ui/CardResizer";
 import PictureViewer from "../ui/PictureViewer";
@@ -87,7 +87,7 @@ function NoteCard({
         <div className="card-head">
           {/* The book's cover in the badge's place: a tall rectangle beside the eyebrow, name and date. */}
           {book?.cover ? (
-            <img className="book-badge-cover" src={book.cover.url} alt="" aria-hidden="true" />
+            <img className="book-badge-cover" src={imageUrl(book.cover.url)} alt="" aria-hidden="true" />
           ) : (
             <span className="book-badge" aria-hidden="true">
               <CardIcon name="page" size={20} />
@@ -124,10 +124,10 @@ function NoteCard({
         <>
           <div
             className={`info-media book-note-media pv-open${isCover ? " is-cover" : ""}`}
-            style={{ "--cover": `url(${picture.url})` } as CSSProperties}
+            style={{ "--cover": `url(${imageUrl(picture.url)})` } as CSSProperties}
             onClick={() => setViewerOpen(true)}
           >
-            <img key={picture.url} className={current > 0 ? "picture-in" : undefined} src={picture.url} alt={picture.caption ?? ""} />
+            <img key={picture.url} className={current > 0 ? "picture-in" : undefined} src={imageUrl(picture.url)} alt={picture.caption ?? ""} />
             <button
               className="pv-open-hint"
               onClick={(e) => {

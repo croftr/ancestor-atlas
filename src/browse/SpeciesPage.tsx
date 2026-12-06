@@ -1,6 +1,6 @@
 import DataLoading from "../ui/DataLoading";
 import { useMemo, useRef, useState, type CSSProperties } from "react";
-import { CATEGORY_STYLE, TIMELINE_ERAS } from "../config";
+import { CATEGORY_STYLE, imageUrl, TIMELINE_ERAS } from "../config";
 import { useData } from "../map/data";
 import { navigate, useOpenItem } from "../route";
 import { shortRange } from "../ui/InfoPanel";
@@ -213,7 +213,7 @@ export default function SpeciesPage() {
                         <span className="sp-pic">
                           {s.image_url && (
                             <img
-                              src={s.image_url}
+                              src={imageUrl(s.image_url)}
                               alt={s.image_caption ?? ""}
                               loading="lazy"
                               decoding="async"

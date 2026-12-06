@@ -1,6 +1,6 @@
 import DataLoading from "../ui/DataLoading";
 import { useMemo, useRef, useState, type CSSProperties } from "react";
-import { CATEGORY_STYLE } from "../config";
+import { CATEGORY_STYLE, imageUrl } from "../config";
 import { useData } from "../map/data";
 import { navigate, useOpenItem } from "../route";
 import { shortRange } from "../ui/InfoPanel";
@@ -29,8 +29,8 @@ function Picture({ url, alt, sizes, className }: { url: string; alt: string; siz
   return (
     <img
       className={className}
-      src={url}
-      srcSet={`${small(url)} 600w, ${url} 1200w`}
+      src={imageUrl(url)}
+      srcSet={`${imageUrl(small(url))} 600w, ${imageUrl(url)} 1200w`}
       sizes={sizes}
       alt={alt}
       loading="lazy"

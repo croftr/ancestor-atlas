@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { imageUrl } from "../config";
 import { useStore } from "../store";
 import { useData } from "../map/data";
 import { minutes } from "./summary";
@@ -28,7 +29,7 @@ export default function TitleCard({ tour }: { tour: Tour }) {
           {tour.draft && <span className="book-draft" title="Draft: the notes are not yet checked against the book">Draft</span>}
         </div>
         {tour.book?.cover && (
-          <img className="book-title-cover" src={tour.book.cover.url} alt={`Cover of ${tour.book.title}`} title={tour.book.cover.credit} />
+          <img className="book-title-cover" src={imageUrl(tour.book.cover.url)} alt={`Cover of ${tour.book.title}`} title={tour.book.cover.credit} />
         )}
         <h2 className="tour-title-name">{tour.title}</h2>
         {tour.book && (

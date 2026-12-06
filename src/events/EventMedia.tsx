@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { mediaUrl } from "../config";
+import { imageUrl, mediaUrl } from "../config";
 import { useStore } from "../store";
 import { formatRange } from "../time/scale";
 import { youtubeId } from "../youtube";
@@ -72,7 +72,7 @@ export default function EventMedia({ event }: { event: Entity }) {
             <video
               key={clip.src}
               src={mediaUrl(clip.src)}
-              poster={event.image_url}
+              poster={event.image_url ? imageUrl(event.image_url) : undefined}
               controls
               autoPlay
               playsInline

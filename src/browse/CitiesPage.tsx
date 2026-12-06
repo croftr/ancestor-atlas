@@ -1,6 +1,6 @@
 import DataLoading from "../ui/DataLoading";
 import { useMemo, useRef, useState, type CSSProperties } from "react";
-import { CATEGORY_STYLE } from "../config";
+import { CATEGORY_STYLE, imageUrl } from "../config";
 import { useData, type Data } from "../map/data";
 import { navigate, useOpenItem } from "../route";
 import { formatRange } from "../time/scale";
@@ -53,8 +53,8 @@ const pictureOf = (c: Entity) =>
 function Picture({ url, alt, sizes }: { url: string; alt: string; sizes: string }) {
   return (
     <img
-      src={url}
-      {...(hasSmall(url) && { srcSet: `${url.replace(/\.webp$/, "-600.webp")} 600w, ${url} 1200w`, sizes })}
+      src={imageUrl(url)}
+      {...(hasSmall(url) && { srcSet: `${imageUrl(url.replace(/\.webp$/, "-600.webp"))} 600w, ${imageUrl(url)} 1200w`, sizes })}
       alt={alt}
       loading="lazy"
       decoding="async"

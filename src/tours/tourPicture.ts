@@ -1,3 +1,4 @@
+import { imageUrl } from "../config";
 import type { Entity, ExtraImage } from "../types";
 
 /** One picture an entity can show: the main one (index 0) or one of its `extra_images`. */
@@ -71,7 +72,7 @@ export function pictureIndexAt(extras: ExtraImage[] | undefined, elapsedMs: numb
 export function preloadPictures(entity: Entity | undefined) {
   for (const x of entity?.extra_images ?? []) {
     const img = new Image();
-    img.src = x.url;
+    img.src = imageUrl(x.url);
   }
 }
 

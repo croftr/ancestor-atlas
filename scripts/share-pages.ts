@@ -21,6 +21,7 @@ import { formatRange } from "../src/time/scale";
 import { contemporaries } from "../src/ui/contemporaries";
 
 const SITE = (process.env.SITE_URL ?? "https://ancestoratlas.org").replace(/\/+$/, "");
+const MEDIA = (process.env.VITE_MEDIA_BASE ?? "https://robs-ancestors-atlas.s3.eu-west-2.amazonaws.com").replace(/\/+$/, "");
 const OUT = "dist";
 const DEFAULT_IMAGE = "/og-preview.jpg";
 
@@ -40,7 +41,8 @@ for (const f of geojson.features) {
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const abs = (url: string) => (/^https?:\/\//.test(url) ? url : SITE + (url.startsWith("/") ? url : `/${url}`));
+const abs = (url: string) =>
+  /^https?:\/\//.test(url) ? url : url.startsWith("/images/") ? MEDIA + url : SITE + (url.startsWith("/") ? url : `/${url}`);
 
 /** About `max` characters, cut at a sentence end if one is near, else at a word. */
 function summary(text: string, max = 200): string {
@@ -242,7 +244,7 @@ section.rel .sd{margin:2px 0 6px;color:#b8c2d8;font-size:.9rem;line-height:1.45}
 <main>
 <nav class="top"><a href="/">← Ancestor Atlas · Interactive 3D Globe</a></nav>
 <nav class="hubs" aria-label="Explore topics">${hubNav}</nav>
-${p.image !== DEFAULT_IMAGE ? `<img src="${esc(p.image)}" alt="${esc(p.title)}">` : ""}
+${p.image !== DEFAULT_IMAGE ? `<img src="${esc(image)}" alt="${esc(p.title)}">` : ""}
 <p class="k">${esc(p.kicker)}</p>
 <h1>${esc(p.title)}</h1>
 ${p.date ? `<p class="d">${esc(p.date)}</p>` : ""}

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type TouchEvent } from "react";
 import { useStore } from "../store";
-import { CATEGORY_STYLE } from "../config";
+import { CATEGORY_STYLE, imageUrl } from "../config";
 import { formatRange, formatYear } from "../time/scale";
 import { useData } from "../map/data";
 import { wikipediaUrl, type Entity } from "../types";
@@ -33,7 +33,7 @@ const hasCompanion600 = (url?: string): url is string =>
 const cultureSrcSet = (url?: string) => {
   if (hasCompanion600(url)) {
     return {
-      srcSet: `${url.replace(/\.webp$/, "-600.webp")} 600w, ${url} 1200w`,
+      srcSet: `${imageUrl(url.replace(/\.webp$/, "-600.webp"))} 600w, ${imageUrl(url)} 1200w`,
       sizes: "(max-width: 640px) 100vw, 450px",
     };
   }
@@ -42,9 +42,9 @@ const cultureSrcSet = (url?: string) => {
 
 const cultureThumbSrc = (url?: string) => {
   if (hasCompanion600(url)) {
-    return url.replace(/\.webp$/, "-600.webp");
+    return imageUrl(url.replace(/\.webp$/, "-600.webp"));
   }
-  return url;
+  return url ? imageUrl(url) : url;
 };
 
 const Ref = ({ r }: { r: RefLink }) =>
@@ -639,7 +639,7 @@ export default function InfoPanel({ view = "globe" }: { view?: View }) {
             {viewerHint}
             <img
               key={shown.url}
-              src={shown.url}
+              src={imageUrl(shown.url)}
               {...cultureSrcSet(shown.url)}
               alt={shown.name}
               className={`info-image${extra ? " info-image-extra picture-in" : ""}`}
