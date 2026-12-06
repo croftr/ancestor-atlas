@@ -2733,7 +2733,7 @@
   image_url: /images/civilisations/neo-assyrian-empire.webp
   image_caption: Nineveh on the Tigris with winged bull lamassu guardians, Assyrian royal lion-hunt reliefs, iron-armored infantry, and Ashurbanipal's cuneiform library.
   image_credit: AI-generated illustration
-  video: { src: video/civilizations/neo-assyrian-empire-v3.mp4, credit: "AI-generated video (Gemini Omni)" }
+  video: { src: video/civilizations/neo-assyrian-empire-v4.mp4, credit: "AI-generated video (Gemini Omni)" }
   narration: { src: narration/civilizations/neo-assyrian-empire-v1.mp3, credit: "AI-generated narration (ElevenLabs)", text_hash: "3801b35914" }
   media:
     - kind: video

@@ -323,7 +323,7 @@ export const AMBIENCE: Record<string, Ambience> = {
   },
   "neo-assyrian-empire": {
     prompt: "Palace city on the Tigris: marching footsteps and iron scale armour jingling, chisels tapping on stone reliefs, clay tablets stacked, horses in the distance, a hot dry wind",
-    sound: { src: "ambience/civilizations/neo-assyrian-empire-v2.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "502b595246" },
+    sound: { src: "ambience/civilizations/neo-assyrian-empire-v3.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "502b595246" },
   },
   "greek-city-states": {
     prompt: "Classical harbour town below a temple hill: oars dipping in rhythm and water against trireme hulls, bronze shields and spears clinking, a brush on pottery, gulls and cicadas",
