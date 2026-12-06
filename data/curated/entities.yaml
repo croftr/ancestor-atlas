@@ -1173,6 +1173,7 @@
   image_url: /images/civilisations/roman-republic.webp
   image_caption: Forum Romanum and Capitoline Hill during the Roman Republic, with the Capitoline Brutus, a Punic War bronze rostrum, debating senators, and Republican legionaries.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/roman-republic-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/roman-republic-1.webp, credit: "Capitoline Museums / Sailko, CC0, via Wikimedia Commons", caption: "The Capitoline Brutus (c. 4th–3rd century BCE), bronze portrait head traditionally identified as Lucius Junius Brutus, founder of the Roman Republic (Capitoline Museums, Rome)", source: "https://commons.wikimedia.org/wiki/File:Capitoline_Brutus_Musei_Capitolini.jpg" }
     - { url: /images/extra/roman-republic-2.webp, credit: "Classical Numismatic Group / Public domain, via Wikimedia Commons", caption: "Silver denarius struck by Marcus Junius Brutus in 42 BCE celebrating the assassination of Julius Caesar, reverse showing the cap of liberty between daggers and EID·MAR", source: "https://commons.wikimedia.org/wiki/File:Brutus_Eid_Mar.jpg" }
