@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useData } from "../map/data";
 import { usePaleo } from "../map/paleo";
 import { ROUTES } from "../routes/routes";
@@ -24,6 +24,19 @@ const GitHubIcon = (
   </svg>
 );
 
+const CopyIcon = (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <rect x="9" y="9" width="11" height="11" rx="2" />
+    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+  </svg>
+);
+
+const CheckIcon = (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
+  </svg>
+);
+
 /**
  * About page (#/about): project overview, contact details, and full data sources & credits
  * (replacing the old Sources flyout and Intro modal). The dataset licences ask for attribution,
@@ -33,9 +46,29 @@ export default function AboutPage() {
   const data = useData();
   const paleo = usePaleo();
   const climate = useClimate();
+  const [copied, setCopied] = useState(false);
+  const copyTimer = useRef<number | null>(null);
   const routeSources = [...new Map(ROUTES.map((r) => [r.source.url, r.source])).values()];
   const geneFlowSources = [...new Map(GENE_FLOWS.map((g) => [g.source.url, g.source])).values()];
   const skySources = [...new Map(SKY_EVENTS.map((e) => [e.source.url, e.source])).values()];
+
+  useEffect(
+    () => () => {
+      if (copyTimer.current !== null) window.clearTimeout(copyTimer.current);
+    },
+    [],
+  );
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      if (copyTimer.current !== null) window.clearTimeout(copyTimer.current);
+      copyTimer.current = window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* clipboard unavailable */
+    }
+  };
 
   return (
     <div className="events-page br-page ab-page" style={{ "--accent": ACCENT } as CSSProperties}>
@@ -81,13 +114,25 @@ export default function AboutPage() {
               civilizations, cities, or events — or just a note to say hello.
             </p>
             <div className="ab-links">
-              <a className="ab-link-row" href={`mailto:${EMAIL}`}>
-                <span className="ab-link-icon">{MailIcon}</span>
-                <span className="ab-link-body">
-                  <strong>Email</strong>
-                  <span className="ab-link-val">{EMAIL}</span>
-                </span>
-              </a>
+              <div className="ab-link-row ab-link-split">
+                <a className="ab-link-main" href={`mailto:${EMAIL}`}>
+                  <span className="ab-link-icon">{MailIcon}</span>
+                  <span className="ab-link-body">
+                    <strong>Email</strong>
+                    <span className="ab-link-val">{EMAIL}</span>
+                  </span>
+                </a>
+                <button
+                  type="button"
+                  className={`ab-copy-btn${copied ? " copied" : ""}`}
+                  onClick={copyEmail}
+                  aria-label={copied ? "Email address copied" : "Copy email address"}
+                  title={copied ? "Copied!" : "Copy email address"}
+                >
+                  {copied ? CheckIcon : CopyIcon}
+                  {copied && <span className="ab-copy-label">Copied</span>}
+                </button>
+              </div>
               <a className="ab-link-row" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
                 <span className="ab-link-icon">{GitHubIcon}</span>
                 <span className="ab-link-body">
