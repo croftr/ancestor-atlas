@@ -1190,7 +1190,7 @@
   image_url: /images/civilisations/roman-empire.webp
   image_caption: Imperial Rome during the Pax Romana with the Colosseum, Pantheon, Trajan's Column, Augustus statue, and legionaries carrying the golden Aquila standard.
   image_credit: AI-generated illustration
-  video: { src: video/civilizations/roman-empire-v1.mp4, credit: "AI-generated video (Google Veo)" }
+  video: { src: video/civilizations/roman-empire-v2.mp4, credit: "AI-generated video (Gemini Omni)" }
   narration: { src: narration/civilizations/roman-empire-v1.mp3, credit: "AI-generated narration (ElevenLabs)", text_hash: "90c4997a67" }
   media:
     - kind: video
@@ -2309,6 +2309,7 @@
   image_url: /images/civilisations/roman-kingdom.webp
   image_caption: Archaic Rome during the Roman Kingdom, featuring an Etruscan-style Roman king with lictors carrying fasces, an augur with a lituus, the Capitoline Wolf, Palatine huts, and the early Temple of Jupiter.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/roman-kingdom-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/roman-kingdom-1.webp, credit: "Ursus, public domain, via Wikimedia Commons", caption: "The inscribed stone under the Lapis Niger in the Roman Forum, one of the oldest Latin inscriptions, 6th century BCE", source: "https://commons.wikimedia.org/wiki/File:Lapis_niger_stele.JPG" }
     - { url: /images/extra/roman-kingdom-2.webp, credit: "Jordiferrer, CC BY-SA 4.0, via Wikimedia Commons", caption: "The sacred area of Sant'Omobono in Rome, where an archaic temple of the time of the kings was excavated", source: "https://commons.wikimedia.org/wiki/File:2016_Sacred_area_of_Sant'Omobono_02.jpg" }

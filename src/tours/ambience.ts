@@ -351,7 +351,7 @@ export const AMBIENCE: Record<string, Ambience> = {
   },
   "roman-empire": {
     prompt: "Imperial Rome: hobnailed boots marching on stone paving, a cart's wheels rattling over cobbles, a fountain splashing in a square, pigeons, distant hammering from a building site",
-    sound: { src: "ambience/civilizations/roman-empire-v1.mp3", credit: "AI-generated sound (ElevenLabs)", prompt_hash: "c2c108f263" },
+    sound: { src: "ambience/civilizations/roman-empire-v2.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "c2c108f263" },
   },
   mesopotamia: {
     prompt: "Ancient Mesopotamian river port below a great ziggurat: wooden oars dipping in the Euphrates, a reed stylus pressing cuneiform into wet clay tablets, donkey hooves on packed earth, date palms rustling in a warm breeze",
@@ -836,6 +836,10 @@ export const AMBIENCE: Record<string, Ambience> = {
   "roman-republic": {
     prompt: "Forum Romanum in the Roman Republic: rhythmic leather sandals marching on basalt paving stones, soft metallic jingling of iron chainmail and spears, gentle rustle of wool togas in a warm evening breeze, and distant swallows. No voices, no talking, no music",
     sound: { src: "ambience/civilizations/roman-republic-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "aba6054c17" },
+  },
+  "roman-kingdom": {
+    prompt: "Archaic Rome on the Tiber during the Roman Kingdom: leather sandals crunching steadily on gravel and packed earth, distant birds wheeling in the sky, wind rustling Mediterranean pines and grass, and faint river water. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/roman-kingdom-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "7bfe567e36" },
   },
 };
 
