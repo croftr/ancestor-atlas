@@ -833,5 +833,9 @@ export const AMBIENCE: Record<string, Ambience> = {
     prompt: "Mediterranean harbor of Messana: gentle sea waves lapping against stone seawalls and wooden ship hulls, creaking ropes and timber rigging, heavy wooden crates set down on stone paving, faint clinks of bronze armor, distant seagulls, and a brisk coastal breeze. No voices, no talking, no music",
     sound: { src: "ambience/civilizations/mamertines-v2.mp3", credit: "AI-generated sound (ElevenLabs)", prompt_hash: "a41a86a963" },
   },
+  "roman-republic": {
+    prompt: "Forum Romanum in the Roman Republic: rhythmic leather sandals marching on basalt paving stones, soft metallic jingling of iron chainmail and spears, gentle rustle of wool togas in a warm evening breeze, and distant swallows. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/roman-republic-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "aba6054c17" },
+  },
 };
 
