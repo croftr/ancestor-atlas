@@ -2732,7 +2732,7 @@
   image_url: /images/civilisations/neo-assyrian-empire.webp
   image_caption: Nineveh on the Tigris with winged bull lamassu guardians, Assyrian royal lion-hunt reliefs, iron-armored infantry, and Ashurbanipal's cuneiform library.
   image_credit: AI-generated illustration
-  video: { src: video/civilizations/neo-assyrian-empire-v1.mp4, credit: "AI-generated video (Google Veo)" }
+  video: { src: video/civilizations/neo-assyrian-empire-v2.mp4, credit: "AI-generated video (Gemini Omni)" }
   narration: { src: narration/civilizations/neo-assyrian-empire-v1.mp3, credit: "AI-generated narration (ElevenLabs)", text_hash: "3801b35914" }
   media:
     - kind: video
@@ -2846,6 +2846,7 @@
   image_url: /images/civilisations/neo-babylonian-empire.webp
   image_caption: Babylon under Nebuchadnezzar II in the Neo-Babylonian Empire, featuring the glazed-brick Ishtar Gate, Etemenanki ziggurat, Babylonian Map of the World tablet, and royal foundation cylinder.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/neo-babylonian-empire-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/neo-babylonian-empire-1.webp, credit: "Radomil, CC BY-SA 3.0, via Wikimedia Commons", caption: "Glazed brick relief of the Mušḫuššu (horned snake-dragon of Marduk) from the Ishtar Gate of Babylon (Pergamon Museum)", source: "https://commons.wikimedia.org/wiki/File:Ishtar_Gate_Dragon.JPG" }
     - { url: /images/extra/neo-babylonian-empire-2.webp, credit: "Carole Raddato, CC BY 2.0, via Wikimedia Commons", caption: "Glazed molded brick Striding Lion from the Processional Way of Babylon leading to the Ishtar Gate (c. 575 BCE)", source: "https://commons.wikimedia.org/wiki/File:A_lion_on_the_Ishtar_Gate_of_Babylon_reconstructed_with_original_bricks_at_the_Pergamon_Museum_in_Berlin_575_BCE_(3)_(32577951406).jpg" }

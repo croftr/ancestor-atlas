@@ -323,7 +323,7 @@ export const AMBIENCE: Record<string, Ambience> = {
   },
   "neo-assyrian-empire": {
     prompt: "Palace city on the Tigris: marching footsteps and iron scale armour jingling, chisels tapping on stone reliefs, clay tablets stacked, horses in the distance, a hot dry wind",
-    sound: { src: "ambience/civilizations/neo-assyrian-empire-v1.mp3", credit: "AI-generated sound (ElevenLabs)", prompt_hash: "502b595246" },
+    sound: { src: "ambience/civilizations/neo-assyrian-empire-v2.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "502b595246" },
   },
   "greek-city-states": {
     prompt: "Classical harbour town below a temple hill: oars dipping in rhythm and water against trireme hulls, bronze shields and spears clinking, a brush on pottery, gulls and cicadas",
@@ -824,6 +824,10 @@ export const AMBIENCE: Record<string, Ambience> = {
   mitanni: {
     prompt: "Wooden chariot wheels and horses' hooves on dry dirt outside mud-brick city walls, quiet market murmurs and clinking Nuzi pottery jars, and gentle canal water flowing in a warm breeze",
     sound: { src: "ambience/civilizations/mitanni-v3.mp3", credit: "AI-generated sound (Google Veo)", prompt_hash: "9c57580723" },
+  },
+  "neo-babylonian-empire": {
+    prompt: "Processional Way of Babylon before the glazed-brick Ishtar Gate: footsteps on limestone paving, quiet city murmurs, distant donkey hooves, gentle Euphrates river water, and warm wind rustling date palms",
+    sound: { src: "ambience/civilizations/neo-babylonian-empire-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "6429b9dfd3" },
   },
 };
 
