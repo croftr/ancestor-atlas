@@ -821,5 +821,9 @@ export const AMBIENCE: Record<string, Ambience> = {
     prompt: "Crackling stone-ringed campfire beside a riverside village, soft wooden stylus scraping wet clay, distant cattle lowing and pigs grunting near a wattle pen, gentle river water and breeze rustling weeping willows and reeds",
     sound: { src: "ambience/cultures/bug-dniester-v1.mp3", credit: "AI-generated sound (Google Veo)", prompt_hash: "4cea7151ee" },
   },
+  mitanni: {
+    prompt: "Wooden chariot wheels and horses' hooves on dry dirt outside mud-brick city walls, quiet market murmurs and clinking Nuzi pottery jars, and gentle canal water flowing in a warm breeze",
+    sound: { src: "ambience/civilizations/mitanni-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "9c57580723" },
+  },
 };
 
