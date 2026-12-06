@@ -830,8 +830,8 @@ export const AMBIENCE: Record<string, Ambience> = {
     sound: { src: "ambience/civilizations/neo-babylonian-empire-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "6429b9dfd3" },
   },
   mamertines: {
-    prompt: "Fortified harbor of Messana on the Strait of Sicily: Mediterranean waves lapping stone seawalls and wooden war galleys, creaking rigging, footsteps and cargo thuds on the stone quay, faint clinks of bronze armor, seagulls, and a brisk sea breeze",
-    sound: { src: "ambience/civilizations/mamertines-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "95bb7d0103" },
+    prompt: "Mediterranean harbor of Messana: gentle sea waves lapping against stone seawalls and wooden ship hulls, creaking ropes and timber rigging, heavy wooden crates set down on stone paving, faint clinks of bronze armor, distant seagulls, and a brisk coastal breeze. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/mamertines-v2.mp3", credit: "AI-generated sound (ElevenLabs)", prompt_hash: "a41a86a963" },
   },
 };
 
