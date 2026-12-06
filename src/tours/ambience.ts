@@ -295,7 +295,7 @@ export const AMBIENCE: Record<string, Ambience> = {
   },
   "sumerian-city-states": {
     prompt: "Mudbrick city on a canal in southern Mesopotamia: reed boats creaking and paddles dipping in slow water, a stylus pressing into soft clay, sheep bleating in the distance, reeds rustling in a warm wind",
-    sound: { src: "ambience/civilizations/sumerian-city-states-v1.mp3", credit: "AI-generated sound (ElevenLabs)", prompt_hash: "9c9999e748" },
+    sound: { src: "ambience/civilizations/sumerian-city-states-v2.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "9c9999e748" },
   },
   "akkadian-empire": {
     prompt: "Royal workshop by the Euphrates: small hammers tapping and chasing bronze, a chisel on stone, footsteps on baked brick, palm leaves rustling, river water and birds in the distance",
