@@ -36,7 +36,7 @@ command Rob runs. Plan agreed with Rob 24 Oct 2026.
 Settings in `.env.local` (and Vercel project env vars for the nightly schedule): `ANTHROPIC_API_KEY` (or an
 `ant auth login` profile locally); optional `NEWS_MODEL` (default `claude-opus-5-5` at low effort; `claude-haiku-5-5`
 is far cheaper if the quality holds). Uploading uses `@aws-sdk/client-s3`: locally Rob's `aws sso login`, on Vercel
-`AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` (and optional `AWS_REGION`, default `eu-west-2`) scoped to
+`AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` (and optional `NEWS_S3_REGION`, default `eu-west-2`) scoped to
 `news/feed.json` and `raw/news/seen.json` in `robs-ancestors-atlas`. `--no-upload` writes only
 `data/build/news/feed.json` and `public/news/feed.json` (gitignored; the dev server reads it before the bucket);
 `--dry-run` lists the new items without calling Claude; `--days <n>` widens or narrows the window.

@@ -5,7 +5,9 @@ import { GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3
 import type { NewsFeed } from "../../src/news/types.js";
 
 export const NEWS_BUCKET = process.env.NEWS_S3_BUCKET || "robs-ancestors-atlas";
-export const NEWS_REGION = process.env.AWS_REGION || "eu-west-2";
+// Don't read AWS_REGION: Vercel's Lambda runtime sets it to the function's compute region (e.g. us-west-1),
+// whereas the media bucket lives in eu-west-2.
+export const NEWS_REGION = process.env.NEWS_S3_REGION || "eu-west-2";
 export const FEED_KEY = "news/feed.json";
 export const SEEN_KEY = "raw/news/seen.json";
 
