@@ -37,13 +37,16 @@ current state that the README does not cover. Data state as of 12 Oct 2026.
 ## News feed (`docs/news-feed.md`, started 24 Oct 2026)
 
 - Public page `#/news` (`src/news/`, News in the rail; drawer only on phones): recent research on human evolution and
-  the world before 1 CE. Fully automatic, run by Rob (`npm run news:update`; no schedule). Rob's calls: no approval
-  step, only stories about before 1 CE, a page of its own.
-- `news:update` reads the allow-listed RSS/Atom feeds (`scripts/news/feeds.ts`), has Claude (`claude-opus-5-5` at
-  low effort, or `NEWS_MODEL`) keep or leave out each new item and summarise, date, place and link it to atlas
-  entities, joins reports of one finding, and uploads `news/feed.json` to the media bucket (5-minute cache; read at
-  runtime, so no deploy needed). Needs `ANTHROPIC_API_KEY` in `.env.local` and Rob's AWS login; `--no-upload` writes
-  `public/news/feed.json` (gitignored) for the dev server; `--dry-run` lists new items only.
+  the world before 1 CE. Fully automatic: runs nightly at 03:00 `Europe/London` via Vercel Schedules (`vercel.json` →
+  `api/news-update.ts`, private `schedule/v1beta` trigger), and locally via `npm run news:update`. Rob's calls: no
+  approval step, only stories about before 1 CE, a page of its own.
+- Shared pipeline (`scripts/news/run.ts`, `scripts/news/s3.ts`) reads the allow-listed RSS/Atom feeds
+  (`scripts/news/feeds.ts`), has Claude (`claude-opus-5-5` at low effort, or `NEWS_MODEL`) keep or leave out each new
+  item and summarise, date, place and link it to atlas entities, joins reports of one finding, and writes
+  `news/feed.json` (5-minute cache; read at runtime, so no deploy needed) and private `raw/news/seen.json` to the media
+  bucket via `@aws-sdk/client-s3`. Needs `ANTHROPIC_API_KEY` plus AWS credentials (`aws sso login` locally;
+  `AWS_ACCESS_KEY_ID` + `AWS_SECRET_ACCESS_KEY` on Vercel); `--no-upload` writes `public/news/feed.json` (gitignored)
+  for the dev server; `--dry-run` lists new items only.
 - `npm run refresh` (or `npm run update`, `scripts/refresh.ts`; run by Rob only, never an agent, since it fetches XRONOS)
   runs in sequence: `data:fetch:xronos`, `data:push -- xronos` (locks the export), `data:build`, `news:update`
   (`--no-xronos`, `--no-upload`, `--dry-run`, `--days <n>`). Rob commits the result.

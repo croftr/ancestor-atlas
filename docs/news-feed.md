@@ -7,7 +7,10 @@ command Rob runs. Plan agreed with Rob 24 Oct 2026.
 
 - **Fully automatic**: no approval step. Claude picks and summarises the stories; doubtful items are left out (the
   atlas rule: when unsure, leave it out), and the page says the summaries are machine-written.
-- **Rob runs the command** (`npm run news:update`, or `npm run refresh` / `npm run update` to download and lock XRONOS, rebuild the data and update the news together); no schedule yet.
+- **Nightly Vercel schedule + manual CLI**: runs automatically once a night at 03:00 `Europe/London` via Vercel
+  Schedules (`vercel.json` → `api/news-update.ts`, private `schedule/v1beta` trigger using `@vercel/schedules`), and
+  can still be run locally (`npm run news:update`, or `npm run refresh` / `npm run update` to download and lock XRONOS,
+  rebuild the data and update the news together).
 - **Only stories about the time before 1 CE** (where the globe ends). A story that starts before 1 CE and runs past
   it is kept, its period clipped at 1 CE.
 
@@ -17,11 +20,12 @@ command Rob runs. Plan agreed with Rob 24 Oct 2026.
    Phys.org, Live Science (2), Nature (2), The Conversation (2), SAPIENS, Archaeology Magazine, John Hawks, New
    Scientist, Smithsonian. An allow-list keeps out pseudo-archaeology sites. Polite: one read per feed per run.
 2. `scripts/news/parse.ts`: items (title, link, date, plain-text teaser, DOI from the text or a Nature article URL).
-3. New items (last 30 days, not already in the feed or in `data/build/news/seen.json`) go to Claude in batches of 12
-   (`scripts/news/classify.ts`, structured output; the rules and the list of every atlas entity form a cached system
-   prompt). For each: keep or leave out (with a reason), topic (hominins, dna, cultures, civilizations, methods), a
-   summary in its own words (≤ 45 words, British spelling, no hype), the period it is about (astronomical years plus
-   words), place in words, up to four atlas entity ids, and whether it reports the same finding as an earlier item.
+3. New items (last 30 days, not already in the feed or in `raw/news/seen.json` in the bucket / local
+   `data/build/news/seen.json`) go to Claude in batches of 12 (`scripts/news/classify.ts`, structured output; the rules
+   and the list of every atlas entity form a cached system prompt). For each: keep or leave out (with a reason), topic
+   (hominins, dna, cultures, civilizations, methods), a summary in its own words (≤ 45 words, British spelling, no hype),
+   the period it is about (astronomical years plus words), place in words, up to four atlas entity ids, and whether it
+   reports the same finding as an earlier item.
 4. `scripts/news/merge.ts` checks the answer (period starts ≤ 0, summary length, entity ids exist) and joins reports
    of one finding (same DOI, or the model's `same_as`): the first report is the story, later ones its "Also in" links.
 5. The feed (`news/feed.json`, newest first, at most 1,000 stories; types in `src/news/types.ts`) is uploaded to the
@@ -29,11 +33,13 @@ command Rob runs. Plan agreed with Rob 24 Oct 2026.
    runtime, so news goes live without a deploy or a merge. `data/build/news/report.md` lists what the run kept and
    left out, and why.
 
-Settings in `.env.local`: `ANTHROPIC_API_KEY` (or an `ant auth login` profile); optional `NEWS_MODEL` (default
-`claude-opus-5-5` at low effort; `claude-haiku-5-5` is far cheaper if the quality holds). Uploading needs Rob's
-AWS login. `--no-upload` writes only `data/build/news/feed.json` and `public/news/feed.json` (gitignored; the dev
-server reads it before the bucket); `--dry-run` lists the new items without calling Claude; `--days <n>` widens or
-narrows the window.
+Settings in `.env.local` (and Vercel project env vars for the nightly schedule): `ANTHROPIC_API_KEY` (or an
+`ant auth login` profile locally); optional `NEWS_MODEL` (default `claude-opus-5-5` at low effort; `claude-haiku-5-5`
+is far cheaper if the quality holds). Uploading uses `@aws-sdk/client-s3`: locally Rob's `aws sso login`, on Vercel
+`AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` (and optional `AWS_REGION`, default `eu-west-2`) scoped to
+`news/feed.json` and `raw/news/seen.json` in `robs-ancestors-atlas`. `--no-upload` writes only
+`data/build/news/feed.json` and `public/news/feed.json` (gitignored; the dev server reads it before the bucket);
+`--dry-run` lists the new items without calling Claude; `--days <n>` widens or narrows the window.
 
 ## The page (`src/news/`)
 

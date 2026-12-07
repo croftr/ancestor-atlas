@@ -4,8 +4,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
-import { NEWS_TOPICS } from "../../src/news/types.ts";
-import type { FeedItem } from "./parse.ts";
+import { NEWS_TOPICS } from "../../src/news/types.js";
+import type { FeedItem } from "./parse.js";
 
 export const MODEL = process.env.NEWS_MODEL || "claude-opus-5-5";
 

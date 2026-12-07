@@ -1,4 +1,5 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "rewrites": [
     {
@@ -10,6 +11,24 @@
     "deploymentEnabled": {
       "**": false,
       "main": true
+    }
+  },
+  "functions": {
+    "api/news-update.ts": {
+      "maxDuration": 300,
+      "includeFiles": "public/data/entities.json",
+      "experimentalTriggers": [
+        {
+          "type": "schedule/v1beta"
+        }
+      ]
+    }
+  },
+  "schedules": {
+    "news-update": {
+      "schedule": "0 3 * * *",
+      "timezone": "Europe/London",
+      "function": "api/news-update"
     }
   },
   "headers": [

@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { canonicalUrl, findDoi, idOf, parseFeed } from "./parse.ts";
-import { addCoverage, finish, knownIds, sameAs, storyFrom } from "./merge.ts";
-import type { Verdict } from "./classify.ts";
-import { sectionsOf } from "../../src/news/news.ts";
-import type { NewsStory } from "../../src/news/types.ts";
+import { canonicalUrl, findDoi, idOf, parseFeed } from "./parse.js";
+import { addCoverage, finish, knownIds, sameAs, storyFrom } from "./merge.js";
+import type { Verdict } from "./classify.js";
+import { BATCH, runNewsUpdate } from "./run.js";
+import { POST as scheduledPost } from "../../api/news-update.js";
+import { sectionsOf } from "../../src/news/news.js";
+import type { NewsStory } from "../../src/news/types.js";
 
 const RSS = `<?xml version="1.0"?><rss version="2.0"><channel><title>x</title>
 <item><title>Neanderthal &amp; hand bones</title><link>https://example.org/a?utm_source=rss</link>
@@ -92,5 +94,88 @@ describe("sectionsOf", () => {
     const now = new Date("2026-10-24T12:00:00Z");
     const s = sectionsOf([story("a", "2026-10-23T00:00:00Z"), story("b", "2026-10-15T00:00:00Z"), story("c", "2026-09-02T00:00:00Z")], now);
     expect(s.map((x) => [x.label, x.stories.map((y) => y.id)])).toEqual([["This week", ["a"]], ["Last week", ["b"]], ["September 2026", ["c"]]]);
+  });
+});
+
+describe("runNewsUpdate", () => {
+  const entities = [{ id: "neanderthal", name: "Neanderthal", category: "species", start_year: -400000, end_year: -40000 }];
+  const nowMs = Date.parse("2026-10-24T12:00:00Z");
+  const mockFetch = (xml: string): typeof fetch => (async () => new Response(xml, { status: 200 })) as typeof fetch;
+
+  it("skips seen items, keeps valid verdicts, and leaves failed batches unseen", async () => {
+    const xml = `<?xml version="1.0"?><rss version="2.0"><channel><title>x</title>
+      <item><title>Already seen</title><link>https://example.org/seen</link><pubDate>Thu, 22 Oct 2026 12:00:00 +0000</pubDate><description>Old.</description></item>
+      <item><title>Fresh find</title><link>https://example.org/fresh</link><pubDate>Thu, 23 Oct 2026 12:00:00 +0000</pubDate><description>New bone.</description></item>
+    </channel></rss>`;
+    const seenId = idOf("https://example.org/seen");
+    const freshId = idOf("https://example.org/fresh");
+
+    const ok = await runNewsUpdate({
+      entities,
+      feed: { updated: "", stories: [] },
+      seen: { [seenId]: "left out: old" },
+      nowMs,
+      feeds: [{ id: "test", source: "Test", url: "https://example.org/rss" }],
+      fetchImpl: mockFetch(xml),
+      classifyImpl: async (_sys, batch) => {
+        expect(batch).toHaveLength(1);
+        expect(batch[0].url).toBe("https://example.org/fresh");
+        return [verdict({ index: 0 })];
+      },
+      log: () => {},
+      warn: () => {},
+    });
+    expect(ok.kept).toHaveLength(1);
+    expect(ok.kept[0].id).toBe(freshId);
+    expect(ok.seen[freshId]).toBe("kept");
+    expect(ok.judged).toBe(1);
+
+    const failRun = await runNewsUpdate({
+      entities,
+      feed: { updated: "", stories: [] },
+      seen: { [seenId]: "left out: old" },
+      nowMs,
+      feeds: [{ id: "test", source: "Test", url: "https://example.org/rss" }],
+      fetchImpl: mockFetch(xml),
+      classifyImpl: async () => {
+        throw new Error("API down");
+      },
+      log: () => {},
+      warn: () => {},
+    });
+    expect(failRun.failed).toBe(1);
+    expect(failRun.judged).toBe(0);
+    expect(failRun.seen[freshId]).toBeUndefined();
+  });
+
+  it("defers remaining batches when the deadline is reached", async () => {
+    const itemsXml = Array.from({ length: BATCH + 2 }, (_, i) =>
+      `<item><title>Item ${i}</title><link>https://example.org/${i}</link><pubDate>Thu, 23 Oct 2026 12:00:${String(i).padStart(2, "0")} +0000</pubDate><description>d</description></item>`,
+    ).join("");
+    const xml = `<?xml version="1.0"?><rss version="2.0"><channel><title>x</title>${itemsXml}</channel></rss>`;
+
+    const res = await runNewsUpdate({
+      entities,
+      feed: { updated: "", stories: [] },
+      seen: {},
+      nowMs,
+      deadlineMs: Date.now() - 1,
+      feeds: [{ id: "test", source: "Test", url: "https://example.org/rss" }],
+      fetchImpl: mockFetch(xml),
+      classifyImpl: async () => {
+        throw new Error("should not run after deadline");
+      },
+      log: () => {},
+      warn: () => {},
+    });
+    expect(res.deferred).toBe(BATCH + 2);
+    expect(res.judged).toBe(0);
+  });
+});
+
+describe("api/news-update", () => {
+  it("rejects requests without Vercel schedule headers", async () => {
+    const res = await scheduledPost(new Request("https://example.org/api/news-update", { method: "POST" }));
+    expect(res.status).toBe(400);
   });
 });

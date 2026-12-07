@@ -1,7 +1,7 @@
 // Turning Claude's verdicts into stories and folding them into the feed (docs/news-feed.md). Pure, so it is tested.
-import type { NewsFeed, NewsStory, NewsTopic } from "../../src/news/types.ts";
-import type { Verdict } from "./classify.ts";
-import { idOf, type FeedItem } from "./parse.ts";
+import type { NewsFeed, NewsStory, NewsTopic } from "../../src/news/types.js";
+import type { Verdict } from "./classify.js";
+import { idOf, type FeedItem } from "./parse.js";
 
 /** Stories kept in the feed, newest first; older ones drop off. */
 export const MAX_STORIES = 1000;
