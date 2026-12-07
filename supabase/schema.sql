@@ -9,6 +9,11 @@
 --     their own rows; sent_notifications is restricted to the server-side service role.
 
 -- ---------------------------------------------------------------------------
+-- Schema usage for API roles
+-- ---------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated, service_role;
+
+-- ---------------------------------------------------------------------------
 -- Shared trigger helper: keep updated_at current on row edits
 -- ---------------------------------------------------------------------------
 create or replace function public.set_updated_at()
@@ -72,6 +77,10 @@ create policy "Users can update own profile"
   using ((select auth.uid()) = id)
   with check ((select auth.uid()) = id);
 
+revoke all on public.profiles from anon;
+grant select, update on public.profiles to authenticated;
+grant all on public.profiles to service_role;
+
 -- ---------------------------------------------------------------------------
 -- Favourites: saved entities, tours, or news stories (visible only when signed in)
 -- ---------------------------------------------------------------------------
@@ -105,6 +114,10 @@ create policy "Users can remove own favourites"
   on public.favourites for delete
   to authenticated
   using ((select auth.uid()) = user_id);
+
+revoke all on public.favourites from anon;
+grant select, insert, delete on public.favourites to authenticated;
+grant all on public.favourites to service_role;
 
 -- ---------------------------------------------------------------------------
 -- News subscriptions: topics (matching src/news/types.ts NewsTopic) & entities
@@ -158,6 +171,10 @@ create policy "Users can delete own news subscriptions"
   to authenticated
   using ((select auth.uid()) = user_id);
 
+revoke all on public.news_subscriptions from anon;
+grant select, insert, update, delete on public.news_subscriptions to authenticated;
+grant all on public.news_subscriptions to service_role;
+
 -- ---------------------------------------------------------------------------
 -- Sent notifications: deduplication log (server-side service role only)
 -- ---------------------------------------------------------------------------
@@ -173,3 +190,4 @@ alter table public.sent_notifications enable row level security;
 -- No anon/authenticated policies: only the server-side service role (e.g. nightly
 -- news notifier) can read or insert rows here.
 revoke all on public.sent_notifications from anon, authenticated;
+grant all on public.sent_notifications to service_role;

@@ -10,8 +10,8 @@ can later unlock favourites, news alerts and other perks.
   only per-user records referencing stable atlas IDs (`entity.id`, `tour.id`, `story.id`, `NewsTopic`).
 - **Signed-in only extras:** Favourites and subscriptions appear only when signed in; no localStorage-to-cloud sync
   complexity and no extra clutter for casual visitors.
-- **Supabase (Postgres + Auth with PKCE) in `eu-west-2`:** Runs on AWS London alongside the S3 bucket, managed via the
-  Supabase dashboard (or provisioned through the Vercel Marketplace).
+- **Supabase (Postgres + Auth with PKCE) in `eu-west-1` (West EU, Ireland):** Runs on AWS alongside the `eu-west-2` S3
+  bucket, managed via the Supabase dashboard (or provisioned through the Vercel Marketplace).
 - **Safe fallback when unconfigured:** When `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` are unset (local dev without
   secrets, tests, CI, or before launch), auth stays disabled and the rail button does not render.
 
@@ -39,7 +39,7 @@ can later unlock favourites, news alerts and other perks.
 
 ## One-time Supabase setup
 
-1. **Create a project** at `supabase.com` (or via the Vercel Marketplace) in **London (`eu-west-2`)**.
+1. **Create a project** at `supabase.com` (or via the Vercel Marketplace) in **West EU (`eu-west-1` or `eu-west-2`)**.
 2. **Apply the schema:** open the Supabase **SQL Editor**, paste `supabase/schema.sql`, and run it.
 3. **Configure Auth URLs** (*Authentication → URL Configuration*):
    - **Site URL:** your production URL (e.g. `https://ancestoratlas.org`).
