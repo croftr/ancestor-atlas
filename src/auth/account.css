@@ -1,0 +1,187 @@
+/* Account flyout inside SideNav (src/auth/AccountPanel.tsx). */
+.account-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.88rem;
+}
+
+.account-copy {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.account-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.account-kicker {
+  font-size: 0.78rem;
+}
+
+.account-email {
+  font-weight: 600;
+  color: #e8ecf4;
+  word-break: break-word;
+}
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.account-label {
+  font-size: 0.82rem;
+  color: #aeb8cc;
+}
+
+.account-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(6, 10, 20, 0.75);
+  color: #e8ecf4;
+  font: inherit;
+}
+
+.account-input:focus {
+  outline: 2px solid #8ec5ff;
+  outline-offset: 1px;
+  border-color: rgba(142, 197, 255, 0.5);
+}
+
+.account-btn {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e8ecf4;
+  font-weight: 500;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.account-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.account-btn:focus-visible {
+  outline: 2px solid #8ec5ff;
+  outline-offset: 1px;
+}
+
+.account-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.account-btn.primary {
+  background: rgba(122, 167, 255, 0.22);
+  border-color: rgba(142, 197, 255, 0.45);
+  color: #fff;
+}
+
+.account-btn.primary:hover:not(:disabled) {
+  background: rgba(122, 167, 255, 0.34);
+}
+
+.account-btn.danger {
+  background: rgba(235, 87, 87, 0.2);
+  border-color: rgba(235, 87, 87, 0.5);
+  color: #ffd5d5;
+}
+
+.account-btn.danger:hover:not(:disabled) {
+  background: rgba(235, 87, 87, 0.34);
+}
+
+.account-divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+}
+
+.account-divider::before,
+.account-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.account-error {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(235, 87, 87, 0.16);
+  border: 1px solid rgba(235, 87, 87, 0.4);
+  color: #ffd5d5;
+  font-size: 0.83rem;
+  line-height: 1.4;
+}
+
+.account-danger {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.account-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #8ec5ff;
+  font-size: 0.83rem;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.account-link:focus-visible {
+  outline: 2px solid #8ec5ff;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.account-link.danger {
+  color: #f39a9a;
+}
+
+.account-confirm p {
+  margin: 0 0 8px;
+  line-height: 1.4;
+}
+
+.account-confirm-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Subtle signed-in dot on the Account icon in the rail. */
+.nav-account-icon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+
+.nav-account-dot {
+  position: absolute;
+  top: -1px;
+  right: -2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6ee7b7;
+  box-shadow: 0 0 0 2px #0a0f1c;
+}

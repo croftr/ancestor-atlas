@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { navigate, useView, type View } from "../route";
 import SettingsContent from "./SettingsPanel";
+import AccountPanel from "../auth/AccountPanel";
+import { useAuthStore } from "../auth/store";
 import { CategoryIcon } from "./CategoryIcon";
 import { SkyIcon } from "../sky/SkyCard";
 
@@ -70,6 +72,15 @@ const SettingsIcon = (
     <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
   </Icon>
 );
+const AccountIcon = (signedIn: boolean) => (
+  <span className="nav-account-icon">
+    <Icon>
+      <circle cx="12" cy="8.5" r="3.5" />
+      <path d="M5 19.5c1.5-3.5 4-5 7-5s5.5 1.5 7 5" />
+    </Icon>
+    {signedIn && <span className="nav-account-dot" aria-hidden />}
+  </span>
+);
 const MenuIcon = (
   <Icon>
     <path d="M4 7h16M4 12h16M4 17h16" />
@@ -100,9 +111,31 @@ const isSmall = () => typeof window !== "undefined" && window.matchMedia("(max-w
 
 export default function SideNav() {
   const view = useView();
+  const authConfigured = useAuthStore((s) => s.configured);
+  const signedIn = useAuthStore((s) => s.status === "signed_in");
+  const authError = useAuthStore((s) => s.authError);
   const [expanded, setExpanded] = useState(false); // desktop: labels shown; small screens: drawer open
   const [openPanel, setOpenPanel] = useState<string | null>(null);
   const ref = useRef<HTMLElement>(null);
+
+  // Surface a PKCE callback error (e.g. an expired magic link) by opening the Account flyout.
+  useEffect(() => {
+    if (authConfigured && authError) setOpenPanel("account");
+  }, [authConfigured, authError]);
+
+  const toolItems: NavItem[] = authConfigured
+    ? [
+        ...TOOL_ITEMS.slice(0, 1),
+        {
+          id: "account",
+          label: signedIn ? "Account" : "Sign in",
+          icon: AccountIcon(signedIn),
+          hint: signedIn ? "Account settings and sign out" : "Optional account for saved favourites and news alerts",
+          panel: () => <AccountPanel />,
+        },
+        ...TOOL_ITEMS.slice(1),
+      ]
+    : TOOL_ITEMS;
 
   // Close the flyout (and the drawer) on Escape or a click outside.
   useEffect(() => {
@@ -173,7 +206,7 @@ export default function SideNav() {
       {expanded && <div className="nav-backdrop" aria-hidden />}
       <nav ref={ref} className={`side-nav${expanded ? " expanded" : ""}`} aria-label="Main">
         <ul className="nav-list">{VIEW_ITEMS.map(renderItem)}</ul>
-        <ul className="nav-list nav-bottom">{TOOL_ITEMS.map(renderItem)}</ul>
+        <ul className="nav-list nav-bottom">{toolItems.map(renderItem)}</ul>
         <button
           className="nav-item nav-collapse"
           onClick={() => {
