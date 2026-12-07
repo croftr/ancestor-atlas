@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { handleDeleteAccount, type DeleteAccountDeps } from "./delete-account";
+import { handleDeleteAccount, type DeleteAccountDeps } from "../../api/delete-account";
 
 const makeRequest = (authHeader?: string) =>
   new Request("https://ancestoratlas.org/api/delete-account", {
