@@ -73,6 +73,8 @@ Set the same variables in Vercel:
 - `SUPABASE_SERVICE_ROLE_KEY` (server-side only — never prefix with `VITE_`)
 - `RESEND_API_KEY` (server-side only — Sending-access key scoped to `ancestoratlas.org`, used by `api/news-update.ts`
   for news alert emails)
+- `ADMIN_EMAILS` (server-side only — comma-separated allow-list of admin emails for `GET /api/admin-stats`, never
+  exposed in client JS)
 - `VITE_AUTH_GOOGLE=true` (optional)
 
 ## Next steps (when ready)

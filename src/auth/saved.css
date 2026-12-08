@@ -407,6 +407,205 @@
   color: #e8ecf4;
 }
 
+/* Admin section on #/account (rendered only for server-verified admin emails). */
+.admin-section {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  vertical-align: middle;
+  color: #f0c46e;
+  background: rgba(240, 196, 110, 0.14);
+  border: 1px solid rgba(240, 196, 110, 0.35);
+}
+
+.admin-sub {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+}
+
+.admin-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.admin-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(18, 25, 42, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.admin-kpi-label {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.admin-kpi-val {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.admin-kpi-sub {
+  font-size: 0.76rem;
+  line-height: 1.35;
+}
+
+.admin-breakdowns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.admin-card {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(18, 25, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.admin-card h3 {
+  margin: 0 0 10px;
+  font-size: 0.94rem;
+  color: #e8ecf4;
+}
+
+.admin-card > p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.admin-rank {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.admin-rank li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.admin-rank-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #e8ecf4;
+  text-align: left;
+  min-width: 0;
+}
+.admin-rank-link:hover {
+  color: #8ec5ff;
+  text-decoration: underline;
+}
+
+.admin-rank-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-rank-count {
+  flex: none;
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: #cbd3e6;
+}
+
+.admin-users-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.admin-users-head h3 {
+  margin: 0;
+}
+.admin-search {
+  width: 220px;
+  padding: 6px 10px;
+  font-size: 0.84rem;
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  vertical-align: top;
+}
+
+.admin-table th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #8b95ab;
+  white-space: nowrap;
+}
+
+.admin-email-cell {
+  font-weight: 500;
+  color: #e8ecf4;
+  word-break: break-word;
+}
+
+.admin-fav-details summary {
+  cursor: pointer;
+  color: #f0c46e;
+  font-weight: 600;
+}
+
+.admin-fav-details ul {
+  margin: 6px 0 0;
+  padding-left: 16px;
+  font-size: 0.8rem;
+  color: #cbd3e6;
+}
+
 @media (max-width: 600px) {
   .alerts-cadence {
     grid-template-columns: 1fr;

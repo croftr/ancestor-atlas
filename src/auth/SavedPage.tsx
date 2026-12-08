@@ -14,6 +14,7 @@ import { CardIcon } from "../ui/CardParts";
 import { CategoryBadge, SINGULAR } from "../ui/CategoryIcon";
 import DataLoading from "../ui/DataLoading";
 import NewsAlertsCard from "./NewsAlertsCard";
+import AdminSection from "./AdminSection";
 import { useAuthStore } from "./store";
 import type { FavouriteItemType } from "./types";
 import { useUserDataStore } from "./userData";
@@ -408,6 +409,8 @@ export default function SavedPage() {
             </dl>
           </div>
         </section>
+
+        <AdminSection />
       </main>
     </div>
   );
