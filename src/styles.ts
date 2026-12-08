@@ -24,4 +24,5 @@ import "./timeline/timeline.css";
 import "./browse/family-tree.css";
 import "./browse/species-compare.css";
 import "./auth/account.css";
+import "./auth/saved.css";
 import "./ui/stacked.css";

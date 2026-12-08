@@ -3,6 +3,7 @@
 import { join } from "node:path";
 import { handleSchedule } from "@vercel/schedules";
 import { loadEntities, runNewsUpdate } from "../scripts/news/run.js";
+import { sendNewsAlerts } from "../scripts/news/notify.js";
 import { createS3Client, readS3Feed, readS3Seen, writeS3Feed, writeS3Seen } from "../scripts/news/s3.js";
 
 /** Leave headroom inside the 300s maxDuration for the last batch and S3 writes. */
@@ -40,6 +41,13 @@ export const POST = handleSchedule(async (metadata) => {
     await Promise.all([writeS3Seen(s3, result.seen), writeS3Feed(s3, result.feed)]);
   }
 
+  let notifySummary: unknown = null;
+  try {
+    notifySummary = await sendNewsAlerts({ feed: result.feed, entities });
+  } catch (err) {
+    console.error("News alert dispatch failed (feed upload unaffected)", err);
+  }
+
   console.log("Finished scheduled news update", {
     scheduleName: metadata.name,
     executionId: metadata.executionId,
@@ -53,5 +61,6 @@ export const POST = handleSchedule(async (metadata) => {
     deferred: result.deferred,
     feedProblems: result.problems.length,
     totalStories: result.feed.stories.length,
+    alerts: notifySummary,
   });
 });

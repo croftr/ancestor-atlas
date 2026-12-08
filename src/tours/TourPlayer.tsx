@@ -26,6 +26,8 @@ import { pauseMusic, primeMusic, startMusic, stopMusic } from "../audio/music";
 import { pauseAmbience, preloadAmbience, startAmbience, stopAmbience } from "../audio/ambience";
 import { AMBIENCE } from "./ambience";
 import { trackEvent } from "../analytics";
+import { useAuthStore } from "../auth/store";
+import { useUserDataStore } from "../auth/userData";
 
 /** From a tap: lets the tour's sound play (narration and music), then starts the tour. */
 export function beginTour(start: () => void) {
@@ -102,6 +104,13 @@ export default function TourPlayer() {
     const label = t?.title ?? id;
     trackEvent(`Tour done: ${label}`.slice(0, 50), { tour: id, title: label });
   }, [id, epilogue]);
+
+  // Signed-in users: remember the stop reached (and completion on epilogue) for Resume on #/tours.
+  useEffect(() => {
+    if (!id || gate || intro || index === undefined) return;
+    if (useAuthStore.getState().status !== "signed_in") return;
+    void useUserDataStore.getState().recordTourProgress(id, index, Boolean(epilogue));
+  }, [id, gate, intro, index, epilogue]);
 
   // The title card: set the slider just before the first stop and turn the globe towards it, while
   // the announcement plays (or for INTRO_MS); then on to the first stop. Waits behind the gate.

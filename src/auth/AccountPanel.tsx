@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from "react";
+import { navigate } from "../route";
 import { useAuthStore } from "./store";
+import { useUserDataStore } from "./userData";
 
 /** Account / sign-in content shown inside SideNav's Account flyout. */
-export default function AccountPanel() {
+export default function AccountPanel({ onNavigate }: { onNavigate?: () => void } = {}) {
   const status = useAuthStore((s) => s.status);
   const user = useAuthStore((s) => s.user);
   const googleEnabled = useAuthStore((s) => s.googleEnabled);
@@ -12,6 +14,8 @@ export default function AccountPanel() {
   const signOut = useAuthStore((s) => s.signOut);
   const deleteAccount = useAuthStore((s) => s.deleteAccount);
   const clearError = useAuthStore((s) => s.clearError);
+  const favCount = useUserDataStore((s) => s.favourites.length);
+  const alertsActive = useUserDataStore((s) => s.newsSub !== null && s.newsSub.cadence !== "off");
 
   const [email, setEmail] = useState("");
   const [sentTo, setSentTo] = useState<string | null>(null);
@@ -77,8 +81,18 @@ export default function AccountPanel() {
           <span className="account-email">{user.email ?? "Account"}</span>
         </div>
         <p className="account-copy muted">
-          Your account is active. Saved favourites and news alerts will appear here as they are added.
+          {favCount} saved · news alerts {alertsActive ? "on" : "off"} · globe settings sync automatically.
         </p>
+        <button
+          type="button"
+          className="account-btn primary"
+          onClick={() => {
+            navigate("saved");
+            onNavigate?.();
+          }}
+        >
+          Saved &amp; news alerts
+        </button>
         {error && (
           <p className="account-error" role="alert">
             {error}

@@ -20,6 +20,7 @@ import { readTourHash, useGlobeLink } from "./globeLink";
 import { usePageTitle } from "./pageTitle";
 import { useAnalytics } from "./analytics";
 import { useAuthStore } from "./auth/store";
+import { useUserDataSync } from "./auth/userData";
 
 // The pages load when first opened, so a visit to the globe downloads only the
 // globe (their stylesheets are in styles.ts with the rest).
@@ -33,6 +34,7 @@ const CivilizationsPage = lazy(() => import("./browse/CivilizationsPage"));
 const CitiesPage = lazy(() => import("./browse/CitiesPage"));
 const SkyPage = lazy(() => import("./sky/SkyPage"));
 const AboutPage = lazy(() => import("./about/AboutPage"));
+const SavedPage = lazy(() => import("./auth/SavedPage"));
 
 export default function App() {
   const view = useView();
@@ -44,6 +46,7 @@ export default function App() {
   useEffect(() => {
     void useAuthStore.getState().init();
   }, []);
+  useUserDataSync();
 
   useEffect(() => {
     const onHash = () => {
@@ -123,6 +126,7 @@ export default function App() {
             {view === "tours" && <ToursPage />}
             {view === "news" && <NewsPage />}
             {view === "about" && <AboutPage />}
+            {view === "saved" && <SavedPage />}
           </Suspense>
         </ErrorBoundary>
       )}

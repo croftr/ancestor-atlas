@@ -1,0 +1,380 @@
+/* Save buttons, Saved page (#/saved), Tour progress pills, and News alerts card. */
+
+/* Card action active state (gold star when saved). */
+.card-action.active .card-action-icon {
+  color: #f0c46e;
+  border-color: rgba(240, 196, 110, 0.45);
+  background: rgba(240, 196, 110, 0.14);
+}
+.card-action.active .card-action-label {
+  color: #f0c46e;
+}
+
+/* Detail view Save pill (.tl-btn). */
+.save-btn-pill.saved {
+  color: #f0c46e;
+  border-color: rgba(240, 196, 110, 0.45);
+  background: rgba(240, 196, 110, 0.14);
+}
+
+/* Compact Save button (Tours cards & News stories). */
+.save-btn-compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #aeb8cc;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+.save-btn-compact:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.save-btn-compact:focus-visible {
+  outline: 2px solid #8ec5ff;
+  outline-offset: 2px;
+}
+.save-btn-compact.saved {
+  color: #f0c46e;
+  border-color: rgba(240, 196, 110, 0.45);
+  background: rgba(240, 196, 110, 0.14);
+}
+
+/* News story header: push the Save button to the right edge of .nw-meta. */
+.nw-meta .save-btn-compact {
+  margin-left: auto;
+  flex: none;
+}
+
+/* News page collapsible Email alerts button + tray. */
+.nw-alerts-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.nw-alerts-tray {
+  margin-bottom: 18px;
+}
+
+/* Tours page progress badges & secondary button. */
+.tp-watched-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+  color: #6ee7b7;
+  background: rgba(110, 231, 183, 0.14);
+  border: 1px solid rgba(110, 231, 183, 0.35);
+}
+
+/* Saved page (#/saved). */
+.sv-title-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: #f0c46e;
+  background: rgba(240, 196, 110, 0.14);
+  border: 1px solid rgba(240, 196, 110, 0.32);
+}
+
+.sv-main {
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.sv-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sv-section h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.sv-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sv-empty {
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #aeb8cc;
+  line-height: 1.5;
+}
+.sv-empty p {
+  margin: 0 0 12px;
+}
+.sv-empty p:last-child {
+  margin-bottom: 0;
+}
+
+.sv-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sv-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(18, 25, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sv-item-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+.sv-item-main:hover .sv-item-title {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.sv-item-main:focus-visible {
+  outline: 2px solid #8ec5ff;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.sv-item-badge.tour {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: #c39bff;
+  background: rgba(195, 155, 255, 0.16);
+  border: 1px solid rgba(195, 155, 255, 0.35);
+}
+
+.sv-item-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sv-item-title {
+  font-weight: 600;
+  color: #e8ecf4;
+  line-height: 1.3;
+}
+
+.sv-item-sub {
+  font-size: 0.82rem;
+}
+
+.sv-item-actions {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sv-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e8ecf4;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.sv-mini-btn:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+.sv-mini-btn:focus-visible {
+  outline: 2px solid #8ec5ff;
+  outline-offset: 2px;
+}
+
+.sv-remove {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: none;
+  color: #8b95ab;
+}
+.sv-remove:hover {
+  color: #ffd5d5;
+  background: rgba(235, 87, 87, 0.18);
+  border-color: rgba(235, 87, 87, 0.35);
+}
+.sv-remove:focus-visible {
+  outline: 2px solid #8ec5ff;
+  outline-offset: 2px;
+}
+
+/* News alerts card (used on #/saved and #/news). */
+.alerts-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(18, 25, 42, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.alerts-card.compact {
+  padding: 14px 16px;
+}
+
+.alerts-head h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+.alerts-head p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.alerts-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.alerts-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #8b95ab;
+}
+
+.alerts-cadence {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.alerts-cadence-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  text-align: left;
+}
+.alerts-cadence-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+.alerts-cadence-btn.active {
+  border-color: rgba(240, 184, 110, 0.55);
+  background: rgba(240, 184, 110, 0.14);
+}
+.alerts-cadence-btn:focus-visible {
+  outline: 2px solid #8ec5ff;
+  outline-offset: 2px;
+}
+
+.alerts-cadence-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #e8ecf4;
+}
+.alerts-cadence-hint {
+  font-size: 0.78rem;
+}
+
+.alerts-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.alerts-fav-check {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.alerts-fav-check input {
+  margin-top: 3px;
+  accent-color: #f0c46e;
+}
+.alerts-fav-check .muted {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.82rem;
+}
+
+.alerts-hint {
+  margin: 0;
+}
+
+.alerts-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.alerts-save-btn {
+  width: auto;
+  padding: 8px 16px;
+}
+
+.alerts-saved {
+  font-size: 0.85rem;
+  color: #6ee7b7;
+}
+
+@media (max-width: 600px) {
+  .alerts-cadence {
+    grid-template-columns: 1fr;
+  }
+  .sv-item {
+    flex-wrap: wrap;
+  }
+}

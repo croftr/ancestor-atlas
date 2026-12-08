@@ -104,6 +104,21 @@ export const CARD_ICON = {
   ),
   external: <path d="M8 16 16 8M9.5 8H16v6.5" {...stroke} strokeWidth={2} />,
   chevron: <path d="M7 10l5 5 5-5" {...stroke} strokeWidth={2} />,
+  star: (
+    <path
+      d="M12 3.4l2.55 5.16 5.7.83-4.12 4.02.97 5.68L12 16.4l-5.1 2.69.97-5.68L3.75 9.4l5.7-.83L12 3.4z"
+      {...stroke}
+    />
+  ),
+  starFilled: (
+    <path
+      d="M12 3.4l2.55 5.16 5.7.83-4.12 4.02.97 5.68L12 16.4l-5.1 2.69.97-5.68L3.75 9.4l5.7-.83L12 3.4z"
+      fill="currentColor"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinejoin="round"
+    />
+  ),
 };
 export type CardIconName = keyof typeof CARD_ICON;
 
@@ -121,6 +136,7 @@ export function CardAction({
   title,
   badge,
   live,
+  active,
 }: {
   icon: CardIconName;
   label: string;
@@ -130,9 +146,18 @@ export function CardAction({
   badge?: ReactNode;
   /** Announce changes to the label (Share: "Link copied"). */
   live?: boolean;
+  /** Highlight the action as toggled on (e.g. Saved). */
+  active?: boolean;
 }) {
   return (
-    <button type="button" className="card-action" onClick={onClick} title={title} aria-live={live ? "polite" : undefined}>
+    <button
+      type="button"
+      className={`card-action${active ? " active" : ""}`}
+      onClick={onClick}
+      title={title}
+      aria-live={live ? "polite" : undefined}
+      aria-pressed={active !== undefined ? active : undefined}
+    >
       <span className="card-action-icon">
         <CardIcon name={icon} size={19} />
         {badge && <span className="card-action-badge" aria-hidden="true">{badge}</span>}

@@ -17,6 +17,7 @@ import Totals from "../browse/Totals";
 import { useSectionNav } from "../browse/useSectionNav";
 import TourStopLinks from "../tours/TourStopLinks";
 import { videoCount } from "../youtube";
+import SaveButton from "../auth/SaveButton";
 
 const yearOf = (e: Entity) => e.year ?? e.start_year;
 const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
@@ -216,6 +217,7 @@ function EventDetail({ event, events, era }: { event: Entity; events: Entity[]; 
               <CardIcon name="timeline" size={16} />
               See on timeline
             </button>
+            <SaveButton itemType="entity" itemId={event.id} variant="pill" name={event.name} />
           </div>
           <ListenButton entity={event} />
           <p className="card-desc">{event.description}</p>

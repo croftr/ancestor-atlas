@@ -34,6 +34,8 @@ create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   -- Stable opaque token for one-click email unsubscribe links (no login required).
   unsubscribe_token uuid not null default gen_random_uuid() unique,
+  -- Synced globe/display preferences (basemap, paleo, geography, routes, geneFlow, dna, etc.).
+  settings jsonb not null default '{}'::jsonb,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -128,7 +130,8 @@ create table if not exists public.news_subscriptions (
     check (topics <@ array['hominins', 'dna', 'cultures', 'civilizations', 'methods']::text[]),
   entity_ids text[] not null default '{}'
     check (coalesce(array_length(entity_ids, 1), 0) <= 200),
-  cadence text not null default 'daily'
+  include_favourites boolean not null default false,
+  cadence text not null default 'weekly'
     check (cadence in ('daily', 'weekly', 'off')),
   last_notified_at timestamptz,
   created_at timestamptz not null default now(),
@@ -174,6 +177,54 @@ create policy "Users can delete own news subscriptions"
 revoke all on public.news_subscriptions from anon;
 grant select, insert, update, delete on public.news_subscriptions to authenticated;
 grant all on public.news_subscriptions to service_role;
+
+-- ---------------------------------------------------------------------------
+-- Tour progress: remember the last stop reached and completed tours
+-- ---------------------------------------------------------------------------
+create table if not exists public.tour_progress (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  tour_id text not null check (length(tour_id) > 0 and length(tour_id) <= 100),
+  stop_index integer not null default 0 check (stop_index >= 0),
+  completed boolean not null default false,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, tour_id)
+);
+
+drop trigger if exists tour_progress_set_updated_at on public.tour_progress;
+create trigger tour_progress_set_updated_at
+  before update on public.tour_progress
+  for each row execute function public.set_updated_at();
+
+alter table public.tour_progress enable row level security;
+
+drop policy if exists "Users can view own tour progress" on public.tour_progress;
+create policy "Users can view own tour progress"
+  on public.tour_progress for select
+  to authenticated
+  using ((select auth.uid()) = user_id);
+
+drop policy if exists "Users can create own tour progress" on public.tour_progress;
+create policy "Users can create own tour progress"
+  on public.tour_progress for insert
+  to authenticated
+  with check ((select auth.uid()) = user_id);
+
+drop policy if exists "Users can update own tour progress" on public.tour_progress;
+create policy "Users can update own tour progress"
+  on public.tour_progress for update
+  to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+
+drop policy if exists "Users can delete own tour progress" on public.tour_progress;
+create policy "Users can delete own tour progress"
+  on public.tour_progress for delete
+  to authenticated
+  using ((select auth.uid()) = user_id);
+
+revoke all on public.tour_progress from anon;
+grant select, insert, update, delete on public.tour_progress to authenticated;
+grant all on public.tour_progress to service_role;
 
 -- ---------------------------------------------------------------------------
 -- Sent notifications: deduplication log (server-side service role only)

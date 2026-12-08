@@ -9,6 +9,10 @@ import type { BrowseView } from "../route";
 import { matches, sectionsOf, shortDay, TOPIC_LABELS, useFeed } from "./news";
 import { TopicIcon, TopicTile } from "./TopicIcon";
 import { NEWS_TOPICS, type NewsStory, type NewsTopic } from "./types";
+import SaveButton from "../auth/SaveButton";
+import NewsAlertsCard from "../auth/NewsAlertsCard";
+import { useAuthStore } from "../auth/store";
+import { useUserDataStore } from "../auth/userData";
 
 /** The browse page each entity category opens on. */
 const PAGE_OF: Record<string, BrowseView> = { species: "species", culture: "cultures", civilization: "civilizations", city: "cities", event: "events" };
@@ -91,6 +95,7 @@ function Story({ story, data, flash }: { story: NewsStory; data: Data | null; fl
             {story.source} · <time dateTime={story.published}>{shortDay(story.published)}</time>
           </span>
         </span>
+        <SaveButton itemType="news" itemId={story.id} variant="compact" name={story.title} />
       </div>
       <h3>
         <a href={story.url} target="_blank" rel="noopener noreferrer">
@@ -150,7 +155,10 @@ export default function NewsPage() {
   const [query, setQuery] = useState("");
   const [topic, setTopic] = useState<NewsTopic | null>(null);
   const [flash, setFlash] = useState<string | null>(null);
+  const [alertsOpen, setAlertsOpen] = useState(false);
   const pageRef = useRef<HTMLDivElement>(null);
+  const signedIn = useAuthStore((s) => s.status === "signed_in");
+  const alertsActive = useUserDataStore((s) => s.newsSub !== null && s.newsSub.cadence !== "off");
 
   const entityName = (id: string) => data?.entityById.get(id)?.name ?? "";
   const stories = feed?.stories ?? [];
@@ -238,10 +246,25 @@ export default function NewsPage() {
               {TOPIC_LABELS[t]} <span className="ev-chip-count">{counts.get(t)}</span>
             </button>
           ))}
+          {signedIn && (
+            <button
+              type="button"
+              className={`chip nw-alerts-toggle${alertsOpen || alertsActive ? " active" : ""}`}
+              aria-expanded={alertsOpen}
+              onClick={() => setAlertsOpen((o) => !o)}
+            >
+              {alertsActive ? "Email alerts: On" : "Email alerts"}
+            </button>
+          )}
         </nav>
       </div>
 
       <main className="ev-main nw-main">
+        {signedIn && alertsOpen && (
+          <div className="nw-alerts-tray">
+            <NewsAlertsCard compact />
+          </div>
+        )}
         {feed === undefined && <p className="muted">Loading…</p>}
         {feed === null && <p className="nw-empty muted">The news could not be loaded just now.</p>}
         {feed && stories.length === 0 && <p className="nw-empty muted">No news yet. The first stories will appear here.</p>}

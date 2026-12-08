@@ -26,6 +26,7 @@ import { contemporaries } from "./contemporaries";
 import DnaCultureLink from "../dna/DnaCultureLink";
 import TourStopLinks from "../tours/TourStopLinks";
 import { citiesOf } from "../browse/browse";
+import SaveButton from "../auth/SaveButton";
 
 const hasCompanion600 = (url?: string): url is string =>
   !!url && /^\/images\/(cultures|civilisations|cities)\//.test(url) && !url.includes("-600.webp");
@@ -571,6 +572,7 @@ export default function InfoPanel({ view = "globe" }: { view?: View }) {
           live
           onClick={() => share(entity.name)}
         />
+        <SaveButton itemType="entity" itemId={entity.id} variant="card-action" name={entity.name} />
       </div>
       {feature && siblings.length > 1 && (
         <div className="feature-nav" role="group" aria-label={`${noun}s of ${entity.name}`}>

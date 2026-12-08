@@ -12,6 +12,9 @@ import { watchTour } from "./watchTour";
 import { coverPictures, minutes, narrated, stopsOf, type StopSummary } from "./summary";
 import { ToursIcon } from "../ui/SideNav";
 import { shareLink, tourShareUrl } from "../share";
+import SaveButton from "../auth/SaveButton";
+import { useAuthStore } from "../auth/store";
+import { useUserDataStore } from "../auth/userData";
 
 /** A stop's picture, its sky drawing, or its category's badge on a tinted tile. */
 function StopPicture({ stop, className }: { stop: StopSummary; className: string }) {
@@ -55,6 +58,10 @@ function ShareTour({ tour }: { tour: Tour }) {
 }
 
 function TourCard({ tour, stops, mins }: { tour: Tour; stops: StopSummary[]; mins: number }) {
+  const signedIn = useAuthStore((s) => s.status === "signed_in");
+  const progress = useUserDataStore((s) => s.tourProgress[tour.id]);
+  const canResume = signedIn && !!progress && !progress.completed && progress.stop_index > 0 && progress.stop_index < stops.length;
+  const watched = signedIn && !!progress?.completed;
   const cover = coverPictures(stops);
   const book = tour.book;
   const first = stops[0];
@@ -84,6 +91,7 @@ function TourCard({ tour, stops, mins }: { tour: Tour; stops: StopSummary[]; min
         <h2 id={`tp-${tour.id}`}>
           {tour.title}
           {tour.draft && <span className="book-draft" title="Draft: not yet checked">Draft</span>}
+          {watched && <span className="tp-watched-badge">Watched</span>}
         </h2>
         {tour.book && (
           <div className="tp-book">
@@ -108,13 +116,28 @@ function TourCard({ tour, stops, mins }: { tour: Tour; stops: StopSummary[]; min
           {tour.music && <span>with music</span>}
         </div>
         <div className="tp-actions">
-          <button className="tp-watch" onClick={() => watchTour(tour.id)}>
-            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden>
-              <path d="M4.5 2.5v11L13.5 8z" fill="currentColor" />
-            </svg>
-            Watch the tour
-          </button>
+          {canResume ? (
+            <>
+              <button className="tp-watch" onClick={() => watchTour(tour.id, progress.stop_index)}>
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden>
+                  <path d="M4.5 2.5v11L13.5 8z" fill="currentColor" />
+                </svg>
+                Resume (stop {progress.stop_index + 1})
+              </button>
+              <button className="tp-share" onClick={() => watchTour(tour.id)}>
+                Start over
+              </button>
+            </>
+          ) : (
+            <button className="tp-watch" onClick={() => watchTour(tour.id)}>
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden>
+                <path d="M4.5 2.5v11L13.5 8z" fill="currentColor" />
+              </svg>
+              {watched ? "Watch again" : "Watch the tour"}
+            </button>
+          )}
           <ShareTour tour={tour} />
+          <SaveButton itemType="tour" itemId={tour.id} variant="compact" name={tour.title} />
         </div>
       </div>
       <details className="tp-stops">

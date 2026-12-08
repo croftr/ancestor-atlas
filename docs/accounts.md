@@ -18,11 +18,12 @@ can later unlock favourites, news alerts and other perks.
 ## Architecture
 
 - **Schema (`supabase/schema.sql`):**
-  - `profiles`: one row per user, auto-created by a trigger on `auth.users`, holding an opaque `unsubscribe_token` for
-    one-click email opt-out.
+  - `profiles`: one row per user, auto-created by a trigger on `auth.users`, holding `unsubscribe_token` for one-click
+    email opt-out and `settings` (`jsonb`) for synced globe/display preferences.
   - `favourites`: `(user_id, item_type, item_id)` where `item_type` is `'entity' | 'tour' | 'news'`.
-  - `news_subscriptions`: per-user `topics` (matching `NEWS_TOPICS` in `src/news/types.ts`), `entity_ids`, and
-    `cadence` (`'daily' | 'weekly' | 'off'`).
+  - `news_subscriptions`: per-user `topics` (matching `NEWS_TOPICS` in `src/news/types.ts`), `entity_ids`,
+    `include_favourites`, and `cadence` (`'daily' | 'weekly' | 'off'`).
+  - `tour_progress`: `(user_id, tour_id, stop_index, completed)` for resuming guided tours and marking watched ones.
   - `sent_notifications`: `(user_id, story_id)` deduplication log for the nightly news job; restricted to the
     server-side service role (`anon` and `authenticated` have all privileges revoked).
   - Row-Level Security is enabled on every table, and every table uses `ON DELETE CASCADE` against `auth.users(id)`.
@@ -70,6 +71,8 @@ Set the same variables in Vercel:
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_ANON_KEY`
 - `SUPABASE_SERVICE_ROLE_KEY` (server-side only — never prefix with `VITE_`)
+- `RESEND_API_KEY` (server-side only — Sending-access key scoped to `ancestoratlas.org`, used by `api/news-update.ts`
+  for news alert emails)
 - `VITE_AUTH_GOOGLE=true` (optional)
 
 ## Next steps (when ready)

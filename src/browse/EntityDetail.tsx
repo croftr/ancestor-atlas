@@ -21,6 +21,7 @@ import TourStopLinks from "../tours/TourStopLinks";
 import TourVideo from "../ui/TourVideo";
 import { CardHead, CardIcon, CardSection, ReadMore, SourcesDisclosure } from "../ui/CardParts";
 import { SINGULAR } from "../ui/CategoryIcon";
+import SaveButton from "../auth/SaveButton";
 
 /**
  * One species, culture, civilization or city over its browse page: picture, text, what is on the map, related
@@ -307,6 +308,7 @@ export default function EntityDetail({
                 Compare species
               </button>
             )}
+            <SaveButton itemType="entity" itemId={entity.id} variant="pill" name={entity.name} />
           </div>
           <ListenButton entity={entity} />
           <p className="card-desc">{entity.description}</p>
