@@ -7,7 +7,7 @@ import type { Category } from "./types";
  * "#/species", "#/cultures", "#/civilizations" and "#/cities" the browse pages, with "#/<page>/<id>" one entry open on it,
  * "#/sky" what was seen in the sky ("#/sky/<id>" one of them), "#/tours" the guided tours (a tour itself plays on the globe: "#/tour/<id>"), "#/news" recent research news, "#/about" project info, contact, and data sources.
  */
-export type View = "globe" | "timeline" | "tours" | "news" | "sky" | "about" | "saved" | BrowseView;
+export type View = "globe" | "timeline" | "tours" | "news" | "sky" | "about" | "account" | BrowseView;
 /** Pages that list one category and open an entry in a detail view. */
 export type BrowseView = "events" | "species" | "cultures" | "civilizations" | "cities";
 const BROWSE_VIEWS: BrowseView[] = ["events", "species", "cultures", "civilizations", "cities"];
@@ -30,7 +30,7 @@ const viewOfHash = (hash: string): View => {
   if (page === "news") return "news";
   if (page === "sky") return "sky";
   if (page === "about") return "about";
-  if (page === "saved") return "saved";
+  if (page === "account" || page === "saved") return "account";
   if ((BROWSE_VIEWS as string[]).includes(page)) return page as BrowseView;
   return "globe";
 };

@@ -100,7 +100,7 @@ export async function handleUnsubscribe(request: Request, injectedDeps?: Unsubsc
   return htmlPage(
     200,
     "Unsubscribed",
-    "You will no longer receive research news alert emails from Ancestor Atlas. You can turn alerts back on at any time from your Saved page.",
+    "You will no longer receive research news alert emails from Ancestor Atlas. You can turn alerts back on at any time from your Account page.",
   );
 }
 

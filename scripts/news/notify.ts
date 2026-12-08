@@ -169,7 +169,7 @@ export function renderAlertEmail(opts: {
     }
     <div style="margin-top:20px;font-size:13px;color:#8b95ab;line-height:1.6;">
       <a href="${SITE_URL}/#/news" style="color:#8ec5ff;text-decoration:none;">Browse all news</a> ·
-      <a href="${SITE_URL}/#/saved" style="color:#8ec5ff;text-decoration:none;">Manage alert preferences</a> ·
+      <a href="${SITE_URL}/#/account" style="color:#8ec5ff;text-decoration:none;">Manage alert preferences</a> ·
       <a href="${escapeHtml(unsubscribeUrl)}" style="color:#8b95ab;">Unsubscribe</a>
     </div>
   </div>
@@ -187,7 +187,7 @@ export function renderAlertEmail(opts: {
       "",
     ]),
     ...(overflow > 0 ? [`Plus ${overflow} more on ${SITE_URL}/#/news`, ""] : []),
-    `Manage alerts: ${SITE_URL}/#/saved`,
+    `Manage alerts: ${SITE_URL}/#/account`,
     `Unsubscribe: ${unsubscribeUrl}`,
   ];
 
@@ -315,7 +315,7 @@ export async function sendNewsAlerts(opts: {
       const token = tokenByUser.get(sub.user_id);
       const unsubscribeUrl = token
         ? `${SITE_URL}/api/unsubscribe?token=${encodeURIComponent(token)}`
-        : `${SITE_URL}/#/saved`;
+        : `${SITE_URL}/#/account`;
 
       const { subject, html, text } = renderAlertEmail({
         stories: matched,

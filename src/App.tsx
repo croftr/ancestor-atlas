@@ -126,7 +126,7 @@ export default function App() {
             {view === "tours" && <ToursPage />}
             {view === "news" && <NewsPage />}
             {view === "about" && <AboutPage />}
-            {view === "saved" && <SavedPage />}
+            {view === "account" && <SavedPage />}
           </Suspense>
         </ErrorBoundary>
       )}

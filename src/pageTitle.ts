@@ -20,7 +20,7 @@ const VIEW_LABELS: Record<Exclude<View, "globe">, string> = {
   cities: "Cities",
   sky: "In the Sky",
   about: "About",
-  saved: "Saved",
+  account: "Account",
 };
 
 /** Compute the page title for a given view and selection state. */

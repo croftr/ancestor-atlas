@@ -1,4 +1,5 @@
 import { useMemo, useState, type CSSProperties } from "react";
+import { BASEMAP_THEMES } from "../config";
 import Totals from "../browse/Totals";
 import { useData } from "../map/data";
 import { shortDay, TOPIC_LABELS, useFeed } from "../news/news";
@@ -21,9 +22,16 @@ type Filter = "all" | FavouriteItemType;
 
 const ACCENT = "#f0c46e";
 
+const AccountTitleIcon = (
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <circle cx="12" cy="8.5" r="3.5" />
+    <path d="M5 19.5c1.5-3.5 4-5 7-5s5.5 1.5 7 5" />
+  </svg>
+);
+
 /**
- * Signed-in user's personal hub (#/saved): saved favourites, tours in progress/watched,
- * and news email alert preferences.
+ * Signed-in user's account page (#/account, also aliased at #/saved):
+ * favourites, tour progress, news email alerts, and synced globe settings.
  */
 export default function SavedPage() {
   const status = useAuthStore((s) => s.status);
@@ -36,6 +44,15 @@ export default function SavedPage() {
   const data = useData();
   const feed = useFeed();
   const focusEntity = useStore((s) => s.focusEntity);
+  const basemap = useStore((s) => s.basemap);
+  const paleo = useStore((s) => s.paleo);
+  const geography = useStore((s) => s.geography);
+  const routes = useStore((s) => s.routes);
+  const geneFlow = useStore((s) => s.geneFlow);
+  const dna = useStore((s) => s.dna);
+  const dnaColour = useStore((s) => s.dnaColour);
+  const climatePanel = useStore((s) => s.climatePanel);
+  const legendPanel = useStore((s) => s.legendPanel);
   const [filter, setFilter] = useState<Filter>("all");
 
   const storyById = useMemo(() => {
@@ -78,12 +95,10 @@ export default function SavedPage() {
         <header className="ev-header br-intro">
           <div className="ev-title">
             <h1 className="cat-title">
-              <span className="sv-title-icon">
-                <CardIcon name="starFilled" size={22} />
-              </span>
-              Saved
+              <span className="sv-title-icon">{AccountTitleIcon}</span>
+              Your account
             </h1>
-            <span className="muted ev-count">your favourites, tour progress, and news alerts</span>
+            <span className="muted ev-count">your favourites, tour progress, news alerts and synced settings</span>
           </div>
         </header>
         <main className="ev-main sv-main">
@@ -106,15 +121,13 @@ export default function SavedPage() {
       <header className="ev-header br-intro">
         <div className="ev-title">
           <h1 className="cat-title">
-            <span className="sv-title-icon">
-              <CardIcon name="starFilled" size={22} />
-            </span>
-            Saved
+            <span className="sv-title-icon">{AccountTitleIcon}</span>
+            Your account
           </h1>
           <span className="muted ev-count">
             {email
               ? `${email} · news alerts ${alertsActive ? newsSub.cadence : "off"} · settings sync automatically`
-              : "your favourites, tour progress, and news alerts"}
+              : "your favourites, tour progress, news alerts and synced settings"}
           </span>
         </div>
         <Totals
@@ -351,6 +364,49 @@ export default function SavedPage() {
         <section className="sv-section" aria-labelledby="sv-alerts-heading">
           <h2 id="sv-alerts-heading">News alerts</h2>
           <NewsAlertsCard />
+        </section>
+
+        <section className="sv-section" aria-labelledby="sv-settings-heading">
+          <h2 id="sv-settings-heading">Synced globe settings</h2>
+          <div className="sv-settings-card">
+            <p className="muted">
+              Changes you make in the Settings menu on the left rail automatically sync across every device you sign in on.
+            </p>
+            <dl className="sv-settings-grid">
+              <div>
+                <dt>Globe theme</dt>
+                <dd>{BASEMAP_THEMES[basemap]?.label ?? basemap}</dd>
+              </div>
+              <div>
+                <dt>Coastlines &amp; ice</dt>
+                <dd>{paleo ? "On" : "Off"}</dd>
+              </div>
+              <div>
+                <dt>Terrain &amp; rivers</dt>
+                <dd>{geography ? "On" : "Off"}</dd>
+              </div>
+              <div>
+                <dt>Migration routes</dt>
+                <dd>{routes ? "On" : "Off"}</dd>
+              </div>
+              <div>
+                <dt>Interbreeding</dt>
+                <dd>{geneFlow ? "On" : "Off"}</dd>
+              </div>
+              <div>
+                <dt>Ancient DNA</dt>
+                <dd>{dna ? `On (${dnaColour === "y" ? "Y-DNA" : dnaColour === "mt" ? "mtDNA" : "Plain"})` : "Off"}</dd>
+              </div>
+              <div>
+                <dt>Legend panel</dt>
+                <dd>{legendPanel ? "On" : "Off"}</dd>
+              </div>
+              <div>
+                <dt>Climate panel</dt>
+                <dd>{climatePanel ? "On" : "Off"}</dd>
+              </div>
+            </dl>
+          </div>
         </section>
       </main>
     </div>

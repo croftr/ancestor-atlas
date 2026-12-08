@@ -87,11 +87,11 @@ export default function AccountPanel({ onNavigate }: { onNavigate?: () => void }
           type="button"
           className="account-btn primary"
           onClick={() => {
-            navigate("saved");
+            navigate("account");
             onNavigate?.();
           }}
         >
-          Saved &amp; news alerts
+          Your account &amp; favourites
         </button>
         {error && (
           <p className="account-error" role="alert">

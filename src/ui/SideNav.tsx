@@ -81,11 +81,6 @@ const AccountIcon = (signedIn: boolean) => (
     {signedIn && <span className="nav-account-dot" aria-hidden />}
   </span>
 );
-const SavedIcon = (
-  <Icon>
-    <path d="M12 3.6l2.5 5.1 5.6.8-4.05 3.95.95 5.6L12 16.4l-5 2.65.95-5.6L3.9 9.5l5.6-.8L12 3.6z" />
-  </Icon>
-);
 const MenuIcon = (
   <Icon>
     <path d="M4 7h16M4 12h16M4 17h16" />
@@ -128,13 +123,6 @@ export default function SideNav() {
     if (authConfigured && authError) setOpenPanel("account");
   }, [authConfigured, authError]);
 
-  const viewItems: NavItem[] = signedIn
-    ? [
-        ...VIEW_ITEMS,
-        { id: "saved", label: "Saved", icon: SavedIcon, view: "saved", hint: "Your saved favourites, tour progress, and news alerts" },
-      ]
-    : VIEW_ITEMS;
-
   const toolItems: NavItem[] = authConfigured
     ? [
         ...TOOL_ITEMS.slice(0, 1),
@@ -142,7 +130,7 @@ export default function SideNav() {
           id: "account",
           label: signedIn ? "Account" : "Sign in",
           icon: AccountIcon(signedIn),
-          hint: signedIn ? "Account settings and sign out" : "Optional account for saved favourites and news alerts",
+          hint: signedIn ? "Your account, favourites, tour progress and news alerts" : "Optional account for saved favourites and news alerts",
           panel: () => (
             <AccountPanel
               onNavigate={() => {
@@ -189,7 +177,7 @@ export default function SideNav() {
   };
 
   const renderItem = (item: NavItem) => {
-    const active = item.view ? item.view === view : openPanel === item.id;
+    const active = item.view ? item.view === view : openPanel === item.id || (item.id === "account" && view === "account");
     return (
       <li key={item.id} className="nav-li">
         <button
@@ -224,7 +212,7 @@ export default function SideNav() {
       </button>
       {expanded && <div className="nav-backdrop" aria-hidden />}
       <nav ref={ref} className={`side-nav${expanded ? " expanded" : ""}`} aria-label="Main">
-        <ul className="nav-list">{viewItems.map(renderItem)}</ul>
+        <ul className="nav-list">{VIEW_ITEMS.map(renderItem)}</ul>
         <ul className="nav-list nav-bottom">{toolItems.map(renderItem)}</ul>
         <button
           className="nav-item nav-collapse"

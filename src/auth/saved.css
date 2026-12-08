@@ -370,6 +370,43 @@
   color: #6ee7b7;
 }
 
+/* Synced settings summary card on #/account. */
+.sv-settings-card {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(18, 25, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.sv-settings-card > p {
+  margin: 0 0 12px;
+  line-height: 1.45;
+}
+.sv-settings-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 8px 14px;
+}
+.sv-settings-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.sv-settings-grid dt {
+  font-size: 0.76rem;
+  color: #8b95ab;
+}
+.sv-settings-grid dd {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #e8ecf4;
+}
+
 @media (max-width: 600px) {
   .alerts-cadence {
     grid-template-columns: 1fr;
