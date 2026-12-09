@@ -5,6 +5,44 @@ const WEBSITE_ID = "3c0a7573-e048-4cc0-ad2d-fdbd4c6314e4";
 const ENDPOINT = "/a/api/send";
 const ALLOWED_HOST = "ancestoratlas.org";
 const CACHE_KEY = "umami.cache";
+const REFERRER_KEY = "umami.referrer";
+
+/** Query parameters Umami uses for channel/campaign attribution (sensitive/app params like OAuth `code` are excluded). */
+const ATTRIBUTION_PARAMS = new Set([
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_content",
+  "utm_term",
+  "ref",
+  "gclid",
+  "fbclid",
+  "msclkid",
+  "ttclid",
+  "twclid",
+  "li_fat_id",
+  "dclid",
+  "wbraid",
+  "gbraid",
+  "srsltid",
+]);
+
+/** Keep only known attribution query parameters, normalizing keys to lowercase. */
+export function attributionQuery(...searches: string[]): string {
+  const out = new URLSearchParams();
+  for (const raw of searches) {
+    if (!raw) continue;
+    const params = new URLSearchParams(raw.startsWith("?") ? raw.slice(1) : raw);
+    for (const [key, value] of params) {
+      const lower = key.toLowerCase();
+      if (value && ATTRIBUTION_PARAMS.has(lower) && !out.has(lower)) {
+        out.set(lower, value);
+      }
+    }
+  }
+  const qs = out.toString();
+  return qs ? `?${qs}` : "";
+}
 
 type EventData = Record<string, string | number | boolean>;
 
@@ -41,6 +79,7 @@ let disabled = false;
 let cache: string | undefined;
 let lastTrackedPath: string | null = null;
 let referrer: string | null = null;
+let initialRef: string | null = null;
 let sendChain: Promise<void> = Promise.resolve();
 
 function readStorage(key: string): string | null {
@@ -66,11 +105,26 @@ function isEnabled(): boolean {
   return true;
 }
 
+function consumeSessionReferrer(): string | null {
+  try {
+    const val = window.sessionStorage?.getItem(REFERRER_KEY);
+    if (val !== null && val !== undefined) {
+      window.sessionStorage.removeItem(REFERRER_KEY);
+      return val;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 function initialReferrer(): string {
-  const ref = document.referrer || "";
+  if (initialRef !== null) return initialRef;
+  const saved = consumeSessionReferrer();
+  const ref = saved ?? (document.referrer || "");
   const origin = window.location.origin;
-  if (ref === origin || ref.startsWith(`${origin}/`)) return ref.slice(origin.length) || "/";
-  return ref;
+  initialRef = ref === origin || ref.startsWith(`${origin}/`) ? ref.slice(origin.length) || "/" : ref;
+  return initialRef;
 }
 
 function buildPayload(url: string, name?: string, data?: EventData): UmamiPayload {
@@ -126,11 +180,17 @@ function send(payload: UmamiPayload) {
 /** Send a virtual pageview to Umami for the current hash route (deduplicated). */
 export function trackPageView(hash = typeof window !== "undefined" ? window.location.hash : "") {
   if (!isEnabled()) return;
-  const url = hashToPath(hash);
-  if (url === lastTrackedPath) return;
+  const basePath = hashToPath(hash);
+  if (basePath === lastTrackedPath) return;
+  let url = basePath;
+  if (lastTrackedPath === null) {
+    const hashQueryIdx = hash.indexOf("?");
+    const hashSearch = hashQueryIdx >= 0 ? hash.slice(hashQueryIdx) : "";
+    url += attributionQuery(window.location.search || "", hashSearch);
+  }
   const payload = buildPayload(url);
-  referrer = url;
-  lastTrackedPath = url;
+  referrer = basePath;
+  lastTrackedPath = basePath;
   send(payload);
 }
 
@@ -152,6 +212,7 @@ export function _resetAnalyticsForTest() {
   cache = undefined;
   lastTrackedPath = null;
   referrer = null;
+  initialRef = null;
   sendChain = Promise.resolve();
 }
 

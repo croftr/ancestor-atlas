@@ -1,5 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { _flushAnalyticsForTest, _resetAnalyticsForTest, hashToPath, trackEvent, trackPageView } from "./analytics";
+import {
+  _flushAnalyticsForTest,
+  _resetAnalyticsForTest,
+  attributionQuery,
+  hashToPath,
+  trackEvent,
+  trackPageView,
+} from "./analytics";
 
 describe("hashToPath", () => {
   it("normalizes globe hashes and query params to /", () => {
@@ -19,24 +26,49 @@ describe("hashToPath", () => {
   });
 });
 
+describe("attributionQuery", () => {
+  it("keeps known UTM, ref, and click-ID params and strips sensitive/app params", () => {
+    expect(attributionQuery("?utm_source=chatgpt.com")).toBe("?utm_source=chatgpt.com");
+    expect(attributionQuery("?code=oauth-secret&utm_source=reddit&film=1&ref=hn")).toBe(
+      "?utm_source=reddit&ref=hn",
+    );
+    expect(attributionQuery("?code=oauth-secret&error=access_denied")).toBe("");
+    expect(attributionQuery("?year=-4099&site=uruk")).toBe("");
+  });
+
+  it("normalizes keys to lowercase and merges search + hash query without duplicates", () => {
+    expect(attributionQuery("?UTM_SOURCE=Newsletter")).toBe("?utm_source=Newsletter");
+    expect(attributionQuery("?utm_source=chatgpt.com", "?utm_source=other&utm_medium=llm&year=-1000")).toBe(
+      "?utm_source=chatgpt.com&utm_medium=llm",
+    );
+  });
+});
+
 describe("Umami tracking", () => {
   let store: Map<string, string>;
+  let sessionStore: Map<string, string>;
   let fetchMock: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     _resetAnalyticsForTest();
     store = new Map();
+    sessionStore = new Map();
     fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => ({ cache: "tok-123" }),
     });
     vi.stubGlobal("fetch", fetchMock);
     vi.stubGlobal("window", {
-      location: { hostname: "ancestoratlas.org", origin: "https://ancestoratlas.org", hash: "" },
+      location: { hostname: "ancestoratlas.org", origin: "https://ancestoratlas.org", search: "", hash: "" },
       screen: { width: 1440, height: 900 },
       localStorage: {
         getItem: (k: string) => store.get(k) ?? null,
         setItem: (k: string, v: string) => store.set(k, v),
+      },
+      sessionStorage: {
+        getItem: (k: string) => sessionStore.get(k) ?? null,
+        setItem: (k: string, v: string) => sessionStore.set(k, v),
+        removeItem: (k: string) => sessionStore.delete(k),
       },
     });
     vi.stubGlobal("navigator", { language: "en-GB" });
@@ -53,6 +85,79 @@ describe("Umami tracking", () => {
     expect(store.get("umami.cache")).toBe("tok-123");
     // Second request carries the cached token from the first response
     expect(fetchMock.mock.calls[1][1].headers["x-umami-cache"]).toBe("tok-123");
+  });
+
+  it("includes attribution query params on the initial pageview only and omits OAuth/app params", async () => {
+    window.location.search = "?utm_source=chatgpt.com&code=secret-token";
+    trackPageView("#/?year=-1000");
+    trackPageView("#/?year=-500");
+    trackPageView("#/tours");
+    await _flushAnalyticsForTest();
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const first = JSON.parse(fetchMock.mock.calls[0][1].body).payload;
+    const second = JSON.parse(fetchMock.mock.calls[1][1].body).payload;
+    expect(first.url).toBe("/?utm_source=chatgpt.com");
+    expect(first.referrer).toBe("https://www.google.com/");
+    expect(second.url).toBe("/tours");
+    expect(second.referrer).toBe("/");
+  });
+
+  it("picks up attribution params appended inside the hash route", async () => {
+    trackPageView("#/tours?utm_source=chatgpt.com");
+    await _flushAnalyticsForTest();
+
+    const first = JSON.parse(fetchMock.mock.calls[0][1].body).payload;
+    expect(first.url).toBe("/tours?utm_source=chatgpt.com");
+  });
+
+  it("restores external referrer stashed by a /s/ share-page redirect", async () => {
+    sessionStore.set("umami.referrer", "https://www.reddit.com/");
+    vi.stubGlobal("document", {
+      title: "Ancestor Atlas",
+      referrer: "https://ancestoratlas.org/s/neanderthal",
+    });
+
+    trackPageView("#/?year=-40000&group=neanderthal");
+    trackPageView("#/species/neanderthal");
+    await _flushAnalyticsForTest();
+
+    expect(sessionStore.has("umami.referrer")).toBe(false);
+    const first = JSON.parse(fetchMock.mock.calls[0][1].body).payload;
+    const second = JSON.parse(fetchMock.mock.calls[1][1].body).payload;
+    expect(first.referrer).toBe("https://www.reddit.com/");
+    expect(second.referrer).toBe("/");
+  });
+
+  it("preserves an empty stashed referrer from a direct /s/ share-page click", async () => {
+    sessionStore.set("umami.referrer", "");
+    vi.stubGlobal("document", {
+      title: "Ancestor Atlas",
+      referrer: "https://ancestoratlas.org/s/neanderthal",
+    });
+
+    trackPageView("#/?year=-40000");
+    await _flushAnalyticsForTest();
+
+    const first = JSON.parse(fetchMock.mock.calls[0][1].body).payload;
+    expect(first.referrer).toBe("");
+  });
+
+  it("keeps the restored referrer if trackEvent runs before trackPageView", async () => {
+    sessionStore.set("umami.referrer", "https://news.ycombinator.com/");
+    vi.stubGlobal("document", {
+      title: "Ancestor Atlas",
+      referrer: "https://ancestoratlas.org/s/uruk",
+    });
+
+    trackEvent("narration_play", { entity: "uruk" });
+    trackPageView("#/?site=uruk");
+    await _flushAnalyticsForTest();
+
+    const eventPayload = JSON.parse(fetchMock.mock.calls[0][1].body).payload;
+    const pagePayload = JSON.parse(fetchMock.mock.calls[1][1].body).payload;
+    expect(eventPayload.referrer).toBe("https://news.ycombinator.com/");
+    expect(pagePayload.referrer).toBe("https://news.ycombinator.com/");
   });
 
   it("reuses persisted x-umami-cache across refreshes", async () => {
