@@ -49,7 +49,7 @@ export const CULTURE_STAGES: CultureStage[] = [
     id: "after-the-ice",
     title: "As the ice melted",
     blurb: "Hunter-gatherers of a warming world: pottery-making villages in Japan, camps by forest lakes and seashores in Europe, snail-shell middens in North Africa, and rock shelters across southern Africa.",
-    members: ["jomon", "azilian", "capsian", "oakhurst", "maglemosian", "elshanka", "wilton", "ertebolle"],
+    members: ["jomon", "azilian", "capsian", "oakhurst", "maglemosian", "elshanka", "dnieper-donets", "wilton", "ertebolle"],
   },
   {
     id: "first-farmers-south-asia",
@@ -69,8 +69,8 @@ export const CULTURE_STAGES: CultureStage[] = [
     blurb: "Farming spread from the Balkans up the Danube and along the Mediterranean coast, bringing longhouses, ditched enclosures and the first megaliths.",
     picture: painting("early-farmers"),
     members: [
-      "bug-dniester", "starcevo-koros-cris", "cardial", "linear-pottery", "vinca", "cucuteni-trypillia", "hinkelstein-grossgartach",
-      "lengyel", "stichbandkeramik", "rossen", "chasseen", "michelsberg", "funnelbeaker",
+      "bug-dniester", "starcevo-koros-cris", "cardial", "linear-pottery", "vinca", "cucuteni-trypillia", "gumelnita", "tiszapolgar",
+      "hinkelstein-grossgartach", "lengyel", "stichbandkeramik", "rossen", "chasseen", "michelsberg", "funnelbeaker",
     ],
   },
   {

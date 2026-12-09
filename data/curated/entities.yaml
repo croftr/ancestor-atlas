@@ -1441,7 +1441,7 @@
   category: culture
   start_year: -5399
   end_year: -4499
-  description: Neolithic culture of the central Balkans, c. 5400–4500 BCE, named after the tell of Vinča-Belo Brdo near Belgrade. Known for large settlements, dark burnished pottery, figurines and early copper working.
+  description: Neolithic culture of the central Balkans, c. 5400–4500 BCE, named after the tell of Vinča-Belo Brdo near Belgrade. Known for large settlements, dark burnished pottery, incised figurines and the earliest known copper smelting at sites such as Pločnik. In its final Vinča D phase (c. 4850–4500 BCE), exchange networks for obsidian and Spondylus shell reached their peak before the tell settlements declined and gave way to Copper Age groups such as Tiszapolgár and Gumelnița.
   image_url: /images/cultures/vinca.webp
   image_credit: AI-generated illustration
   video: { src: video/cultures/vinca-v1.mp4, credit: "AI-generated video (Google Veo)" }
@@ -2066,13 +2066,76 @@
   image_caption: "Neolithic riverside village of the Bug–Dniester culture: a potter incising wavy lines on a pointed-bottom jar beside a basket of wheat and a hearth, cattle and pigs by a wattle pen, and a hunter-fisher returning from the river with pike"
   wikipedia_url: https://en.wikipedia.org/wiki/Bug%E2%80%93Dniester_culture
   wikidata: Q1002169
-  related_ids: [elshanka, starcevo-koros-cris, linear-pottery, cucuteni-trypillia]
+  related_ids: [elshanka, starcevo-koros-cris, linear-pottery, cucuteni-trypillia, dnieper-donets]
   source_ids: []
   extra_images:
     - { url: /images/extra/bug-dniester-1.webp, credit: "Михайло Потупчик, CC BY-SA 4.0, via Wikimedia Commons", caption: "Neolithic settlement site of the Bug–Dniester culture at Ostapkivtsi in the Southern Bug basin, Ukraine", source: "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D1%82%D0%B0%D0%BF%D0%BA%D1%96%D0%B2%D1%86%D1%96_%D0%B1%D1%83%D0%B3%D0%BE-%D0%B4%D0%BD%D1%96%D1%81%D1%82%D1%80%D0%BE%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_1.jpg" }
     - { url: /images/extra/bug-dniester-2.webp, credit: "Михайло Потупчик, CC BY-SA 4.0, via Wikimedia Commons", caption: "Landscape of the Bug–Dniester Neolithic site at Ostapkivtsi, Ukraine", source: "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D1%82%D0%B0%D0%BF%D0%BA%D1%96%D0%B2%D1%86%D1%96_%D0%B1%D1%83%D0%B3%D0%BE-%D0%B4%D0%BD%D1%96%D1%81%D1%82%D1%80%D0%BE%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_2.jpg" }
     - { url: /images/extra/bug-dniester-3.webp, credit: "Haidamac, CC BY-SA 4.0, via Wikimedia Commons", caption: "Granite rapids of the Southern Bug near Hrushivka in Buh's Gard, where many Bug–Dniester fishing camps lay", source: "https://commons.wikimedia.org/wiki/File:Buh_rapids_near_Hrushivka_48-203-5004_DSC_4390.jpg" }
     - { url: /images/extra/bug-dniester-4.webp, credit: "Avereanu, CC BY-SA 4.0, via Wikimedia Commons", caption: "The Dniester River near Soroca in northern Moldova, close to the early Bug–Dniester sites of Soroki II and V", source: "https://commons.wikimedia.org/wiki/File:Nistru_la_s._Oclanda,_Soroca_1.jpg" }
+# Span from English Wikipedia: Dnieper–Donets_culture@1375981031 (Dnieper–Donets I c. 5800–5200 BC, Dnieper–Donets II c. 5200–4200 BC).
+- id: dnieper-donets
+  name: Dnieper–Donets culture
+  category: culture
+  start_year: -5799
+  end_year: -4199
+  description: "Across the river valleys and steppes north of the Black Sea, from the Dnieper rapids to the Siverskyi Donets and the Sea of Azov, the people of the Dnieper–Donets culture bridged the worlds of Ice Age foragers and early steppe herders. Beginning around 5800 BCE as hunter-fishers who made comb-stamped, pointed-base pottery, they adopted cattle, sheep, goats and pigs after 5200 BCE while keeping a distinct steppe ancestry. They are best known for their vast Mariupol-type collective cemeteries—long ochre-dusted trenches holding dozens or over a hundred extended burials adorned with boar-tusk plaques, shell beads, polished stone maces and the steppe's first copper ornaments—before giving way to the Sredny Stog culture around 4200 BCE."
+  narration: { src: narration/cultures/dnieper-donets-v1.mp3, credit: "AI-generated narration (ElevenLabs)", text_hash: "040ccf5c9e" }
+  image_url: /images/cultures/dnieper-donets.webp
+  image_credit: AI-generated illustration
+  video: { src: video/cultures/dnieper-donets-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
+  image_caption: "Dnieper–Donets riverside camp overlooking granite rapids on the Dnieper: a potter impressing comb-stamped motifs onto pointed-base clay jars beside a hearth, a hunter-herder in a boar-tusk necklace inspecting a polished stone mace head beside a dugout canoe, and semi-subterranean bark huts with cattle grazing along the forest-steppe bank"
+  wikipedia_url: https://en.wikipedia.org/wiki/Dnieper%E2%80%93Donets_culture
+  wikidata: Q2710557
+  related_ids: [elshanka, bug-dniester, cucuteni-trypillia, yamnaya]
+  source_ids: []
+  extra_images:
+    - { url: /images/extra/dnieper-donets-1.webp, credit: "Mariupol Local History Museum, CC BY 4.0, via Wikimedia Commons", caption: "Carved bone bull figurine from the Mariupol Neolithic cemetery excavated by Mykola Makarenko in 1930", source: "https://commons.wikimedia.org/wiki/File:Mariupol_Bull_Figurine.jpg" }
+    - { url: /images/extra/dnieper-donets-2.webp, credit: "Mykola Makarenko (1933), public domain, via Wikimedia Commons", caption: "Polished porphyry ornament from Burial 109 of the Mariupol Neolithic cemetery, published in Makarenko's 1933 monograph", source: "https://commons.wikimedia.org/wiki/File:Porphyry_decoration_Burial_109_Mariupol_Cemetery_Makarenko_1933.jpg" }
+    - { url: /images/extra/dnieper-donets-3.webp, credit: "Public domain, via Wikimedia Commons", caption: "Excavated Neolithic burial block from the Mariupol collective cemetery being transported to the museum in 1930", source: "https://commons.wikimedia.org/wiki/File:Transport_of_grave_from_Mariupol_Neolithic_Cemetery_to_Museum.jpg" }
+    - { url: /images/extra/dnieper-donets-4.webp, credit: "YegorGeologist, CC BY-SA 4.0, via Wikimedia Commons", caption: "Sandstone outcrops of Kamyana Mohyla in the Molochna River valley, Zaporizhzhia Oblast, Ukraine, a petroglyph sanctuary with Dnieper–Donets layers", source: "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D1%80%D0%B0%D0%B7%D0%B2%D0%B0%D0%BB%D0%BE%D0%B2_%D0%BA%D1%80%D0%B5%D0%BC%D0%BD%D0%B8%D1%81%D1%82%D1%8B%D1%85_%D0%BF%D0%B5%D1%81%D1%87%D0%B0%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2_%D0%9A%D0%B0%D0%BC%D0%B5%D0%BD%D0%BD%D0%BE%D0%B9_%D0%9C%D0%BE%D0%B3%D0%B8%D0%BB%D1%8B_%D1%81_%D1%8E%D0%B3%D0%B0.jpg" }
+# Span from English Wikipedia: Gumelnița–Kodžadermen-Karanovo_VI_complex@1360731703 (c. 4500–4000 BC) and Varna_Necropolis@1359109704 (4600–4200 BC).
+- id: gumelnita
+  name: Gumelnița–Karanovo VI culture
+  category: culture
+  start_year: -4599
+  end_year: -3999
+  description: "In the fifth millennium BCE, the Gumelnița–Kodžadermen–Karanovo VI complex—closely linked to the coastal Varna culture—marked the high-water mark of Copper Age Old Europe across southern Romania and Bulgaria. Growing out of the earlier Boian and Karanovo V traditions, its communities built densely packed multi-storey tell settlements along the Lower Danube and Thracian plains, firing graphite-painted pottery and smelting Balkan copper into heavy shaft-hole axes. At cemeteries such as Varna on the Black Sea coast, elite graves were filled with the oldest worked gold treasure known on Earth, revealing sharp new social hierarchies before the tells were abandoned around 4000 BCE."
+  narration: { src: narration/cultures/gumelnita-v1.mp3, credit: "AI-generated narration (ElevenLabs)", text_hash: "a9471e9832" }
+  image_url: /images/cultures/gumelnita.webp
+  image_credit: AI-generated illustration
+  video: { src: video/cultures/gumelnita-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
+  image_caption: "Palisaded Copper Age tell settlement of the Gumelnița–Karanovo VI complex beside the Lower Danube: a coppersmith finishing a shaft-hole axe by a glowing clay furnace, a potter arranging graphite-painted bowls and clay figurines, and a leader wearing hammered gold pendants and holding a ceremonial sceptre"
+  wikipedia_url: https://en.wikipedia.org/wiki/Gumelni%C8%9Ba%E2%80%93Kod%C5%BEadermen-Karanovo_VI_complex
+  wikidata: Q138012976
+  related_ids: [vinca, cucuteni-trypillia, tiszapolgar]
+  source_ids: []
+  extra_images:
+    - { url: /images/extra/gumelnita-1.webp, credit: "Ivano Giambattista, CC0, via Wikimedia Commons", caption: "Grave 43 of the Varna Chalcolithic Necropolis in Bulgaria, 4600–4200 BCE, containing the oldest gold treasure known on Earth (Varna Archaeological Museum)", source: "https://commons.wikimedia.org/wiki/File:Varna_Necropolis,_tomb_%E2%84%96_43.jpg" }
+    - { url: /images/extra/gumelnita-2.webp, credit: "Zde, CC BY-SA 4.0, via Wikimedia Commons", caption: "Hammered gold ornaments and ceremonial fittings from the Varna Necropolis, 4600–4200 BCE (Varna Archaeological Museum)", source: "https://commons.wikimedia.org/wiki/File:Gold_treasure,_4600-4200_BC,_AM_Varna,_Varm24.jpg" }
+    - { url: /images/extra/gumelnita-3.webp, credit: "Neoclassicism Enthusiast, CC BY-SA 4.0, via Wikimedia Commons", caption: "The Goddess from Vidra, an incised anthropomorphic ceramic vessel of the Gumelnița culture, 5th millennium BCE (Bucharest Municipality Museum)", source: "https://commons.wikimedia.org/wiki/File:The_Goddess_from_Vidra.jpg" }
+    - { url: /images/extra/gumelnita-4.webp, credit: "Neoclassicism Enthusiast, CC BY-SA 4.0, via Wikimedia Commons", caption: "Zoomorphic clay vessel lid shaped as a pig head, Gumelnița culture (Museum of Gumelnița Civilization, Oltenița)", source: "https://commons.wikimedia.org/wiki/File:Clay_lid_shaped_as_a_pig_head,_by_Gumelni%C8%9Ba_Culture,_MGCO.jpg" }
+# Span from English Wikipedia: Tiszapolgár_culture@1368853665 (4500–4000 BC).
+- id: tiszapolgar
+  name: Tiszapolgár culture
+  category: culture
+  start_year: -4499
+  end_year: -3999
+  description: "Across the Great Hungarian Plain, eastern Slovakia and western Romania, the Early Copper Age Tiszapolgár culture grew out of the Late Neolithic Tisza villages around 4500 BCE. As old tell settlements broke up into smaller, more mobile farmsteads, communities buried their dead in dedicated flat cemeteries—over 150 individual graves at the type site of Tiszapolgár-Basatanya alone—laid out according to sex and status. Accompanied by unpainted, burnished pedestal bowls, long flint blades, heavy copper hammer-axes and dazzling gold jewellery such as a woman's grave with 169 gold rings found in Romania, Tiszapolgár carried Carpathian metallurgy to a new peak before evolving into the Bodrogkeresztúr tradition around 4000 BCE."
+  narration: { src: narration/cultures/tiszapolgar-v1.mp3, credit: "AI-generated narration (ElevenLabs)", text_hash: "d00039664e" }
+  image_url: /images/cultures/tiszapolgar.webp
+  image_credit: AI-generated illustration
+  video: { src: video/cultures/tiszapolgar-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
+  image_caption: "Early Copper Age Tiszapolgár farmstead beside the Tisza River on the Great Hungarian Plain: a potter burnishing unpainted hollow-pedestalled goblets beside a smouldering firing pit, a craftsman holding a heavy copper shaft-hole hammer-axe beside long flint blades, and a woman wearing gold hair rings and shell beads as cattle graze beyond"
+  wikipedia_url: https://en.wikipedia.org/wiki/Tiszapolg%C3%A1r_culture
+  wikidata: Q1263312
+  related_ids: [vinca, lengyel, gumelnita, baden]
+  source_ids: []
+  extra_images:
+    - { url: /images/extra/tiszapolgar-1.webp, credit: "CryolophosaurusEllioti, CC BY 4.0, via Wikimedia Commons", caption: "Heavy Early Copper Age shaft-hole copper axe of the Tiszapolgár culture (Déri Museum, Debrecen)", source: "https://commons.wikimedia.org/wiki/File:Copper_axe_-_D%C3%A9ri_Museum_IV.1928.184.jpg" }
+    - { url: /images/extra/tiszapolgar-2.webp, credit: "Jozefsu, CC BY-SA 4.0, via Wikimedia Commons", caption: "Burnished hollow-pedestalled ceramic goblet of the Tiszapolgár culture (National Museum of Zrenjanin)", source: "https://commons.wikimedia.org/wiki/File:Pedestalled_goblet,_museum_Zrenjanin.jpg" }
+    - { url: /images/extra/tiszapolgar-3.webp, credit: "Jozefsu, CC BY-SA 4.0, via Wikimedia Commons", caption: "Unpainted burnished ceramic vessels and lugged dish lid of the Early Copper Age Tiszapolgár culture (National Museum of Zrenjanin)", source: "https://commons.wikimedia.org/wiki/File:Early_Eneolithic_vessels_and_dish_lid,_museum_Zrenjanin.jpg" }
+    - { url: /images/extra/tiszapolgar-4.webp, credit: "Jozefsu, CC BY-SA 4.0, via Wikimedia Commons", caption: "Early Eneolithic earthenware dishes with pierced lugs, Tiszapolgár culture (National Museum of Zrenjanin)", source: "https://commons.wikimedia.org/wiki/File:Early_Eneolithic_earthenware_dishes,_museum_Zrenjanin.jpg" }
 # Span from English Wikipedia: Halaf_culture@1372302292.
 - id: halaf
   name: Halaf culture

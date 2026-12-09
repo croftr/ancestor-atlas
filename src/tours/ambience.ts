@@ -841,5 +841,17 @@ export const AMBIENCE: Record<string, Ambience> = {
     prompt: "Archaic Rome on the Tiber during the Roman Kingdom: leather sandals crunching steadily on gravel and packed earth, distant birds wheeling in the sky, wind rustling Mediterranean pines and grass, and faint river water. No voices, no talking, no music",
     sound: { src: "ambience/civilizations/roman-kingdom-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "7bfe567e36" },
   },
+  "dnieper-donets": {
+    prompt: "Dnieper–Donets riverside camp by the granite rapids of the Dnieper: rushing river water over rocks, a crackling stone-ringed campfire, gentle steppe wind through reeds and grass, and distant cattle. No voices, no talking, no music",
+    sound: { src: "ambience/cultures/dnieper-donets-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "a476ff215f" },
+  },
+  gumelnita: {
+    prompt: "Gumelnița–Karanovo VI Copper Age tell settlement beside the Lower Danube: steady rhythmic hammer taps on a copper axe head, glowing charcoal furnace crackling softly, gentle river water and warm floodplain breeze. No voices, no talking, no music",
+    sound: { src: "ambience/cultures/gumelnita-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "74f5b16daa" },
+  },
+  tiszapolgar: {
+    prompt: "Early Copper Age Tiszapolgár farmstead on the Great Hungarian Plain by the Tisza River: warm crackling firing pit embers, gentle river ripples, wind rustling willow leaves and meadow grass, and distant grazing cattle and sheep. No voices, no talking, no music",
+    sound: { src: "ambience/cultures/tiszapolgar-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "4710399ebb" },
+  },
 };
 
