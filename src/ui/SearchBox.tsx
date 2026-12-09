@@ -4,6 +4,7 @@ import { useData } from "../map/data";
 import { formatRange } from "../time/scale";
 import { buildIndex, buildPlaceIndex, normalize, searchEntities, searchPlaces, type Place } from "../search/search";
 import { showSite } from "../globeLink";
+import { trackEvent } from "../analytics";
 import type { Entity } from "../types";
 import { CategoryBadge, SINGULAR } from "./CategoryIcon";
 import { useMediaQuery } from "./useMediaQuery";
@@ -100,9 +101,25 @@ export default function SearchBox({ onChoose }: { onChoose?: (e: Entity) => void
 
   const choose = (r: Result) => {
     // A place opens its oldest site; the card's "Also here" lists the rest.
-    if (r.kind === "place") showSite(r.place.features[0].id);
-    else if (onChoose) onChoose(r.entity);
-    else focusEntity(r.entity.id);
+    if (r.kind === "place") {
+      const first = r.place.features[0];
+      trackEvent("search_select", {
+        kind: "place",
+        id: first.id,
+        name: r.place.label,
+        category: first.category,
+      });
+      showSite(first.id);
+    } else {
+      trackEvent("search_select", {
+        kind: "entity",
+        id: r.entity.id,
+        name: r.entity.name,
+        category: r.entity.category,
+      });
+      if (onChoose) onChoose(r.entity);
+      else focusEntity(r.entity.id);
+    }
     setQuery("");
     setOpen(false);
     inputRef.current?.blur();

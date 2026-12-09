@@ -1,12 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
-  "rewrites": [
-    {
-      "source": "/a/api/send",
-      "destination": "https://gateway.umami.is/api/send"
-    }
-  ],
   "git": {
     "deploymentEnabled": {
       "**": false,

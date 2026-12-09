@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { AdminStatsPayload } from "../../api/admin-stats";
+import { isAnalyticsDisabled, setAnalyticsDisabled } from "../analytics";
 import { useData } from "../map/data";
 import { TOPIC_LABELS, useFeed } from "../news/news";
 import { navigate, PAGE_OF } from "../route";
@@ -21,6 +22,25 @@ function formatShortDate(iso: string | null): string {
   return DATE_FMT.format(d);
 }
 
+const ADMIN_TRACK_OVERRIDE_KEY = "umami.admin-track";
+
+function readAdminTrackOverride(): boolean {
+  try {
+    return window.localStorage.getItem(ADMIN_TRACK_OVERRIDE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function writeAdminTrackOverride(track: boolean) {
+  try {
+    if (track) window.localStorage.setItem(ADMIN_TRACK_OVERRIDE_KEY, "1");
+    else window.localStorage.removeItem(ADMIN_TRACK_OVERRIDE_KEY);
+  } catch {
+    // Private browsing or storage blocked.
+  }
+}
+
 /**
  * Admin-only analytics section rendered at the bottom of `#/account`.
  * Completely invisible to non-admin users (server returns `{ isAdmin: false }`).
@@ -34,6 +54,7 @@ export default function AdminSection() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState("");
+  const [umamiIgnored, setUmamiIgnored] = useState(() => isAnalyticsDisabled());
 
   const storyTitleById = useMemo(() => {
     const m = new Map<string, string>();
@@ -63,6 +84,13 @@ export default function AdminSection() {
         return;
       }
       setStats(body as AdminStatsPayload);
+      // Automatically exclude confirmed admin browsers from Umami unless explicitly opted back in.
+      if (!isAnalyticsDisabled() && !readAdminTrackOverride()) {
+        setAnalyticsDisabled(true);
+        setUmamiIgnored(true);
+      } else {
+        setUmamiIgnored(isAnalyticsDisabled());
+      }
     } catch {
       // Network or local dev without Vercel API routes: keep hidden.
       setStats(null);
@@ -91,6 +119,13 @@ export default function AdminSection() {
     return storyTitleById.get(itemId) ?? itemId;
   };
 
+  const toggleUmamiIgnored = () => {
+    const nextIgnored = !umamiIgnored;
+    setAnalyticsDisabled(nextIgnored);
+    writeAdminTrackOverride(!nextIgnored);
+    setUmamiIgnored(nextIgnored);
+  };
+
   return (
     <section className="sv-section admin-section" aria-labelledby="sv-admin-heading">
       <div className="admin-head">
@@ -100,14 +135,29 @@ export default function AdminSection() {
           </h2>
           <p className="muted admin-sub">Updated {formatShortDate(stats.generatedAt)}</p>
         </div>
-        <button
-          type="button"
-          className="sv-mini-btn"
-          onClick={() => token && void load(token)}
-          disabled={loading}
-        >
-          {loading ? "Refreshing…" : "Refresh"}
-        </button>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <button
+            type="button"
+            className="sv-mini-btn"
+            onClick={toggleUmamiIgnored}
+            aria-pressed={umamiIgnored}
+            title={
+              umamiIgnored
+                ? "This browser is excluded from Umami analytics. Click to re-enable for testing."
+                : "This browser is currently tracked by Umami. Click to exclude it."
+            }
+          >
+            {umamiIgnored ? "Umami: Ignored" : "Umami: Tracking"}
+          </button>
+          <button
+            type="button"
+            className="sv-mini-btn"
+            onClick={() => token && void load(token)}
+            disabled={loading}
+          >
+            {loading ? "Refreshing…" : "Refresh"}
+          </button>
+        </div>
       </div>
 
       {error && (

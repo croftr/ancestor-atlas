@@ -4,6 +4,8 @@ import {
   _resetAnalyticsForTest,
   attributionQuery,
   hashToPath,
+  isAnalyticsDisabled,
+  setAnalyticsDisabled,
   trackEvent,
   trackPageView,
 } from "./analytics";
@@ -64,6 +66,7 @@ describe("Umami tracking", () => {
       localStorage: {
         getItem: (k: string) => store.get(k) ?? null,
         setItem: (k: string, v: string) => store.set(k, v),
+        removeItem: (k: string) => store.delete(k),
       },
       sessionStorage: {
         getItem: (k: string) => sessionStore.get(k) ?? null,
@@ -167,7 +170,7 @@ describe("Umami tracking", () => {
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const [url, init] = fetchMock.mock.calls[0];
-    expect(url).toBe("/a/api/send");
+    expect(url).toBe("https://gateway.umami.is/api/send");
     expect(init.headers["x-umami-cache"]).toBe("existing-tok");
     const body = JSON.parse(init.body);
     expect(body.payload.name).toBe("tour_start");
@@ -179,5 +182,27 @@ describe("Umami tracking", () => {
     trackPageView("#/tours");
     await _flushAnalyticsForTest();
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("does not send events for automated webdriver browsers", async () => {
+    vi.stubGlobal("navigator", { language: "en-GB", webdriver: true });
+    trackPageView("#/tours");
+    await _flushAnalyticsForTest();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("toggles browser opt-out via setAnalyticsDisabled", async () => {
+    expect(isAnalyticsDisabled()).toBe(false);
+    setAnalyticsDisabled(true);
+    expect(isAnalyticsDisabled()).toBe(true);
+    trackPageView("#/tours");
+    await _flushAnalyticsForTest();
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    setAnalyticsDisabled(false);
+    expect(isAnalyticsDisabled()).toBe(false);
+    trackPageView("#/tours");
+    await _flushAnalyticsForTest();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });

@@ -2,9 +2,10 @@ import { useEffect } from "react";
 import { useHash } from "./route";
 
 const WEBSITE_ID = "3c0a7573-e048-4cc0-ad2d-fdbd4c6314e4";
-const ENDPOINT = "/a/api/send";
+const ENDPOINT = "https://gateway.umami.is/api/send";
 const ALLOWED_HOST = "ancestoratlas.org";
 const CACHE_KEY = "umami.cache";
+const DISABLED_KEY = "umami.disabled";
 const REFERRER_KEY = "umami.referrer";
 
 /** Query parameters Umami uses for channel/campaign attribution (sensitive/app params like OAuth `code` are excluded). */
@@ -98,10 +99,30 @@ function writeStorage(key: string, value: string) {
   }
 }
 
+function removeStorage(key: string) {
+  try {
+    window.localStorage.removeItem(key);
+  } catch {
+    // Private browsing or storage blocked.
+  }
+}
+
+/** Whether analytics has been manually/admin-disabled in this browser via `umami.disabled`. */
+export function isAnalyticsDisabled(): boolean {
+  return Boolean(readStorage(DISABLED_KEY));
+}
+
+/** Enable or disable Umami tracking for this browser (shared with `/s/` static pages). */
+export function setAnalyticsDisabled(off: boolean) {
+  if (off) writeStorage(DISABLED_KEY, "1");
+  else removeStorage(DISABLED_KEY);
+}
+
 function isEnabled(): boolean {
   if (disabled || typeof window === "undefined") return false;
   if (window.location.hostname !== ALLOWED_HOST) return false;
-  if (readStorage("umami.disabled")) return false;
+  if (typeof navigator !== "undefined" && navigator.webdriver) return false;
+  if (readStorage(DISABLED_KEY)) return false;
   return true;
 }
 
