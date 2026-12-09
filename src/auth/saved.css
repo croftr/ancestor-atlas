@@ -331,6 +331,38 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+.alerts-topics .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #b8c2d6;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+.alerts-topics .chip .nw-chip-icon {
+  margin-right: 0;
+  vertical-align: 0;
+}
+.alerts-topics .chip:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #e8ecf4;
+}
+.alerts-topics .chip.active {
+  background: color-mix(in srgb, var(--t, #f0b86e) 24%, transparent);
+  border-color: color-mix(in srgb, var(--t, #f0b86e) 75%, transparent);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 10px color-mix(in srgb, var(--t, #f0b86e) 22%, transparent);
+}
+.alerts-topics .chip.active:hover {
+  background: color-mix(in srgb, var(--t, #f0b86e) 32%, transparent);
+  border-color: color-mix(in srgb, var(--t, #f0b86e) 88%, transparent);
+  color: #fff;
+}
 
 .alerts-fav-check {
   display: flex;

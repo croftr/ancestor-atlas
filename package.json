@@ -33,6 +33,8 @@
     "update": "cross-env NODE_USE_ENV_PROXY=1 tsx scripts/refresh.ts",
     "images:check": "tsx scripts/check-image-queue.ts",
     "images:upload": "tsx scripts/images/upload.ts",
+    "media:upload": "cross-env NODE_USE_ENV_PROXY=1 tsx scripts/media/upload.ts",
+    "upload": "cross-env NODE_USE_ENV_PROXY=1 tsx scripts/media/upload.ts",
     "data:describe": "tsx scripts/describe.ts",
     "audio:narrate": "cross-env NODE_USE_ENV_PROXY=1 tsx scripts/audio/narrate.ts",
     "audio:music": "tsx scripts/audio/music.ts",

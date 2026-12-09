@@ -10,6 +10,7 @@ const files = [
   "data/curated/events.yaml",
   "data/curated/entities.yaml",
   "data/curated/cities.yaml",
+  "data/curated/picture-groups.yaml",
   "src/tours/tours.ts",
   "src/tours/ambience.ts",
   "src/sky/sky.ts",
@@ -47,7 +48,7 @@ for (const key of missing.sort()) {
     failed++;
     continue;
   }
-  if (process.argv.includes("--dry-run")) {
+  if (process.argv.includes("--dry-run") || process.env.npm_config_dry_run === "true") {
     console.log(`  would upload ${key}`);
     continue;
   }

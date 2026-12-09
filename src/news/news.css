@@ -1,5 +1,6 @@
-/* News page (#/news): one card per story, newest first, under week and month headings. */
-.nw-page {
+/* News page (#/news): one card per story, newest first, under week and month headings.
+   Topic colour tokens live on :root so TopicTile and NewsAlertsCard chips also get them on #/account. */
+:root {
   --t-hominins: #ffd166;
   --t-dna: #7fc8f8;
   --t-cultures: #06d6a0;

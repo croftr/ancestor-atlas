@@ -112,14 +112,14 @@ export default function NewsAlertsCard({ compact = false }: { compact?: boolean 
         <>
           <div className="alerts-row">
             <div className="alerts-label">Topics</div>
-            <div className="alerts-topics">
+            <div className="alerts-topics" role="group" aria-label="Alert topics">
               {NEWS_TOPICS.map((t) => {
                 const on = topics.includes(t);
                 return (
                   <button
                     key={t}
                     type="button"
-                    className={`chip${on ? " active" : ""}`}
+                    className={`chip topic-${t}${on ? " active" : ""}`}
                     aria-pressed={on}
                     onClick={() => toggleTopic(t)}
                   >
