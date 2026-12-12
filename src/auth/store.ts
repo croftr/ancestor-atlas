@@ -1,6 +1,7 @@
 import type { Session, User } from "@supabase/supabase-js";
 import { create } from "zustand";
 import { authRedirectUrl, consumeReturnHash, readAuthCallback, saveReturnHash, stripAuthParams } from "./callback";
+import { requestPersistentStorage } from "./storage";
 import { getSupabase, isAuthConfigured, isGoogleAuthEnabled } from "./supabase";
 
 export type AuthStatus = "disabled" | "loading" | "signed_out" | "signed_in";
@@ -24,6 +25,7 @@ export interface AuthState {
 let initPromise: Promise<void> | null = null;
 
 function applySession(set: (partial: Partial<AuthState>) => void, session: Session | null) {
+  if (session) requestPersistentStorage();
   set({
     session,
     user: session?.user ?? null,
