@@ -889,5 +889,49 @@ export const AMBIENCE: Record<string, Ambience> = {
     prompt: "Sunlit stone market terrace in the royal city of Axum amidst Ethiopian highland mesas: warm highland breeze, soft crackling frankincense embers in clay censers, faint clink of gold coins, and distant camel bells on stone. No voices, no talking, no music",
     sound: { src: "ambience/civilizations/kingdom-of-axum-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "09105a4548" },
   },
+  "median-kingdom": {
+    prompt: "Terrace of Ecbatana in the Median Kingdom beneath the Zagros Mountains: muffled horse hooves of Nisean cavalry on dry road, steady mountain wind, and rustling wool robes and banners. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/median-kingdom-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "1ddfc6ce2c" },
+  },
+  atropatene: {
+    prompt: "Fortified volcanic crater sanctuary of Takht-e Soleyman in Media Atropatene: crackling eternal Zoroastrian temple fire, warm mountain wind over crater lake water, and faint clink of cataphract armour. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/atropatene-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "4b0de3f29f" },
+  },
+  "greco-bactrian-kingdom": {
+    prompt: "Colonnaded terrace of Ai-Khanoum overlooking the Oxus River and Hindu Kush peaks: gentle mountain breeze through stone colonnades and poplars, faint clink of silver tetradrachms, and distant rushing river water. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/greco-bactrian-kingdom-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "f07bb305c0" },
+  },
+  "great-yuan": {
+    prompt: "Walled oasis courtyard of Dayuan in the Fergana Valley: soft horse snorts and hooves shifting on stone, gentle valley breeze rustling poplar leaves and woven Chinese silk cloth. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/great-yuan-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "0865542cbe" },
+  },
+  "janapada-of-gandhara": {
+    prompt: "Shaded veranda of early Taxila in the Janapada of Gandhāra: soft rustle of birch-bark manuscripts, gentle clink of silver bent-bar coins and brass scales, distant wooden cart wheels, and warm plateau breeze. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/janapada-of-gandhara-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "1afeca7126" },
+  },
+  anuradhapura: {
+    prompt: "Sacred stupa sanctuary of ancient Anurādhapura in Sri Lanka: warm tropical breeze rustling sacred Bodhi leaves and palms, soft fluttering prayer banners, and distant birdsong by calm reservoir water. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/anuradhapura-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "9ead485cc4" },
+  },
+  "satavahana-dynasty": {
+    prompt: "Buddhist limestone carving workshop of the Satavahana Dynasty near Amaravati: rhythmic wooden mallet and iron chisel taps on pale stone, warm Deccan breeze through palms, and faint birdsong. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/satavahana-dynasty-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "5be0de47f9" },
+  },
+  "shunga-empire": {
+    prompt: "Red-sandstone stupa courtyard of the Shunga Empire at Bharhut: gentle Indian afternoon breeze rustling leaves and temple banners, faint distant sacred fire crackling, and soft birdsong. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/shunga-empire-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "0c7ee997e0" },
+  },
+  "indo-scythians": {
+    prompt: "Sunlit Gandharan stupa plaza under the Indo-Scythians: rhythmic horse hooves of Saka cataphract cavalry on dry earth, soft metallic jingle of iron scale armour, and warm mountain breeze. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/indo-scythians-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "b8cf54d50d" },
+  },
+  "indo-greeks": {
+    prompt: "Greco-Buddhist courtyard of Taxila in the Indo-Greek Kingdom: warm breeze through Corinthian colonnades and pipal leaves, soft rustling of palm-leaf scrolls and robes, and distant birdsong. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/indo-greeks-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "bd572a86da" },
+  },
+  "indo-parthians": {
+    prompt: "Main stone avenue of Sirkap at Taxila in the Indo-Parthian Kingdom: gentle warm breeze along stone houses and stupa shrines, soft rustling robes, and faint distant footsteps and birdsong. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/indo-parthians-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "b303e65712" },
+  },
 };
 
