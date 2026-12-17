@@ -261,6 +261,8 @@
   label: Ancient Thrace in general
   image_url: /images/civilisations/thrace.webp
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/thrace-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
+  sound: { src: ambience/civilizations/thrace-v1.mp3, credit: "AI-generated sound (Gemini Omni)" }
   image_caption: "Thracian nobles inspect gold vessels at a table beside horsemen with spears, burial mounds and a fortified residence in the valley"
   members: [odrysian-kingdom, thracian-kingdom]
 

@@ -3405,6 +3405,7 @@
   image_url: /images/civilisations/odrysian-kingdom.webp
   image_caption: Seuthopolis and Kazanlak in the Thracian Odrysian Kingdom, displaying the Panagyurishte gold treasure, bronze head of Seuthes III, peltast warriors, and painted Kazanlak tholos tomb.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/odrysian-kingdom-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/odrysian-kingdom-1.webp, credit: "National Archaeological Museum Sofia / MrPanyGoff, CC BY-SA 3.0, via Wikimedia Commons", caption: "Life-size cast bronze portrait head of King Seuthes III with alabaster eyes, from his royal tomb in the Golyama Kosmatka mound (Sofia)", source: "https://commons.wikimedia.org/wiki/File:National_Archaeological_Museum_Sofia_-_Bronze_Head_from_the_Golyama_Kosmatka_Tumulus_near_Shipka.jpg" }
     - { url: /images/extra/odrysian-kingdom-2.webp, credit: "Pudelek, CC BY-SA 4.0, via Wikimedia Commons", caption: "Solid gold amphora-rhyton from the Panagyurishte gold treasure, depicting the Seven against Thebes and satyr handles, 4th–3rd century BCE (Plovdiv)", source: "https://commons.wikimedia.org/wiki/File:Panagyurishte_Treasure,_Amphora-Rhyton.jpg" }
@@ -3420,6 +3421,7 @@
   image_url: /images/civilisations/cimmerian-bosporus.webp
   image_caption: Panticapaeum on the Kerch Strait in the Bosporan Kingdom, showing Greek-Scythian gold griffin staters, jeweled diadem, Scythian gold vessel, Crimean grain ships, and Mount Mithridat acropolis.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/cimmerian-bosporus-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/cimmerian-bosporus-1.webp, credit: "Sergey Ashmarin, CC BY-SA 3.0, via Wikimedia Commons", caption: "Columns re-erected on Mount Mithridates in Kerch, on the acropolis of Panticapaeum, capital of the Bosporan Kingdom", source: "https://commons.wikimedia.org/wiki/File:The_ruins_of_Panticapaeum_(6th_century_BC)_-_Kerch,_Ukraine_-_panoramio.jpg" }
     - { url: /images/extra/cimmerian-bosporus-2.webp, credit: "Alexxx1979, CC BY-SA 3.0, via Wikimedia Commons", caption: "The Royal Kurgan near Kerch, the stone-vaulted tomb of a Bosporan king of the 4th century BCE", source: "https://commons.wikimedia.org/wiki/File:Kerch_Tsarskiy_Kurgan_IMG_2160_1725.jpg" }
@@ -3526,6 +3528,7 @@
   image_url: /images/civilisations/au-lac.webp
   image_caption: Concentric spiral earthworks and moats of Cổ Loa Citadel in northern Vietnam, Dong Son bronze casters finishing an ornate ceremonial drum.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/au-lac-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/au-lac-1.webp, credit: "Daaé, public domain, via Wikimedia Commons", caption: "The Cổ Loa bronze drum, a Đông Sơn drum found inside Cổ Loa, the citadel of King An Dương Vương (Hanoi)", source: "https://commons.wikimedia.org/wiki/File:Co_Loa_drums.JPG" }
     - { url: /images/extra/au-lac-2.webp, credit: "Julez A., CC BY-SA 4.0, via Wikimedia Commons", caption: "Bronze arrowheads or crossbow bolts found at Cổ Loa, recalling the crossbows of the Âu Lạc legends (Cổ Loa museum, Hanoi)", source: "https://commons.wikimedia.org/wiki/File:Co_Loa_Museum_Arrowheads.jpg" }
@@ -3614,6 +3617,7 @@
   image_url: /images/civilisations/kingdom-of-axum.webp
   image_caption: Royal city of Axum in the Ethiopian highlands with carved monolithic granite stelae, Ta'akha Maryam stone-and-timber palace, and ivory trade.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/kingdom-of-axum-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/kingdom-of-axum-1.webp, credit: "Ondřej Žváček, CC BY 2.5, via Wikimedia Commons", caption: "The 24-meter monolithic granite Stele of King Ezana (Obelisk of Axum), carved with multi-storey false architectural windows and doors (Northern Stelae Park, Axum)", source: "https://commons.wikimedia.org/wiki/File:Rome_Stele.jpg" }
     - { url: /images/extra/kingdom-of-axum-2.webp, credit: "Ismoon, CC BY-SA 4.0, via Wikimedia Commons", caption: "Gold coin of King Ezana of Axum bearing the Christian cross, wheat stalks, and Greek inscription, c. 340 CE (British Museum)", source: "https://commons.wikimedia.org/wiki/File:Ezana_gold_coin_with_cross._British_Museum._1921,0316.1.jpg" }

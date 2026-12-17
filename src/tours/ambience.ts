@@ -869,5 +869,25 @@ export const AMBIENCE: Record<string, Ambience> = {
     prompt: "Rugged Numidian highlands below the cliff citadel of Cirta: rhythmic hooves of bareback light cavalry galloping across dry earth, warm North African wind rushing through scrub and wool cloaks, and faint river water echoing in the rocky gorge below. No voices, no talking, no music",
     sound: { src: "ambience/civilizations/kingdom-of-numidia-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "832c41d054" },
   },
+  "odrysian-kingdom": {
+    prompt: "Royal terrace of Seuthopolis in the Odrysian Kingdom of Thrace: distant two-horse chariot wheels and hooves along the valley road, warm Balkan wind rustling cypress trees and woven cloaks, and soft metallic clinks of gold vessels. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/odrysian-kingdom-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "db2da3396e" },
+  },
+  "cimmerian-bosporus": {
+    prompt: "Limestone terrace of Panticapaeum overlooking the Kerch Strait in the Bosporan Kingdom: gentle Black Sea waves lapping against harbour quays, creaking wooden grain ships and rigging, coastal breeze, and distant seabirds. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/cimmerian-bosporus-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "ded4fa8824" },
+  },
+  thrace: {
+    prompt: "Balkan valley overlook in Ancient Thrace: cavalry horses snorting and shifting on grassy earth, leather tack creaking, steady warm wind through mountain grass, and faint clinking of goldsmith work at a wooden table. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/thrace-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "69888e5488" },
+  },
+  "au-lac": {
+    prompt: "Spiral earthen ramparts of Cổ Loa Citadel in Âu Lạc: delicate rhythmic chisel taps on a resonant Đông Sơn bronze drum, soft water lapping in lotus-filled moats, and warm Red River Delta breeze rustling palms and bamboo. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/au-lac-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "27eabe51c0" },
+  },
+  "kingdom-of-axum": {
+    prompt: "Sunlit stone market terrace in the royal city of Axum amidst Ethiopian highland mesas: warm highland breeze, soft crackling frankincense embers in clay censers, faint clink of gold coins, and distant camel bells on stone. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/kingdom-of-axum-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "09105a4548" },
+  },
 };
 
