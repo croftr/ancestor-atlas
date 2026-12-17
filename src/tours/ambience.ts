@@ -853,5 +853,9 @@ export const AMBIENCE: Record<string, Ambience> = {
     prompt: "Early Copper Age Tiszapolgár farmstead on the Great Hungarian Plain by the Tisza River: warm crackling firing pit embers, gentle river ripples, wind rustling willow leaves and meadow grass, and distant grazing cattle and sheep. No voices, no talking, no music",
     sound: { src: "ambience/cultures/tiszapolgar-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "4710399ebb" },
   },
+  scythia: {
+    prompt: "Scythian steppe encampment on the Pontic-Caspian grasslands: muffled horse hooves galloping across open turf, steady steppe wind rushing through dry golden grass, creaking leather tack and felt tents, and distant whinnying horses. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/scythia-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "648298608f" },
+  },
 };
 

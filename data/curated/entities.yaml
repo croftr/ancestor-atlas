@@ -3322,6 +3322,7 @@
   image_url: /images/civilisations/scythia.webp
   image_caption: Scythian steppe encampment and royal burial kurgan, featuring the Tovsta Mohyla gold pectoral, Kostromskaya golden stag, and mounted horse archers.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/scythia-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/scythia-1.webp, credit: "Curryfauvel, CC0, via Wikimedia Commons", caption: "Detail of the Royal Scythian golden pectoral from Tovsta Mohyla kurgan, showing nomadic pastoralists sewing a sheepskin fleece", source: "https://commons.wikimedia.org/wiki/File:Scythian_gold_pectoral_Tovsta_Mohyla_(detail_2).jpg" }
     - { url: /images/extra/scythia-2.webp, credit: "sailko, CC BY-SA 3.0, via Wikimedia Commons", caption: "The Kostromskaya Golden Stag, iconic Scythian animal-style shield plaque in hammered gold, early 6th century BCE (Hermitage)", source: "https://commons.wikimedia.org/wiki/File:Placca_cervo,_da_regione_di_krasnodar,_kostromskaja,_oro_fuso_e_cesellato,_inizio_VI_sec_ac.jpg" }
