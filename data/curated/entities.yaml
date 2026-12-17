@@ -2550,6 +2550,7 @@
   image_url: /images/civilisations/cyrenaica.webp
   image_caption: Greek colony of Cyrene on the Libyan plateau with the Temple of Apollo, theatre, and merchants weighing precious medicinal silphium on balance scales.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/cyrenaica-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/cyrenaica-1.webp, credit: "Marbens, CC BY-SA 4.0, via Wikimedia Commons", caption: "Standing columns of the Temple of Apollo in the sanctuary of Apollo at Cyrene, the colony that gave Cyrenaica its name", source: "https://commons.wikimedia.org/wiki/File:Temple_of_Apollo_Columns_and_Hillside_View_-_Cyrene_Shahat_Libya.jpg" }
     - { url: /images/extra/cyrenaica-2.webp, credit: "David Holt, CC BY-SA 2.0, via Wikimedia Commons", caption: "The Doric Temple of Zeus at Cyrene, one of the largest Greek temples in Africa, first built in the 5th century BCE", source: "https://commons.wikimedia.org/wiki/File:Temple_of_Zeus_Cyrene.jpg" }
@@ -2579,6 +2580,7 @@
   image_url: /images/civilisations/mauretania.webp
   image_caption: Caesarea in the Kingdom of Mauretania, showing King Juba II and Queen Cleopatra Selene II beside marble portrait busts, murex purple dye, and the Royal Mausoleum of Mauretania.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/mauretania-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/mauretania-1.webp, credit: "Bernard Gagnon, CC BY 4.0, via Wikimedia Commons", caption: "The Royal Mausoleum of Mauretania near Tipasa, Algeria, thought to be the tomb of Juba II and Cleopatra Selene", source: "https://commons.wikimedia.org/wiki/File:Royal_Mausoleum_of_Mauretania_01.jpg" }
     - { url: /images/extra/mauretania-2.webp, credit: "Bernard Gagnon, CC BY 4.0, via Wikimedia Commons", caption: "Marble portrait of the young King Juba II, from his capital Caesarea (Cherchell Archaeological Museum, Algeria)", source: "https://commons.wikimedia.org/wiki/File:Head_of_Juba_II_(Cherchell).jpg" }
@@ -2593,6 +2595,7 @@
   image_url: /images/civilisations/kingdom-of-numidia.webp
   image_caption: Cirta and Thugga in the Kingdom of Numidia, featuring the Medracen and Dougga royal mausolea, galloping-horse silver coins, and bareback Numidian javelin cavalry.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/kingdom-of-numidia-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/kingdom-of-numidia-1.webp, credit: "Dan Sloan, CC BY-SA 2.0, via Wikimedia Commons", caption: "The Medracen, a royal mausoleum of the Numidian kings near Batna, Algeria, built in the 3rd century BCE", source: "https://commons.wikimedia.org/wiki/File:Medracen_tomb_(Numidian)_(15685968210).jpg" }
     - { url: /images/extra/kingdom-of-numidia-2.webp, credit: "Patrick Giraud, CC BY 3.0, via Wikimedia Commons", caption: "The Libyco-Punic mausoleum of Dougga (Thugga), Tunisia, built for a Numidian prince in the 2nd century BCE", source: "https://commons.wikimedia.org/wiki/File:TUNISIA_DOUGGA_MAUSOLEE_LIBYCO_PUNIQUE_001.jpg" }

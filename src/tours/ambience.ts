@@ -857,5 +857,17 @@ export const AMBIENCE: Record<string, Ambience> = {
     prompt: "Scythian steppe encampment on the Pontic-Caspian grasslands: muffled horse hooves galloping across open turf, steady steppe wind rushing through dry golden grass, creaking leather tack and felt tents, and distant whinnying horses. No voices, no talking, no music",
     sound: { src: "ambience/civilizations/scythia-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "648298608f" },
   },
+  cyrenaica: {
+    prompt: "Sunlit limestone terrace of Greek Cyrene overlooking the Mediterranean coast: soft metallic clinking of bronze balance scales weighing silphium, warm coastal breeze rustling cypress and olive trees, gentle distant harbour waves, and a packhorse shifting on stone paving. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/cyrenaica-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "45a7854a40" },
+  },
+  mauretania: {
+    prompt: "Marble palace terrace of Caesarea in the Kingdom of Mauretania overlooking the Mediterranean bay: gentle sea waves lapping against harbour stone, soft coastal breeze rustling pine needles and linen robes, distant seabirds, and quiet terracotta harbour activity. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/mauretania-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "bb158abdbd" },
+  },
+  "kingdom-of-numidia": {
+    prompt: "Rugged Numidian highlands below the cliff citadel of Cirta: rhythmic hooves of bareback light cavalry galloping across dry earth, warm North African wind rushing through scrub and wool cloaks, and faint river water echoing in the rocky gorge below. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/kingdom-of-numidia-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "832c41d054" },
+  },
 };
 
