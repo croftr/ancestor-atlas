@@ -2573,6 +2573,9 @@
   image_url: /images/civilisations/ptolemaic-egypt.webp
   image_caption: Royal Alexandria under the Ptolemies with the Pharos lighthouse in the harbor, blending Greek colonnades and papyrus scholars with traditional Egyptian temple pylons.
   image_credit: AI-generated illustration
+  video:
+    src: video/civilizations/ptolemaic-kingdom-v1.mp4
+    credit: AI-generated video (Veo)
   extra_images:
     - { url: /images/extra/ptolemaic-kingdom-1.webp, credit: "Marie-Lan Nguyen, public domain, via Wikimedia Commons", caption: "Marble portrait bust of Ptolemy I Soter, founder of the Ptolemaic dynasty and companion general of Alexander the Great (Louvre)", source: "https://commons.wikimedia.org/wiki/File:Ptolemy_I_Soter_Louvre_Ma849.jpg" }
     - { url: /images/extra/ptolemaic-kingdom-2.webp, credit: "Olaf Tausch, CC BY 3.0, via Wikimedia Commons", caption: "Monumental relief of Queen Cleopatra VII and her son Caesarion offering to the gods on the exterior wall of Dendera Temple", source: "https://commons.wikimedia.org/wiki/File:Dendera_Tempel_14.JPG" }
@@ -2729,6 +2732,7 @@
   image_url: /images/civilisations/neo-hittite-states.webp
   image_caption: Syro-Hittite citadel of Carchemish on the Euphrates with alternating black basalt and white limestone orthostat reliefs, portal lions, and Luwian stone carvers.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/neo-hittite-states-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/neo-hittite-states-1.webp, credit: "Dosseman, CC BY-SA 4.0, via Wikimedia Commons", caption: "Basalt orthostats from the Long Wall at Carchemish: a war chariot running down an enemy, 9th century BCE (Museum of Anatolian Civilizations, Ankara)", source: "https://commons.wikimedia.org/wiki/File:Ankara_Anatolian_Civilizations_Carchemish_orthostats_Long_Wall_Chariot_scene_D_in_2011_07.jpg" }
     - { url: /images/extra/neo-hittite-states-2.webp, credit: "Klaus-Peter Simon, CC BY-SA 3.0, via Wikimedia Commons", caption: "Reliefs at the north gate of Karatepe (Azatiwataya), a hill fort of the kingdom of Adana whose bilingual Luwian-Phoenician inscription helped decipher Luwian hieroglyphs", source: "https://commons.wikimedia.org/wiki/File:KaratepeNVl6-8.jpg" }
@@ -2745,6 +2749,7 @@
   image_url: /images/civilisations/philistia.webp
   image_caption: Coastal Philistine seaport of Ashkelon with Aegean galleys, feathered-helmet Peleset warriors, stone olive-oil presses, and artisans painting bichrome pottery.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/philistia-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/philistia-1.webp, credit: "Oren Rozen, CC BY-SA 4.0, via Wikimedia Commons", caption: "Royal dedication of Ekron, naming Achish, king of the Philistine city, 7th century BCE (Israel Museum, Jerusalem)", source: "https://commons.wikimedia.org/wiki/File:JRSLM_300116_Ekron_inscription.jpg" }
     - { url: /images/extra/philistia-2.webp, credit: "Hanay, CC BY-SA 3.0, via Wikimedia Commons", caption: "Philistine bichrome pottery: jugs, a bottle and a krater painted in red and black, 12th–11th century BCE", source: "https://commons.wikimedia.org/wiki/File:Philistine_pottery.JPG" }
@@ -2779,6 +2784,7 @@
   image_url: /images/civilisations/kingdom-of-israel.webp
   image_caption: Samaria and Megiddo in the Kingdom of Israel, featuring carved Samaria ivories, a royal stele, pillared chariot stables, and a rock-cut water shaft.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/kingdom-of-israel-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/kingdom-of-israel-1.webp, credit: "Oren Rozen, CC BY-SA 4.0, via Wikimedia Commons", caption: "The Tel Dan Stele, an Aramaic victory inscription naming a king of Israel and the 'House of David', 9th century BCE (Israel Museum, Jerusalem)", source: "https://commons.wikimedia.org/wiki/File:JRSLM_300116_Tel_Dan_Stele_01.jpg" }
     - { url: /images/extra/kingdom-of-israel-2.webp, credit: "Mbzt, CC BY 3.0, via Wikimedia Commons", caption: "The Mesha Stele, on which Mesha, king of Moab, records his revolt against the kingdom of Israel, about 840 BCE (Louvre)", source: "https://commons.wikimedia.org/wiki/File:P1120873_Louvre_stèle_de_Mésha_AO5066_rwk.JPG" }
@@ -2794,6 +2800,7 @@
   image_url: /images/civilisations/kingdom-of-judah.webp
   image_caption: Iron Age Jerusalem in the Kingdom of Judah, showing the Broad Wall, scribes writing on ostraca beside royal storage jars, masons cutting Hezekiah's Tunnel, and the First Temple.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/kingdom-of-judah-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/kingdom-of-judah-1.webp, credit: "Ian Scott, CC BY-SA 2.0, via Wikimedia Commons", caption: "Hezekiah's Tunnel, cut through the bedrock of Jerusalem to bring the Gihon spring inside the walls, late 8th century BCE", source: "https://commons.wikimedia.org/wiki/File:Inside_Hezekiah's_Tunnel-A_(3782613123).jpg" }
     - { url: /images/extra/kingdom-of-judah-2.webp, credit: "Ian Scott, CC BY-SA 2.0, via Wikimedia Commons", caption: "Foundations of the Broad Wall of Jerusalem, built in the late 8th century BCE as the city grew, with later structures against it", source: "https://commons.wikimedia.org/wiki/File:Urban_structures_abutting_the_broad_wall_in_Jerusalem_(7007570939).jpg" }
@@ -2826,6 +2833,7 @@
   image_url: /images/civilisations/phrygia.webp
   image_caption: Gordion and Tumulus MM in the Kingdom of Phrygia, with geometric wooden marquetry, a siren-handled bronze cauldron, lion situla, and the Gordian Knot ox-cart.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/phrygia-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/phrygia-1.webp, credit: "Elizabeth Simpson, CC BY-SA, via Wikimedia Commons", caption: "Intricately inlaid wooden banquet screen/table crafted with geometric marquetry from Tumulus MM (King Midas Mound) at Gordion (Museum of Anatolian Civilizations, Ankara)", source: "https://commons.wikimedia.org/wiki/File:Inlaid_Table_TumMM_Gordion.jpg" }
     - { url: /images/extra/phrygia-2.webp, credit: "EvgenyGenkin, CC BY 2.5, via Wikimedia Commons", caption: "Monumental Phrygian bronze cauldron with cast winged siren handle attachments from Tumulus MM at Gordion, late 8th century BCE (Ankara)", source: "https://commons.wikimedia.org/wiki/File:UrartianCaldron03~.jpg" }
@@ -2850,6 +2858,7 @@
   image_url: /images/civilisations/kingdom-of-urartu.webp
   image_caption: Tushpa on Lake Van in the Kingdom of Urartu, showing a shield-hung tower temple, winged-bull bronze cauldron, conical helmet, and Mount Ararat.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/kingdom-of-urartu-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/kingdom-of-urartu-1.webp, credit: "Osama Shukir Muhammed Amin FRCP(Glasg), CC BY-SA 4.0, via Wikimedia Commons", caption: "Urartian cast bronze winged bull cauldron handle attachment from Toprakkale, Lake Van (British Museum)", source: "https://commons.wikimedia.org/wiki/File:Bronze_winged_bull%27s_heads_from_the_handles_of_a_large_cauldron_,8th-7th_century_BCE,_Urartian_From_Toprakkale,_east_Turkey,_British_Museum.jpg" }
     - { url: /images/extra/kingdom-of-urartu-2.webp, credit: "Wolfgang Sauber, CC BY-SA 3.0, via Wikimedia Commons", caption: "Urartian conical bronze warrior helmet decorated with engraved deities and chariots, 8th century BCE (Archäologische Staatssammlung Munich)", source: "https://commons.wikimedia.org/wiki/File:Spitzhelm_urartaisch.JPG" }
@@ -2865,6 +2874,7 @@
   image_url: /images/civilisations/sabaeans.webp
   image_caption: Marib in the Kingdom of Saba, with the Great Dam of Marib, monolithic pillars of the Temple of Bar'an, frankincense merchants, and camel caravans.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/sabaeans-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/sabaeans-1.webp, credit: "Jialiang Gao, CC BY-SA 3.0, via Wikimedia Commons", caption: "The Great Dam of Marib, monumental masonry sluice gates engineered by the Kingdom of Saba (8th c. BCE)", source: "https://commons.wikimedia.org/wiki/File:Marib_dam.jpg" }
     - { url: /images/extra/sabaeans-2.webp, credit: "Yemen-1986, CC BY-SA 3.0, via Wikimedia Commons", caption: "The monolithic limestone pillars of the Temple of Bar'an (Arsh Bilqis) near Marib, dedicated to Almaqah", source: "https://commons.wikimedia.org/wiki/File:Bar'an_temple_1986-2.jpg" }
@@ -2880,6 +2890,7 @@
   image_url: /images/civilisations/hadhramaut.webp
   image_caption: "Fortified capital of Shabwa in Hadhramaut, with merchants weighing frankincense resin, a carved limestone incense burner, bronze animal plaques, and camel caravans."
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/hadhramaut-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/hadhramaut-1.webp, credit: "BluesyPete, CC BY-SA 3.0, via Wikimedia Commons", caption: "Ruined ramparts of Shabwa, the capital of Hadhramaut and gathering point of the frankincense caravans, Yemen", source: "https://commons.wikimedia.org/wiki/File:Yémen-104.JPG" }
     - { url: /images/extra/hadhramaut-2.webp, credit: "Juozas Šalna, CC BY 2.0, via Wikimedia Commons", caption: "The walls of Sumhuram above the lagoon of Khor Rori, Oman, the frankincense port founded by the kings of Hadhramaut", source: "https://commons.wikimedia.org/wiki/File:Khor_Rori_1.jpg" }
@@ -2893,6 +2904,7 @@
   image_url: /images/civilisations/lydia.webp
   image_caption: Royal mint at Sardis along the gold-bearing Pactolus River, showing Lydian artisans striking the world's first lion-and-bull electrum and gold coins.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/lydia-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/lydia-1.webp, credit: "Classical Numismatic Group, CC BY-SA 2.5, via Wikimedia Commons", caption: "Lydian electrum third-stater (trite) of King Alyattes from Sardis (c. 620–563 BCE), showing a roaring lion head with sunburst knob—among the world's earliest coins", source: "https://commons.wikimedia.org/wiki/File:Electrum_trite,_Alyattes,_Lydia,_620-563_BC.jpg" }
     - { url: /images/extra/lydia-2.webp, credit: "Metropolitan Museum of Art, CC0, via Wikimedia Commons", caption: "Heavy gold stater of King Croesus (\"Croeseid\"), depicting confronted foreparts of a roaring lion and bull (Metropolitan Museum of Art)", source: "https://commons.wikimedia.org/wiki/File:Gold_stater._Lydia._ca._560%E2%80%93546_B.C._The_Metropolitan_Museum_of_Art.jpg" }
@@ -2949,6 +2961,7 @@
   image_url: /images/civilisations/qataban.webp
   image_caption: Timna in the South Arabian Kingdom of Qataban, featuring the market law obelisk in Musnad script, alabaster funerary portraits, and frankincense camel caravans entering the South Gate.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/qataban-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/qataban-1.webp, credit: "Marie-Lan Nguyen, public domain, via Wikimedia Commons", caption: "Alabaster votive panel with an inscription in Qatabanic, dedicated by a man entrusted with his lord's finances (Louvre)", source: "https://commons.wikimedia.org/wiki/File:Inscribed_stele_Qataban_Louvre_AO21124.jpg" }
     - { url: /images/extra/qataban-2.webp, credit: "Mary Harrsch, CC BY-SA 4.0, via Wikimedia Commons", caption: "Alabaster head of a man from Qataban, 3rd–1st century BCE (Seattle Art Museum)", source: "https://commons.wikimedia.org/wiki/File:Head_of_a_man_Qataban_(Arabia_Felix)_3rd-1st_century_BCE_Alabaster_at_the_Seattle_Art_Museum.jpg" }
@@ -2963,6 +2976,7 @@
   image_url: /images/civilisations/kingdom-of-bithynia.webp
   image_caption: Nicomedia on the Propontis in the Kingdom of Bithynia, showing King Prusias I examining silver tetradrachms beside covered ship-sheds and naval galleys beneath Mount Olympus.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/kingdom-of-bithynia-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/kingdom-of-bithynia-1.webp, credit: "ArchaiOptix, CC BY-SA 4.0, via Wikimedia Commons", caption: "Silver tetradrachm of Prusias I of Bithynia (228–182 BCE) (British Museum)", source: "https://commons.wikimedia.org/wiki/File:Bithynia_-_king_Prusias_I_-_228-182_BC_-_silver_tetradrachm_-_head_of_Prusias_I_-_Zeus_-_London_BM_1993-0629-1.jpg" }
     - { url: /images/extra/kingdom-of-bithynia-2.webp, credit: "Cleveland Museum of Art, CC0, via Wikimedia Commons", caption: "Silver tetradrachm of Nicomedes II of Bithynia (149–127 BCE) (Cleveland Museum of Art)", source: "https://commons.wikimedia.org/wiki/File:Greece,_Bithynia,_reign_of_Nicomedes_II_-_Tetradrachm-_Nicomedes_II_(obverse)_-_1917.990.a_-_Cleveland_Museum_of_Art.jpg" }
@@ -2976,6 +2990,7 @@
   image_url: /images/civilisations/kingdom-of-armenia.webp
   image_caption: Garni and the Azat River gorge in the Kingdom of Armenia, showing King Tigranes the Great in the star-and-eagle tiara, silver tetradrachms, the Ionic Temple of Garni, and Mount Ararat.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/kingdom-of-armenia-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/kingdom-of-armenia-1.webp, credit: "Public domain, via Wikimedia Commons", caption: "Silver tetradrachm of Tigranes II the Great (c. 95–55 BCE) wearing the Armenian tiara adorned with eight-pointed star and eagles, reverse showing the Tyche of Antioch", source: "https://commons.wikimedia.org/wiki/File:Tetradrachm_Tigranes_II.jpg" }
     - { url: /images/extra/kingdom-of-armenia-2.webp, credit: "Kevork Berberian, CC BY-SA 3.0, via Wikimedia Commons", caption: "The monumental Ionic Temple of Garni (1st century CE), colonnaded royal sanctuary of the Artaxiad/Arsacid kings of Armenia", source: "https://commons.wikimedia.org/wiki/File:The_Temple_of_Garni.JPG" }
@@ -2991,6 +3006,7 @@
   image_url: /images/civilisations/kingdom-of-lysimachus.webp
   image_caption: "Citadel of Lysimachia on the Hellespont: King Lysimachus and architects reviewing blueprints beside silver tetradrachms with Alexander's horned portrait and Thracian rhytons, above war galleys."
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/kingdom-of-lysimachus-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/kingdom-of-lysimachus-1.webp, credit: "ArchaiOptix, CC BY-SA 4.0, via Wikimedia Commons", caption: "Silver tetradrachm of Lysimachus with the deified Alexander wearing the ram's horn of Ammon, 305–281 BCE (British Museum)", source: "https://commons.wikimedia.org/wiki/File:Thrace_-_king_Lysimachos_-_305-281_BC_-_siver_tetradrachm_-_head_of_Alexander_III_-_Athena_Nikephoros_-_London_BM_1919-0820-1.jpg" }
   media:
@@ -3017,6 +3033,7 @@
   image_url: /images/civilisations/colchis.webp
   image_caption: Vani and the Phasis River in ancient Colchis, showing gold granulation jewelry, sheepskin gold-panning troughs along the riverbank, and hilltop stone-and-timber temple terraces.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/colchis-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/colchis-1.webp, credit: "Jonathan Cardy, CC BY-SA 3.0, via Wikimedia Commons", caption: "Gold earring with granulation and tiny birds, Colchian goldwork (Georgian National Museum, Tbilisi)", source: "https://commons.wikimedia.org/wiki/File:Colchis_earring,_gold_with_birds.jpg" }
     - { url: /images/extra/colchis-2.webp, credit: "Jonathan Cardy, CC BY-SA 3.0, via Wikimedia Commons", caption: "Pair of Colchian gold pendants with horsemen (Georgian National Museum, Tbilisi)", source: "https://commons.wikimedia.org/wiki/File:Colchis_riders_pendants_-_pair.JPG" }
@@ -3031,6 +3048,7 @@
   image_url: /images/civilisations/kingdom-of-pontus.webp
   image_caption: Amaseia and Sinope in the Kingdom of Pontus, showing cliff-cut royal tombs, a bust of Mithridates VI, Pegasus and star-and-crescent tetradrachms, and a Black Sea fleet.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/kingdom-of-pontus-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/kingdom-of-pontus-1.webp, credit: "Louvre Museum / Jastrow, public domain, via Wikimedia Commons", caption: "Marble portrait bust of King Mithridates VI Eupator Dionysos in the likeness of Alexander the Great (Louvre Museum, Paris)", source: "https://commons.wikimedia.org/wiki/File:Mithridates_VI_Louvre.jpg" }
     - { url: /images/extra/kingdom-of-pontus-2.webp, credit: "British Museum, CC BY-SA 4.0, via Wikimedia Commons", caption: "Silver tetradrachm of Mithridates VI Eupator with diademed head and wind-blown hair (British Museum)", source: "https://commons.wikimedia.org/wiki/File:Tetradrachm_of_Mithridates_VI_CM_SNG_BM_1038.jpg" }
@@ -3046,6 +3064,7 @@
   image_url: /images/civilisations/galatia.webp
   image_caption: Celtic Galatia in central Anatolia, showing tetrarch chieftains wearing twisted gold torques and horned helmets, a bronze boar-headed carnyx war trumpet, Celtic chariots, and a hilltop oppidum.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/galatia-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/galatia-1.webp, credit: "Marie-Lan Nguyen, public domain, via Wikimedia Commons", caption: "The Dying Gaul, a Roman marble copy of a bronze set up at Pergamon to celebrate Attalus I's victories over the Galatians (Capitoline Museums, Rome)", source: "https://commons.wikimedia.org/wiki/File:Dying_Gaul_Musei_Capitolini_MC747.jpg" }
     - { url: /images/extra/galatia-2.webp, credit: "Shonagon, CC0, via Wikimedia Commons", caption: "Terracotta of a war elephant trampling a Galatian warrior, from Myrina, recalling the Seleucid 'Elephant Victory' over the Galatians (Louvre)", source: "https://commons.wikimedia.org/wiki/File:Éléphant_chargeant_un_guerrier_galate_-_Musée_du_Louvre_AGER_Myrina_131_;_Myr_284.jpg" }
@@ -3061,6 +3080,7 @@
   image_url: /images/civilisations/kingdom-of-pergamon.webp
   image_caption: Acropolis of Pergamon in the Attalid Kingdom, with the Great Altar of Pergamon, steep cliffside theatre, Library scholars with parchment scrolls, and the Dying Gaul bronze statue.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/kingdom-of-pergamon-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/kingdom-of-pergamon-1.webp, credit: "QuartierLatin1968, CC BY-SA 2.0, via Wikimedia Commons", caption: "The acropolis of Pergamon seen from the middle city, seat of the Attalid kings", source: "https://commons.wikimedia.org/wiki/File:Acropolis_from_middle_city_Pergamum_466.jpg" }
     - { url: /images/extra/kingdom-of-pergamon-2.webp, credit: "Tomisti, CC BY-SA 3.0, via Wikimedia Commons", caption: "The steep Hellenistic theatre cut into the acropolis hill at Pergamon", source: "https://commons.wikimedia.org/wiki/File:Pergamon_theatre_panorama_2.jpg" }
@@ -3092,6 +3112,7 @@
   image_url: /images/civilisations/kingdom-of-cappadocia.webp
   image_caption: "Royal court of Cappadocia at Mazaka below snow-capped Mount Argaeus, featuring a Persian-Greek fire altar, rock-cut cliff tombs, Cappadocian cavalry, and silver drachms."
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/kingdom-of-cappadocia-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/kingdom-of-cappadocia-1.webp, credit: "Classical Numismatic Group, CC BY-SA 2.5, via Wikimedia Commons", caption: "Silver drachm of Ariarathes IV of Cappadocia, dated 187/186 BCE, with Athena on the reverse", source: "https://commons.wikimedia.org/wiki/File:Ariarate_IV_di_Cappadocia.jpg" }
     - { url: /images/extra/kingdom-of-cappadocia-2.webp, credit: "Johny SYSEL, CC BY-SA 3.0, via Wikimedia Commons", caption: "Silver drachm of Ariarathes V of Cappadocia, struck at Eusebeia (Kayseri) in 131–130 BCE", source: "https://commons.wikimedia.org/wiki/File:Ariarathes_V.jpg" }
@@ -3105,6 +3126,7 @@
   image_url: /images/civilisations/rhodes.webp
   image_caption: Fortified harbor of Rhodes and the Lindos Acropolis, featuring silver Helios tetradrachms, Rhodian wine amphorae, the Winged Victory statue prow, and naval triremes.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/rhodes-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/rhodes-1.webp, credit: "Saffron Blaze, CC BY-SA 3.0, via Wikimedia Commons", caption: "Relief of a Rhodian warship cut into the rock below the acropolis of Lindos, about 180 BCE", source: "https://commons.wikimedia.org/wiki/File:Lindos_Rhodian_trireme_relief.jpg" }
     - { url: /images/extra/rhodes-2.webp, credit: "ArchaiOptix, CC BY-SA 4.0, via Wikimedia Commons", caption: "Silver tetradrachm of Rhodes with the sun god Helios, patron of the island, 304–189 BCE (Münzkabinett, Berlin)", source: "https://commons.wikimedia.org/wiki/File:Rhodos_-_304-189_BC_-_silver_tetradrachm_-_head_of_Helios_-_rose_-_Berlin_MK_AM_18203977.jpg" }
@@ -3119,6 +3141,9 @@
   image_url: /images/civilisations/nabataean-kingdom.webp
   image_caption: Rock-cut sandstone facade of Petra along the Nabataean incense caravan route with camel traders, hydraulic water channels, and fine painted ceramics.
   image_credit: AI-generated illustration
+  video:
+    src: video/civilizations/nabataeans-v1.mp4
+    credit: AI-generated video (Veo)
   extra_images:
     - { url: /images/extra/nabataeans-1.webp, credit: "Richard Messenger, CC BY 2.0, via Wikimedia Commons", caption: "Al-Khazneh (The Treasury), monumental rock-cut Nabataean classical facade at Petra, Jordan", source: "https://commons.wikimedia.org/wiki/File:Al_Khazneh_Petra_edit.jpg" }
     - { url: /images/extra/nabataeans-2.webp, credit: "Argenberg, CC BY-SA 3.0, via Wikimedia Commons", caption: "Nabataean painted fine ware eggshell-thin terracotta bowls with delicate floral motifs (Petra Museum)", source: "https://commons.wikimedia.org/wiki/File:Nabataean_Pottery.JPG" }
@@ -3134,6 +3159,7 @@
   image_url: /images/civilisations/judea.webp
   image_caption: Hasmonean and Herodian Jerusalem in Judea, showing priests examining bronze prutah coins and a stone menorah plaque overlooking the monumental Second Temple on the Temple Mount.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/judea-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/judea-1.webp, credit: "Atzmonit, CC BY-SA 4.0, via Wikimedia Commons", caption: "Bronze prutah of the Hasmonean king Alexander Jannaeus (103–76 BCE), inscribed 'Jonathan the High Priest' in paleo-Hebrew", source: "https://commons.wikimedia.org/wiki/File:Alexander_Jannaeus_coin.JPG" }
     - { url: /images/extra/judea-2.webp, credit: "Bukvoed, CC BY 4.0, via Wikimedia Commons", caption: "Herodium, the fortress-palace Herod the Great built near Bethlehem and where he was buried", source: "https://commons.wikimedia.org/wiki/File:Herodium-091.jpg" }
@@ -3156,6 +3182,7 @@
   image_url: /images/civilisations/caucasian-albania.webp
   image_caption: Ancient Qabala in Caucasian Albania, showing zoomorphic ceramic vessels, silver drachms, armored Albanian cavalry, and the brick-and-cobblestone gate towers beneath the Caucasus peaks.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/caucasian-albania-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/caucasian-albania-1.webp, credit: "Interfase, CC BY-SA 4.0, via Wikimedia Commons", caption: "Clay jug with an animal-head spout from Mingachevir, Azerbaijan, 4th century BCE – 3rd century CE", source: "https://commons.wikimedia.org/wiki/File:Clay_zoomorphic_jug_from_Mingachevir_(4th_c_BC_-_3rd_c_AD).jpg" }
     - { url: /images/extra/caucasian-albania-2.webp, credit: "Interfase, CC BY-SA 4.0, via Wikimedia Commons", caption: "A jar burial with its grave goods from Mingachevir, 2nd century BCE – 2nd century CE", source: "https://commons.wikimedia.org/wiki/File:Jug_interment_of_the_2nd_century_B.C._-_2nd_century_A.D._from_Mingachevir.jpg" }
@@ -3188,6 +3215,7 @@
   image_url: /images/civilisations/kingdom-of-commagene.webp
   image_caption: Mount Nemrut sanctuary in the Kingdom of Commagene, featuring King Antiochus I beside the Herakles dexiosis stele, Lion Horoscope relief, and colossal seated god statues before the tumulus peak.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/kingdom-of-commagene-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/kingdom-of-commagene-1.webp, credit: "Dosseman, CC BY-SA 4.0, via Wikimedia Commons", caption: "Colossal enthroned statues of gods and King Antiochus I on the east terrace of his tomb-sanctuary at Nemrut Dağ, 1st century BCE", source: "https://commons.wikimedia.org/wiki/File:Nemrut_Enthroned_statues_on_east_terrace_in_2006_1474.jpg" }
     - { url: /images/extra/kingdom-of-commagene-2.webp, credit: "Klearchos Kapoutsis, CC BY 3.0, via Wikimedia Commons", caption: "Fallen stone heads of the colossal statues at Nemrut Dağ", source: "https://commons.wikimedia.org/wiki/File:Heads_Nemrut_dag_temple.jpg" }

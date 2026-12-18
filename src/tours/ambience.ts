@@ -1041,5 +1041,93 @@ export const AMBIENCE: Record<string, Ambience> = {
     prompt: "Apennine mountain sanctuary of Pietrabbondante during the Social War: brisk mountain wind billowing crimson cloaks and helmet crests, soft metallic clink of triple-disc bronze cuirasses and spears, and hillside breeze. No voices, no talking, no music",
     sound: { src: "ambience/civilizations/italian-city-states-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "a52bd14e4a" },
   },
+  "neo-hittite-states": {
+    prompt: "Syro-Hittite citadel of Carchemish overlooking the Euphrates: rhythmic wooden mallet and chisel taps on basalt orthostats, warm Anatolian-Syrian valley breeze, and distant flowing river. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/neo-hittite-states-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "39227e0c76" },
+  },
+  philistia: {
+    prompt: "Coastal Philistine seaport of Ashkelon: gentle Mediterranean waves, creaking wooden beam olive-oil press, quiet bichrome pottery workshop, and warm Levantine sea breeze. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/philistia-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "d3e20fd251" },
+  },
+  "kingdom-of-israel": {
+    prompt: "Iron Age palace terrace at Samaria and Megiddo: gentle hill breeze through olive trees, distant chariot horses shifting hooves and snorting in limestone stables, and quiet courtyard ambiance. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/kingdom-of-israel-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "376ac748f9" },
+  },
+  "kingdom-of-judah": {
+    prompt: "Iron Age Jerusalem beside the Broad Wall and Hezekiah Tunnel: rhythmic iron chisel tapping limestone, subtle reed pen scratching pottery ostraca, warm hilltop breeze, and faint birdsong. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/kingdom-of-judah-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "97eeb9f616" },
+  },
+  phrygia: {
+    prompt: "Royal citadel of Gordion overlooking the Sakarya plain: steady dry Anatolian plateau wind, faint resonant clink of bronze vessels, creaking wooden ox-cart, and distant birds. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/phrygia-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "d390775ecf" },
+  },
+  "kingdom-of-urartu": {
+    prompt: "Cliff-top citadel of Tushpa above Lake Van: brisk Armenian highland breeze, gentle lake waves far below, soft metallic clink of bronze votive shields and cauldrons, and mountain wind. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/kingdom-of-urartu-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "d69fc7fc95" },
+  },
+  sabaeans: {
+    prompt: "Oasis city of Marib in ancient Saba: warm desert breeze through palm fronds, padded frankincense camel footsteps and leather harness creaks, and gentle water flowing through stone dam sluices. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/sabaeans-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "26917a856b" },
+  },
+  hadhramaut: {
+    prompt: "Fortified capital of Shabwa in Hadhramaut: gentle crackling frankincense incense embers, soft clink of brass balance scales, distant padded camel footsteps, and warm desert breeze. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/hadhramaut-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "ec3c15d9d4" },
+  },
+  lydia: {
+    prompt: "Royal mint and gold refinery at Sardis along the Pactolus River: crisp rhythmic hammer strikes on electrum coin dies, crackling cupellation furnace fire, clinking gold coins, and gentle river water. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/lydia-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "dcfa50f575" },
+  },
+  qataban: {
+    prompt: "Caravan city of Timna before the South Gate in Qataban: dry Arabian desert wind across limestone walls, padded camel footsteps and creaking frankincense cargo packs. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/qataban-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "5071ae0a8b" },
+  },
+  "kingdom-of-bithynia": {
+    prompt: "Hellenistic harbour quay of Nicomedia on the Propontis: gentle bay waves lapping marble quays, creaking war-galley timbers and rigging, coastal sea breeze, and faint clinking silver coins. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/kingdom-of-bithynia-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "246349b77e" },
+  },
+  "kingdom-of-armenia": {
+    prompt: "Fortress of Garni above the basalt Azat gorge facing Mount Ararat: crisp Armenian highland gorge wind, faint rushing river water far below, soft clink of silver tetradrachms, and distant birds. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/kingdom-of-armenia-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "2c9af22ad8" },
+  },
+  "kingdom-of-lysimachus": {
+    prompt: "Citadel terrace of Lysimachia overlooking the Hellespont: steady sea breeze billowing cloaks, rustling parchment blueprints, distant war-galley oars and waves, and soft bronze armour clink. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/kingdom-of-lysimachus-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "bd63a3752a" },
+  },
+  colchis: {
+    prompt: "Phasis River riverbank near Vani in ancient Colchis: rushing mountain river water over wooden gold-panning sheepskin troughs and pebbles, gentle breeze through lush foothills, and faint birdsong. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/colchis-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "eda43da581" },
+  },
+  "kingdom-of-pontus": {
+    prompt: "Coastal terrace of the Kingdom of Pontus overlooking the Black Sea: steady Black Sea waves against cliffs, brisk coastal wind flapping wool cloaks, distant seabirds, and faint creaking rigging. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/kingdom-of-pontus-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "ad8dbcc45c" },
+  },
+  galatia: {
+    prompt: "Highland Anatolian plateau of Celtic Galatia: sweeping plateau wind through tall grass, chariot horses snorting and shifting harnesses, and soft metallic clink of bronze helmets and shields. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/galatia-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "9b5a7504f4" },
+  },
+  "kingdom-of-pergamon": {
+    prompt: "Marble Acropolis terrace of Pergamon overlooking the Great Altar and Caicus valley: warm Aegean hilltop breeze through colonnades and cypress trees, soft rustling parchment scrolls, and faint birdsong. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/kingdom-of-pergamon-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "77bed42466" },
+  },
+  "kingdom-of-cappadocia": {
+    prompt: "Royal terrace of Mazaka in Cappadocia below Mount Argaeus: crackling sacred altar fire, rhythmic metal hammer strikes on silver drachm coin dies, soft horse hooves on earth, and crisp highland breeze. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/kingdom-of-cappadocia-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "41dc9b714a" },
+  },
+  rhodes: {
+    prompt: "Fortified harbour of Rhodes beneath Lindos Acropolis: rhythmic Aegean waves lapping stone harbour moles, creaking naval trireme timbers and oars, distant gulls, and warm coastal breeze. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/rhodes-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "af021ede1f" },
+  },
+  judea: {
+    prompt: "Sunlit limestone courtyard overlooking the Second Temple in Jerusalem: gentle hilltop breeze, soft rustle of white linen robes, faint clink of bronze prutah coins, and distant birdsong. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/judea-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "6e50a8efe4" },
+  },
+  "caucasian-albania": {
+    prompt: "Brick-and-cobblestone gates of Qabala beneath the Greater Caucasus peaks: crisp mountain breeze through green valleys, armoured cavalry hooves on packed earth, soft scale-armour rattle, and distant birds. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/caucasian-albania-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "0240f38ea2" },
+  },
+  "kingdom-of-commagene": {
+    prompt: "Summit sanctuary of Mount Nemrut in the Taurus Mountains: sweeping high-altitude wind across crushed limestone and colossal stone statues, flapping royal wool cloak, and distant eagle cry. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/kingdom-of-commagene-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "0f868f0f72" },
+  },
 };
 
