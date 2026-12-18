@@ -2388,6 +2388,7 @@
   image_url: /images/civilisations/phoenician-colonies.webp
   image_caption: Western Mediterranean Phoenician trading colony at Gadir with the Temple of Melqart, hippoi merchant ships, silver and tin ingots, core-formed glass flasks, and alphabetic scribes.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/phoenician-colonies-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/phoenician-colonies-1.webp, credit: "Olaf Tausch, CC BY 3.0, via Wikimedia Commons", caption: "The Nora Stone from Sardinia, one of the oldest Phoenician inscriptions in the western Mediterranean, 9th–8th century BCE (National Archaeological Museum, Cagliari)", source: "https://commons.wikimedia.org/wiki/File:Stele_von_Nora_01.jpg" }
     - { url: /images/extra/phoenician-colonies-2.webp, credit: "b.roveran, CC BY 2.0, via Wikimedia Commons", caption: "The island of Motya (Mozia) off western Sicily, a Phoenician colony founded in the 8th century BCE", source: "https://commons.wikimedia.org/wiki/File:Isola_di_Mozia_vue_générale.jpg" }
@@ -2401,6 +2402,7 @@
   image_url: /images/civilisations/sacred-band-of-thebes.webp
   image_caption: "Elite hoplites of the Sacred Band of Thebes on the Cadmea acropolis in Boeotian helmets and linothorax armor, with Heracles-club shields, a Leuctra victory trophy, and a marble lion monument."
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/sacred-band-of-thebes-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/sacred-band-of-thebes-1.webp, credit: "Calistemon, CC BY-SA 4.0, via Wikimedia Commons", caption: "The Lion of Chaeronea, raised over the mass grave of the Sacred Band, who fell to the last man against Philip II in 338 BCE", source: "https://commons.wikimedia.org/wiki/File:Lion_of_Chaeronea,_September_2022_01.jpg" }
   media:
@@ -2420,6 +2422,7 @@
   image_url: /images/civilisations/antigonid-dynasty.webp
   image_caption: "Macedonian royal court at Pella: King Antigonus II Gonatas and commanders inspecting Demetrius Poliorcetes silver tetradrachms over a lion-hunt mosaic, with sarissa-bearing phalangites drilling before Mount Olympus."
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/antigonid-dynasty-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/antigonid-dynasty-1.webp, credit: "Cleveland Museum of Art, CC0, via Wikimedia Commons", caption: "Silver tetradrachm of Demetrius Poliorcetes with Nike on the prow of a warship, celebrating his naval victory at Salamis in Cyprus (Cleveland Museum of Art)", source: "https://commons.wikimedia.org/wiki/File:Greece,_reign_of_Demetrius_Poliorcetes_(\"The_Beseiger\"),_late_4th_century_B_-_Tetradrachm-_Nike_Blowing_Trumpet,_standing_on_war_galley_prow_(obverse)_-_1929.911.a_-_Cleveland_Museum_of_Art.jpg" }
     - { url: /images/extra/antigonid-dynasty-2.webp, credit: "Marie-Lan Nguyen, public domain, via Wikimedia Commons", caption: "Marble bust of Demetrius Poliorcetes, a Roman copy from Herculaneum (National Archaeological Museum, Naples)", source: "https://commons.wikimedia.org/wiki/File:Demetrios_Poliorketes_MAN_Napoli_Inv6149.jpg" }
@@ -2433,6 +2436,7 @@
   image_url: /images/civilisations/antigonid-macedonia.webp
   image_caption: Pella and Demetrias in Antigonid Macedonia, showing commanders inspecting silver shield tetradrachms and a geared astronomical mechanism, a sarissa phalanx, and Hellenistic polyremes.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/antigonid-macedonia-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/antigonid-macedonia-1.webp, credit: "Jean Housen, CC BY-SA 4.0, via Wikimedia Commons", caption: "The excavated city of Pella, royal capital of Macedon", source: "https://commons.wikimedia.org/wiki/File:20160518_297_pella.jpg" }
     - { url: /images/extra/antigonid-macedonia-2.webp, credit: "ArchaiOptix, CC BY-SA 4.0, via Wikimedia Commons", caption: "Silver tetradrachm of Antigonus II Gonatas with Athena Alkidemos, about 270 BCE (Münzkabinett, Berlin)", source: "https://commons.wikimedia.org/wiki/File:Macedonia_-_king_Antigonos_II_Gonatas_-_270_BC_-_silver_tetradrachm_-_head_of_Pan_-_Athena_-_Berlin_MK_BM.jpg" }
@@ -2448,6 +2452,7 @@
   image_url: /images/civilisations/greek-colonies.webp
   image_caption: Syracuse and Paestum in the Greek Colonies of Magna Graecia, featuring a Doric peripteral temple, hillside theatre, bronze volute krater, Syracuse decadrachms, and island harbor triremes.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/greek-colonies-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/greek-colonies-1.webp, credit: "Norbert Nagel, CC BY-SA 3.0, via Wikimedia Commons", caption: "The second Temple of Hera at Paestum (Poseidonia), a Greek colony in southern Italy, about 460 BCE", source: "https://commons.wikimedia.org/wiki/File:Hera_temple_II_-_Paestum_-_Poseidonia_-_July_13th_2013_-_04.jpg" }
     - { url: /images/extra/greek-colonies-2.webp, credit: "Berthold Werner, CC BY-SA 3.0, via Wikimedia Commons", caption: "The Temple of Concordia at Akragas (Agrigento), Sicily, about 440 BCE", source: "https://commons.wikimedia.org/wiki/File:Temple_of_Concordia,_Agrigento_BW_2012-10-07_13-09-13.jpg" }
@@ -2476,6 +2481,7 @@
   image_url: /images/civilisations/illyrian-kingdom.webp
   image_caption: Adriatic coastal fortress of Scodra with swift lembi war galleys, chieftains in Illyrian bronze helmets trading silver ingots with Greek merchants.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/illyrian-kingdom-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/illyrian-kingdom-1.webp, credit: "Pasztilla aka Attila Terbócs, CC BY-SA 4.0, via Wikimedia Commons", caption: "The rock-cut royal tombs of Selca e Poshtme, Albania, thought to be burials of Illyrian kings, 4th–3rd century BCE", source: "https://commons.wikimedia.org/wiki/File:Selca_e_Poshtme,_Albania_–_Monumental_antique_tombs_2018_02.jpg" }
     - { url: /images/extra/illyrian-kingdom-2.webp, credit: "Albinfo, public domain, via Wikimedia Commons", caption: "The theatre of Byllis in southern Albania, a Hellenistic city of the Illyrian Bylliones", source: "https://commons.wikimedia.org/wiki/File:Byllis_Theater.jpg" }
@@ -2489,6 +2495,7 @@
   image_url: /images/civilisations/molossians.webp
   image_caption: Sanctuary of Zeus at Dodona in the Molossian Kingdom, featuring the sacred prophetic oak tree ringed by bronze cauldrons, the limestone theatre of Dodona, and Mount Tomaros.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/molossians-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/molossians-1.webp, credit: "Koen, CC BY-SA 3.0, via Wikimedia Commons", caption: "The theatre at Dodona, the oracle sanctuary of Zeus in Molossian Epirus, built under Pyrrhus", source: "https://commons.wikimedia.org/wiki/File:Dodona_Theatre_1.jpg" }
     - { url: /images/extra/molossians-2.webp, credit: "Marie-Lan Nguyen, public domain, via Wikimedia Commons", caption: "Marble portrait of Pyrrhus, king of the Molossians and of Epirus (National Archaeological Museum, Naples)", source: "https://commons.wikimedia.org/wiki/File:Pyrrhus_MAN_Napoli_Inv6150_n03.jpg" }
@@ -2503,6 +2510,7 @@
   image_url: /images/civilisations/italian-city-states.webp
   image_caption: Corfinium and Pietrabbondante during the Social War, showing Samnite commanders in triple-disc bronze cuirasses, the Italic bull silver denarii, and an allied warrior oath.
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/italian-city-states-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/italian-city-states-1.webp, credit: "Classical Numismatic Group, CC BY-SA 2.5, via Wikimedia Commons", caption: "Denarius of the Italian allies in the Social War, struck at Corfinium about 90 BCE, with the head of Italia and the allies' oath", source: "https://commons.wikimedia.org/wiki/File:Social_War_AR_Syd_621.1.jpg" }
     - { url: /images/extra/italian-city-states-2.webp, credit: "Carlos Diana, public domain, via Wikimedia Commons", caption: "The Samnite theatre at the sanctuary of Pietrabbondante, the federal sanctuary of the Pentri Samnites", source: "https://commons.wikimedia.org/wiki/File:Teatro_sannitico_a_Pietrabbondante,_Italia_-_2006.jpg" }
@@ -3259,6 +3267,7 @@
   image_url: /images/civilisations/greek-dark-ages.webp
   image_caption: "Early Iron Age Greek settlement with the apsidal Heroon hall at Lefkandi, a potter painting a Protogeometric amphora, an iron swordsmith, a kithara bard, and the terracotta Lefkandi centaur."
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/greek-dark-ages-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/greek-dark-ages-1.webp, credit: "Jebulon, CC0, via Wikimedia Commons", caption: "The Lefkandi centaur, a painted clay figure buried in two graves, 10th century BCE (Archaeological Museum of Eretria)", source: "https://commons.wikimedia.org/wiki/File:Centaur_Chiron_of_Lefkandi,_Archaeological_museum_of_Eretria,_Greece.jpg" }
     - { url: /images/extra/greek-dark-ages-2.webp, credit: "Mark Landon, CC0, via Wikimedia Commons", caption: "Excavation of the 'Heroon' at Toumba, Lefkandi, a great apsidal hall built over a warrior's and a woman's burials about 950 BCE (photographed 1991)", source: "https://commons.wikimedia.org/wiki/File:Lefkandi_Heroon_from_E.jpg" }
@@ -3375,6 +3384,7 @@
   description: A major military confederation of Greek city-states in the Peloponnese, founded and led by Sparta from the 6th to 4th centuries BCE. Formed to ensure mutual security and check rival Argive power, the league formed the core of the Hellenic alliance against Persia and ultimately defeated the Athenian Empire in the Peloponnesian War.
   image_url: /images/civilisations/peloponnesian-league.webp
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/peloponnesian-league-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   image_caption: "Spartan and Peloponnesian League commanders with Lambda-blazoned hoplon shields before the marble 'Leonidas' statue, Artemis Orthia votives, and Mount Taygetus"
   extra_images:
     - { url: /images/extra/peloponnesian-league-1.webp, credit: "Mary Harrsch, CC BY-SA 4.0, via Wikimedia Commons", caption: "Marble hoplite known as 'Leonidas', from the sanctuary of Athena Chalkioikos on the acropolis of Sparta, 480–470 BCE (Archaeological Museum of Sparta)", source: "https://commons.wikimedia.org/wiki/File:Statue_of_a_hoplite_known_as_Leonidas_480-470_BCE_Sparta_Acropolis_Sanctuary_of_Athena_Chalkioikos_01.jpg" }
@@ -3438,6 +3448,7 @@
   image_url: /images/civilisations/second-athenian-league.webp
   image_caption: "Athenian statesmen and Aegean island delegates swearing alliance oaths before the Decree of Aristoteles stele with olive branches and libation offerings, overlooking the Athenian Agora and Parthenon."
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/second-athenian-league-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/second-athenian-league-1.webp, credit: "Furius, CC BY-SA 4.0, via Wikimedia Commons", caption: "Top of the decree of Aristoteles (378/377 BCE), the founding charter of the Second Athenian League (Epigraphic Museum, Athens)", source: "https://commons.wikimedia.org/wiki/File:IG_II2_43_(part_1).jpg" }
   media:
@@ -3450,6 +3461,7 @@
   image_url: /images/civilisations/thebans.webp
   image_caption: "Epaminondas and Boeotarchs outside Thebes planning battle tactics with Boeotian notched shields and staters, beside the deep oblique phalanx marching before the Cadmea citadel and Mount Cithaeron."
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/thebans-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/thebans-1.webp, credit: "Exekias, CC BY 2.0, via Wikimedia Commons", caption: "Silver stater of Thebes with the Boeotian shield and the head of Dionysos, about 405–395 BCE", source: "https://commons.wikimedia.org/wiki/File:Greek_Silver_Stater_of_Thebes_(Boeotia),_a_Stunning_Depiction_of_Dionysos.jpg" }
   media:
@@ -3462,6 +3474,7 @@
   image_url: /images/civilisations/athenian-coalition.webp
   image_caption: "Athenian generals (strategoi) and allied ambassadors at Piraeus inspecting tribute chests of silver owl tetradrachms on a marble terrace, beside bustling trireme ship-sheds and the Acropolis Parthenon."
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/athenian-coalition-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/athenian-coalition-1.webp, credit: "Ad Meskens, CC BY-SA 4.0, via Wikimedia Commons", caption: "The Lenormant relief of an Athenian trireme with its rowers, late 5th century BCE (Acropolis Museum, Athens)", source: "https://commons.wikimedia.org/wiki/File:Athens_Acropolis_museum_dedication_trireme.jpg" }
     - { url: /images/extra/athenian-coalition-2.webp, credit: "Cleveland Museum of Art, CC0, via Wikimedia Commons", caption: "Silver tetradrachm of Athens with Athena's owl, the coin that paid for the Athenian fleet, 5th century BCE (Cleveland Museum of Art)", source: "https://commons.wikimedia.org/wiki/File:Greece,_Athens,_5th_century_BC_-_Tetradrachm-_Owl_(reverse)_-_1941.296.b_-_Cleveland_Museum_of_Art.jpg" }
@@ -3504,6 +3517,7 @@
   image_url: /images/civilisations/aetolian-league.webp
   image_caption: "Federal sanctuary of Apollo at Thermos: Aetolian commanders inspecting minted league staters and dedicated Celtic shields, with javelin skirmishers (akontistai) and mountain cavalry above Lake Trichonida."
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/aetolian-league-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/aetolian-league-1.webp, credit: "ArchaiOptix, CC BY-SA 4.0, via Wikimedia Commons", caption: "Gold stater of the Aetolian League, 239–229 BCE, with Aetolia seated on a pile of Celtic and Macedonian shields (Münzkabinett, Berlin)", source: "https://commons.wikimedia.org/wiki/File:Aitolian_League_-_239-229_BC_-_gold_stater_-_head_of_Athena_-_personification_of_Aitolia_-_Berlin_MK_BM.jpg" }
     - { url: /images/extra/aetolian-league-2.webp, credit: "RoubinakiM, CC BY-SA 4.0, via Wikimedia Commons", caption: "The sanctuary of Apollo at Thermos, the meeting place and treasury of the Aetolian League", source: "https://commons.wikimedia.org/wiki/File:Θερμος_Αιτωλοακαρνανια.jpg" }
@@ -3517,6 +3531,7 @@
   image_url: /images/civilisations/achaean-league.webp
   image_caption: "Federal council of the Achaean League in the sacred grove of Zeus Homarios near Aegium, with Zeus hemidrachm coins, bronze decrees, and Hellenistic thureophoroi warriors guarding the Gulf of Corinth."
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/achaean-league-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/achaean-league-1.webp, credit: "Classical Numismatic Group, CC BY-SA 3.0, via Wikimedia Commons", caption: "Silver hemidrachm of the Achaean League, about 250 BCE, with Zeus and the league's monogram", source: "https://commons.wikimedia.org/wiki/File:Hemidrachm,_250_BC,_Achaian_League.jpg" }
     - { url: /images/extra/achaean-league-2.webp, credit: "C messier, CC BY-SA 4.0, via Wikimedia Commons", caption: "The theatre of Megalopolis, the largest in Greece, in a city that became a leading member of the Achaean League", source: "https://commons.wikimedia.org/wiki/File:Αρχαίο_θέατρο_Μεγαλόπολης_1222.jpg" }
@@ -4224,6 +4239,7 @@
   image_url: /images/civilisations/gojoseon.webp
   image_caption: "Gojoseon bronze-casting workshop and table-type dolmen sanctuary in the Taedong River valley, featuring mandolin-shaped Pipahyung daggers and twin-knobbed geometric bronze mirrors."
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/gojoseon-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/gojoseon-1.webp, credit: "Ismoon, CC BY-SA 4.0, via Wikimedia Commons", caption: "Korean-type slender bronze dagger and mirror of the late Gojoseon period (National Museum of Korea)", source: "https://commons.wikimedia.org/wiki/File:Korean-type_bronze_dagger_and_mirror.National_Museum_of_Korea.jpg" }
     - { url: /images/extra/gojoseon-2.webp, credit: "Gary Lee Todd, CC BY-SA 4.0, via Wikimedia Commons", caption: "Bronze mirror with fine geometric decoration, Gojoseon period (National Museum of Korea)", source: "https://commons.wikimedia.org/wiki/File:Bronze_mirror._Gojoseon_period._D._11.2_cm._National_Museum_of_Korea.jpg" }
@@ -4279,6 +4295,7 @@
   image_url: /images/civilisations/goguryeo.webp
   image_caption: "Goguryeo Gaemamusa iron-armored cataphract cavalryman and nobles overlooking the stepped-stone royal pyramid tomb and Wunü Mountain Fortress above the Yalu River."
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/goguryeo-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/goguryeo-1.webp, credit: "xiquinhosilva, CC BY 2.0, via Wikimedia Commons", caption: "Excavated remains at Wunü Mountain City near Huanren, Liaoning, thought to be Jolbon, the first capital of Goguryeo", source: "https://commons.wikimedia.org/wiki/File:Wunu_Mountain_City_(54438912954).jpg" }
   media:
@@ -4307,6 +4324,7 @@
   image_url: /images/civilisations/yuezhi.webp
   image_caption: "Yuezhi royal nobles in gold-embroidered caftans at an Oxus palace pavilion with Bactrian camel caravans, Tillya Tepe gold belt plaques, nephrite jade ornaments, and a Khalchayan clay portrait."
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/yuezhi-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/yuezhi-1.webp, credit: "zbig58, CC BY-SA 2.0, via Wikimedia Commons", caption: "Painted clay portrait from the palace at Khalchayan, Uzbekistan, 1st century BCE, thought to show a Yuezhi noble", source: "https://commons.wikimedia.org/wiki/File:Khalchayan_portrait,_1st_century_BCE.jpg" }
     - { url: /images/extra/yuezhi-2.webp, credit: "ALFGRN, CC BY 2.5, via Wikimedia Commons", caption: "Clay head of a prince from Khalchayan, Uzbekistan", source: "https://commons.wikimedia.org/wiki/File:Khalchayan_Prince_profile.jpg" }
@@ -4328,6 +4346,7 @@
   image_url: /images/civilisations/nanyue.webp
   image_caption: "Royal palace garden at Panyu in the Kingdom of Nanyue, featuring the red-silk-bound jade burial suit of King Zhao Mo, the golden Imperial Seal of Emperor Wen, and Pearl River trade ships."
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/nanyue-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/nanyue-1.webp, credit: "Gary Todd, CC0, via Wikimedia Commons", caption: "The silk-and-jade burial suit of Zhao Mo, second king of Nanyue, from his tomb in Guangzhou, 2nd century BCE (Museum of the Mausoleum of the Nanyue King)", source: "https://commons.wikimedia.org/wiki/File:Jade_Burial_Suit_of_Zhao_Mo,_King_of_Nanyue.jpg" }
     - { url: /images/extra/nanyue-2.webp, credit: "Shujianyang, CC BY-SA 4.0, via Wikimedia Commons", caption: "Reconstruction of the coffin of Zhao Mo, second king of Nanyue (Nanyue King Museum, Guangzhou)", source: "https://commons.wikimedia.org/wiki/File:Zhao_Mo's_coffin_reconstruction_at_Nanyue_King_Museum.jpg" }
@@ -4350,6 +4369,7 @@
   image_url: /images/civilisations/chu.webp
   image_caption: "Royal pavilion at Ying in the State of Chu overlooking Yangtze lotus waterways, featuring a phoenix-on-turtles lacquer drum stand, Guodian bamboo slips, a lacquered shield, and a bianzhong bell rack."
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/chu-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/chu-1.webp, credit: "Gary Todd, CC0, via Wikimedia Commons", caption: "Bronze tallies of Lord Qi of E with gold-inlaid inscriptions, travel permits issued by the king of Chu in 323 BCE (National Museum of China)", source: "https://commons.wikimedia.org/wiki/File:Warring_States_Bronze_Tallies_(9830808744).jpg" }
     - { url: /images/extra/chu-2.webp, credit: "Sharkman, CC BY-SA 3.0, via Wikimedia Commons", caption: "The Guodian bamboo slips from a Chu tomb, about 300 BCE, among the oldest manuscripts of Daoist and Confucian texts (Hubei Provincial Museum)", source: "https://commons.wikimedia.org/wiki/File:TaiYiShengShui1.jpg" }
@@ -4365,6 +4385,7 @@
   image_url: /images/civilisations/qi.webp
   image_caption: "Scholars debating at the Jixia Academy in Linzi, capital of Qi, with bronze knife money, a servant figurine oil lamp, Shandong silk bolts, sea-salt markets, and coastal salt pans."
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/qi-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/qi-1.webp, credit: "Gary Todd, CC0, via Wikimedia Commons", caption: "Bronze lamp of a figure holding two dishes, state of Qi, Warring States period, found in Shandong (National Museum of China)", source: "https://commons.wikimedia.org/wiki/File:Warring_States_Bronze_Lamp.jpg" }
     - { url: /images/extra/qi-2.webp, credit: "Gary Todd, CC0, via Wikimedia Commons", caption: "Bronze knife money of the state of Qi, Warring States period (Xianyang Museum)", source: "https://commons.wikimedia.org/wiki/File:Warring_States_Bronze_Knife_Coin,_Qi_State_(9910610323).jpg" }
@@ -4392,6 +4413,7 @@
   image_url: /images/civilisations/yan.webp
   image_caption: "Yan statesmen and frontier commanders on the Golden Terrace at Yan Xiadu examining Mingdao bronze knife money, taotie-embossed roof tile ends, and a ritual cauldron below the Yanshan frontier wall."
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/yan-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/yan-1.webp, credit: "Baomi, CC BY-SA 4.0, via Wikimedia Commons", caption: "Bronze knife money of the state of Yan (Capital Museum, Beijing)", source: "https://commons.wikimedia.org/wiki/File:Knife-shaped_Money_of_the_Yan_State.jpg" }
     - { url: /images/extra/yan-2.webp, credit: "BabelStone, CC BY-SA 3.0, via Wikimedia Commons", caption: "Roof tile end with an animal mask from Yan Xiadu, the lower capital of the state of Yan, Warring States period", source: "https://commons.wikimedia.org/wiki/File:Warring_states_roof_tile_end_2.jpg" }
@@ -4437,6 +4459,7 @@
   image_url: /images/civilisations/lu.webp
   image_caption: "Classical ritual masters and scholars at Qufu in the State of Lu conducting Zhou ancestral rites with a bronze Lu Gui vessel, ding tripods, jade bi discs, bamboo chronicles, and stone and bell chimes."
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/lu-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/lu-1.webp, credit: "Gary Todd, CC0, via Wikimedia Commons", caption: "Bronze gui made by an official of Lu as a dowry gift, state of Lu, Spring and Autumn period, found in Shandong", source: "https://commons.wikimedia.org/wiki/File:Spring_&_Autumn_Bronze_Gui_(9831260353).jpg" }
   media:
@@ -4476,6 +4499,7 @@
   image_url: /images/civilisations/qin.webp
   image_caption: "Qin Legalist officials and military commanders at Xianyang inspecting standardized bronze crossbows, dagger-axes (ge), bamboo tallies, and the Qin Gong Gui vessel before arrayed infantry and war chariots."
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/qin-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/qin-1.webp, credit: "Anagoria, CC BY 3.0, via Wikimedia Commons", caption: "The Qin Gong gui, a bronze food vessel cast for a duke of Qin with an inscription on his ancestors, Spring and Autumn period (National Museum of China)", source: "https://commons.wikimedia.org/wiki/File:-0770_-0403_Qin_Gong_Bronze_Gui_(food_container)_Spring_and_Autumn_Period_National_Museum_of_China_anagoria.jpg" }
     - { url: /images/extra/qin-2.webp, credit: "Gary Todd, CC0, via Wikimedia Commons", caption: "Bronze dagger-axe (ge) of the state of Qin, cast in 243 BCE under the chancellor Lü Buwei (National Museum of China)", source: "https://commons.wikimedia.org/wiki/File:Warring_States_Bronze_Ge_-_2.jpg" }
@@ -4513,6 +4537,7 @@
   image_url: /images/civilisations/wu.webp
   image_caption: "Master swordsmiths and commanders of Wu at the water-gated capital of Suzhou examining diamond-patterned bronze swords and the spear of King Fuchai beside multi-decked Yangtze warships."
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/wu-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/wu-1.webp, credit: "Gary Todd, CC0, via Wikimedia Commons", caption: "Hilt of the bronze sword of Fuchai, the last king of Wu, found in Huixian, Henan (National Museum of China)", source: "https://commons.wikimedia.org/wiki/File:Spring_&_Autumn_Bronze_Jian_(Sword)_(9831617575).jpg" }
     - { url: /images/extra/wu-2.webp, credit: "Augusthaiho, CC BY-SA 4.0, via Wikimedia Commons", caption: "Spear of King Fuchai of Wu, inscribed 'made by Fuchai, King of Wu, for his own use', found in a tomb at Jiangling (Hubei Provincial Museum)", source: "https://commons.wikimedia.org/wiki/File:吴王夫差剑05096.jpg" }
@@ -4552,6 +4577,7 @@
   image_url: /images/civilisations/yue.webp
   image_caption: "Yue retainers and master metallurgists at Kuaiji presenting the diamond-patterned bronze Sword of Goujian, a kneeling tattooed bronze figure, and proto-celadon vessels above river warships."
   image_credit: AI-generated illustration
+  video: { src: video/civilizations/yue-v1.mp4, credit: "AI-generated video (Gemini Omni)" }
   extra_images:
     - { url: /images/extra/yue-1.webp, credit: "Siyuwj, CC BY-SA 4.0, via Wikimedia Commons", caption: "The Sword of Goujian, king of Yue, still sharp and untarnished when found in a Chu tomb in 1965 (Hubei Provincial Museum)", source: "https://commons.wikimedia.org/wiki/File:Sword_of_Goujian,_Hubei_Provincial_Museum,_2015-04-06_01.jpg" }
     - { url: /images/extra/yue-2.webp, credit: "Discott, CC BY-SA 3.0, via Wikimedia Commons", caption: "Kneeling figure with tattoos from the state of Yue (Zhejiang Provincial Museum, Hangzhou)", source: "https://commons.wikimedia.org/wiki/File:Yue_statue.jpg" }

@@ -933,5 +933,113 @@ export const AMBIENCE: Record<string, Ambience> = {
     prompt: "Main stone avenue of Sirkap at Taxila in the Indo-Parthian Kingdom: gentle warm breeze along stone houses and stupa shrines, soft rustling robes, and faint distant footsteps and birdsong. No voices, no talking, no music",
     sound: { src: "ambience/civilizations/indo-parthians-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "b303e65712" },
   },
+  chu: {
+    prompt: "Lakeside royal pavilion at Ying in the State of Chu: gentle Yangtze lotus waterway ripples, warm breeze rustling weeping willows and silk sleeves, and faint wooden creaks of river barges. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/chu-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "e85506f66a" },
+  },
+  lu: {
+    prompt: "Ancestral ritual courtyard at Qufu in the State of Lu: quiet afternoon breeze through ancient cypress trees, soft rustling of silk robes and bamboo chronicles, and faint distant birdsong. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/lu-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "3a00983182" },
+  },
+  qi: {
+    prompt: "Terrace of the Jixia Academy in Linzi, State of Qi: warm Shandong coastal breeze rustling silk bolts and trees, faint metallic clink of bronze knife money, and distant sea-salt market ambiance. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/qi-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "baa7d827d1" },
+  },
+  qin: {
+    prompt: "Military inspection terrace at Xianyang in the State of Qin: brisk Wei River valley wind snapping dark military banners, faint metallic clink of bronze crossbows and lamellar armour, and distant war-chariot horses shifting. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/qin-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "84632c8f46" },
+  },
+  wu: {
+    prompt: "Canal-laced capital of Suzhou in the Kingdom of Wu: gentle waterway ripples lapping against stone quays and wooden multi-deck warships, soft oar strokes, warm charcoal embers crackling, and faint metallic ring of bronze swords. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/wu-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "f300d19b56" },
+  },
+  yan: {
+    prompt: "Golden Terrace at Yan Xiadu below the Yanshan frontier wall: crisp northern mountain wind whipping banners and fur-trimmed cloaks, soft rustle of scroll maps, and faint clink of Mingdao bronze knife money. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/yan-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "6814d4a8fb" },
+  },
+  yue: {
+    prompt: "Riverfront pavilion at Kuaiji in the Kingdom of Yue: gentle Zhejiang river water lapping wooden warships, soft misty mountain breeze rustling bamboo and pines, and quiet workshop ambiance. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/yue-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "4466a68c51" },
+  },
+  yuezhi: {
+    prompt: "Oxus palace pavilion of the Yuezhi in Central Asia: warm oasis wind, distant Bactrian camel bells and padded footsteps along the dusty Silk Road, and soft rustling of gold-embroidered caftans. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/yuezhi-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "16f36930ed" },
+  },
+  nanyue: {
+    prompt: "Royal palace lotus garden at Panyu in the Kingdom of Nanyue: warm Pearl River coastal breeze rustling palms and lotus leaves, gentle harbour waves, and faint creaking of wooden trade junks. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/nanyue-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "3747a9836d" },
+  },
+  gojoseon: {
+    prompt: "Open-air bronze foundry and dolmen ridge in Gojoseon along the Taedong River: soft crackling charcoal embers, gentle Korean valley breeze through pines and grass, and faint metallic clink of cast bronze daggers. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/gojoseon-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "20c044bd68" },
+  },
+  goguryeo: {
+    prompt: "Rocky mountain overlook in Goguryeo above the Yalu River and Wunü Mountain Fortress: brisk mountain wind through forested cliffs, armoured warhorses snorting and shifting on stone, and soft rattle of iron lamellar armour. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/goguryeo-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "89ceffd86a" },
+  },
+  baiyue: {
+    prompt: "Coastal river port of the ancient Baiyue kingdoms in southeastern China: gentle river waves lapping wooden stilt pilings and outrigger boats, warm mountain breeze through bamboo, and faint resonant tap on a bronze drum. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/baiyue-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "b674420282" },
+  },
+  "greek-dark-ages": {
+    prompt: "Early Iron Age Greek settlement at Lefkandi: rhythmic iron swordsmith hammering on anvil, crackling hearth embers, soft Mediterranean breeze through olive groves, and distant Aegean waves. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/greek-dark-ages-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "ebeece1aec" },
+  },
+  "phoenician-colonies": {
+    prompt: "Western Mediterranean Phoenician trading colony at Gadir: gentle Atlantic harbour waves lapping limestone quays, creaking wooden hippoi ship hulls and rigging, distant gulls, and soft clinking silver ingots. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/phoenician-colonies-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "bcfead297c" },
+  },
+  "peloponnesian-league": {
+    prompt: "Spartan and Peloponnesian League muster before Mount Taygetus: steady mountain wind billowing wool cloaks, soft metallic clink of bronze hoplon shields and spears, and distant marching footsteps. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/peloponnesian-league-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "6cf39ce007" },
+  },
+  "sacred-band-of-thebes": {
+    prompt: "Sacred Band of Thebes hoplites on the Cadmea acropolis: warm Boeotian breeze rustling olive leaves, subtle leather armour straps and bronze spears clinking, and faint birdsong over sunlit limestone. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/sacred-band-of-thebes-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "57439ec73f" },
+  },
+  "second-athenian-league": {
+    prompt: "Allied oath ceremony on a sunlit terrace overlooking the Athenian Agora and Acropolis: gentle pouring wine libation into bronze, soft rustle of woven cloaks, and warm Attic breeze through olive trees. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/second-athenian-league-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "7ae4ad8e49" },
+  },
+  thebans: {
+    prompt: "Boeotian commanders overlooking the deep oblique phalanx outside Thebes: rhythmic marching footsteps and horses trotting on grass, wind rippling wool cloaks and parchment maps, and distant bronze spears clinking. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/thebans-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "3b67af9e05" },
+  },
+  "athenian-coalition": {
+    prompt: "Athenian naval harbour of Piraeus beside trireme ship-sheds: turquoise harbour waves lapping stone quays, creaking trireme timbers and rigging, distant seabirds, and warm Attic sea breeze. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/athenian-coalition-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "8cd9ffd2da" },
+  },
+  "antigonid-dynasty": {
+    prompt: "Macedonian royal courtyard at Pella before Mount Olympus: light palace courtyard breeze stirring cloaks, faint clink of silver tetradrachm coins and distant sarissa pikes, and quiet birdsong. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/antigonid-dynasty-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "8a2d8a0cbd" },
+  },
+  "aetolian-league": {
+    prompt: "Federal sanctuary of Apollo at Thermos above Lake Trichonida: crisp mountain breeze over limestone slopes, soft clinking coins and bronze armour, and cavalry horses shifting hooves on gravel. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/aetolian-league-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "d71051c5ec" },
+  },
+  "achaean-league": {
+    prompt: "Sacred grove of Zeus Homarios overlooking the Gulf of Corinth: warm coastal wind rustling ancient olive leaves, soft clink of silver coins and bronze armour, and distant Mediterranean sea waves. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/achaean-league-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "2d0e4a3ef6" },
+  },
+  "antigonid-macedonia": {
+    prompt: "Hellenistic harbour terrace of Demetrias on the Gulf of Pagasae: steady coastal breeze, subtle metallic click of geared bronze instruments and silver coins, distant phalanx steps, and gentle sea waves. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/antigonid-macedonia-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "10ff6c3d35" },
+  },
+  "greek-colonies": {
+    prompt: "Sunlit Magna Graecia harbour at Syracuse: gentle Mediterranean waves lapping stone quays, warm coastal wind through cypress and pine trees, distant seabirds, and faint creaking trireme rigging. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/greek-colonies-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "3efe498181" },
+  },
+  "illyrian-kingdom": {
+    prompt: "Adriatic cliffside fortress of Scodra in the Illyrian Kingdom: deep blue waves washing rocky cliffs and stone quays, rhythmic wooden lembi oars splashing, sea breeze, and soft clinking silver ingots. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/illyrian-kingdom-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "eff05c4aa5" },
+  },
+  molossians: {
+    prompt: "Sanctuary of Zeus at Dodona beneath Mount Tomaros: mountain wind rustling the dense leaves of the sacred prophetic oak, subtle low resonance of bronze tripod cauldrons, and distant mountain birds. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/molossians-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "3612d6ab55" },
+  },
+  "italian-city-states": {
+    prompt: "Apennine mountain sanctuary of Pietrabbondante during the Social War: brisk mountain wind billowing crimson cloaks and helmet crests, soft metallic clink of triple-disc bronze cuirasses and spears, and hillside breeze. No voices, no talking, no music",
+    sound: { src: "ambience/civilizations/italian-city-states-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "a52bd14e4a" },
+  },
 };
 
