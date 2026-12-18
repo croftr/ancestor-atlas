@@ -1129,5 +1129,53 @@ export const AMBIENCE: Record<string, Ambience> = {
     prompt: "Summit sanctuary of Mount Nemrut in the Taurus Mountains: sweeping high-altitude wind across crushed limestone and colossal stone statues, flapping royal wool cloak, and distant eagle cry. No voices, no talking, no music",
     sound: { src: "ambience/civilizations/kingdom-of-commagene-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "0f868f0f72" },
   },
+  persepolis: {
+    prompt: "Ceremonial terrace of Persepolis below the Zagros mountains: warm dry Iranian plateau breeze through tall stone colonnades, soft footsteps on limestone paving, rustling woven robes, and faint distant birds. No voices, no talking, no music",
+    sound: { src: "ambience/cities/persepolis-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "7016353446" },
+  },
+  nineveh: {
+    prompt: "Neo-Assyrian palace terrace at Nineveh beside the Tigris River: gentle reed stylus pressing wet clay tablets, warm wind rustling date palms, and faint flowing river water. No voices, no talking, no music",
+    sound: { src: "ambience/cities/nineveh-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "17230d7808" },
+  },
+  hattusa: {
+    prompt: "Cyclopean Lion Gate of Hattusa in central Anatolia: brisk highland breeze, horse hooves and wooden chariot wheels rolling over stone paving, and faint metallic armour clink. No voices, no talking, no music",
+    sound: { src: "ambience/cities/hattusa-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "746e8657e5" },
+  },
+  "thebes-egypt": {
+    prompt: "Sandstone temple terrace of Karnak at Thebes along the Nile: warm Egyptian breeze through date palms, gentle Nile water lapping moored wooden barges, soft crackling incense embers, and distant ibis calls. No voices, no talking, no music",
+    sound: { src: "ambience/cities/thebes-egypt-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "e5fdb7f55d" },
+  },
+  alexandria: {
+    prompt: "Marble colonnade overlooking the Great Harbour of Alexandria and the Pharos Lighthouse: gentle Mediterranean waves, soft rustling papyrus scrolls, warm coastal breeze, and distant seabirds. No voices, no talking, no music",
+    sound: { src: "ambience/cities/alexandria-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "67b3b3f9ae" },
+  },
+  "carthage-city": {
+    prompt: "Punic sandstone terrace overlooking the circular Cothon harbour of Carthage: Mediterranean waves lapping stone quays, rhythmic wooden oars and creaking ship rigging, sea breeze, and distant gulls. No voices, no talking, no music",
+    sound: { src: "ambience/cities/carthage-city-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "6612dc33e9" },
+  },
+  meroe: {
+    prompt: "Royal sandstone terrace and iron-smelting workshops of Meroë in Nubia: crackling charcoal embers, soft metallic clink of forged iron, dry desert breeze, and distant Nile birds. No voices, no talking, no music",
+    sound: { src: "ambience/cities/meroe-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "acc0ae4ece" },
+  },
+  athens: {
+    prompt: "Sunlit marble stoa overlooking the Athenian Agora and Acropolis: gentle Mediterranean breeze through colonnades and olive leaves, soft footsteps on stone paving, faint clinking pottery and silver coins, and distant birdsong. No voices, no talking, no music",
+    sound: { src: "ambience/cities/athens-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "74c2bedc58" },
+  },
+  rome: {
+    prompt: "Basalt-paved Via Sacra through the sunlit Roman Forum below the Capitoline Hill: steady footsteps on stone paving, warm Roman breeze through marble colonnades, distant wooden cart wheels, and faint birdsong. No voices, no talking, no music",
+    sound: { src: "ambience/cities/rome-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "026b0b15c7" },
+  },
+  pataliputra: {
+    prompt: "Timber-palisaded riverfront of Mauryan Pataliputra on the Ganges: warm Indian river breeze rustling palms and silk banners, gentle lapping Ganges water, soft elephant footsteps, and distant birdsong. No voices, no talking, no music",
+    sound: { src: "ambience/cities/pataliputra-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "a60b0e874e" },
+  },
+  changan: {
+    prompt: "Broad straight boulevard of Western Han Chang-an before Weiyang Palace: warm northern Chinese breeze rustling willow leaves and silk banners, distant Bactrian camel bells and padded footsteps, and soft wooden carriage wheels. No voices, no talking, no music",
+    sound: { src: "ambience/cities/changan-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "e41b4f2747" },
+  },
+  "monte-alban": {
+    prompt: "High mountaintop Gran Plaza of Zapotec Monte Albán above the Valley of Oaxaca: sweeping high-altitude breeze across stone pyramids, soft crackling copal incense embers, rustling woven cloth, and distant mountain birds. No voices, no talking, no music",
+    sound: { src: "ambience/cities/monte-alban-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "95e521ab0e" },
+  },
 };
 
