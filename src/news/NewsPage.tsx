@@ -1,12 +1,28 @@
-import { useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { CATEGORY_STYLE, TIMELINE_ERAS } from "../config";
 import { useData, type Data } from "../map/data";
-import { navigate } from "../route";
+import { navigate, PAGE_OF, useHash } from "../route";
 import { formatYear, MAX_YEAR, MIN_YEAR, yearToPos } from "../time/scale";
-import { CategoryBadge } from "../ui/CategoryIcon";
+import { erasFor } from "../timeline/layout";
+import type { Category, Entity } from "../types";
+import { CategoryBadge, SINGULAR } from "../ui/CategoryIcon";
 import { NewsIcon } from "../ui/SideNav";
 import Totals from "../browse/Totals";
-import type { BrowseView } from "../route";
-import { matches, sectionsOf, shortDay, TOPIC_LABELS, useFeed } from "./news";
+import {
+  filterStories,
+  matchesEra,
+  navigateToNews,
+  NEWS_SORTS,
+  parseNewsHash,
+  replaceNewsHash,
+  sectionsOf,
+  shortDay,
+  SORT_LABELS,
+  TOPIC_LABELS,
+  useFeed,
+  type NewsFilters,
+  type NewsSort,
+} from "./news";
 import { TopicIcon, TopicTile } from "./TopicIcon";
 import { NEWS_TOPICS, type NewsStory, type NewsTopic } from "./types";
 import SaveButton from "../auth/SaveButton";
@@ -14,10 +30,8 @@ import NewsAlertsCard from "../auth/NewsAlertsCard";
 import { useAuthStore } from "../auth/store";
 import { useUserDataStore } from "../auth/userData";
 
-/** The browse page each entity category opens on. */
-const PAGE_OF: Record<string, BrowseView> = { species: "species", culture: "cultures", civilization: "civilizations", city: "cities", event: "events" };
-
 const ACCENT = "#f0b86e";
+const CATEGORY_ORDER: Category[] = ["event", "species", "culture", "civilization", "city"];
 
 /** Marks on the deep-time strip, on the time slider's own scale. */
 const STRIP_TICKS = [-999_999, -99_999, -9_999, -2_999, 1];
@@ -146,39 +160,165 @@ function Story({ story, data, flash }: { story: NewsStory; data: Data | null; fl
 
 /**
  * News page (#/news): recent research and finds on human evolution and the world before 1 CE, newest first, from
- * the feed `npm run news:update` publishes to the media bucket (docs/news-feed.md). Each story links to its outlet,
- * with a summary, the time it is about and the atlas entries it concerns. Only the search and topic chips stay pinned.
+ * the feed `npm run news:update` publishes to the media bucket (docs/news-feed.md). Supports URL-backed filtering
+ * by atlas entity (events, species, cultures, civilizations, cities), topic, era, outlet, research paper (DOI),
+ * sort order and multi-word search.
  */
 export default function NewsPage() {
   const feed = useFeed();
   const data = useData();
-  const [query, setQuery] = useState("");
-  const [topic, setTopic] = useState<NewsTopic | null>(null);
+  const hash = useHash();
+  const [filters, setFilters] = useState<NewsFilters>(() => parseNewsHash(window.location.hash));
   const [flash, setFlash] = useState<string | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [alertsOpen, setAlertsOpen] = useState(false);
   const pageRef = useRef<HTMLDivElement>(null);
   const signedIn = useAuthStore((s) => s.status === "signed_in");
   const alertsActive = useUserDataStore((s) => s.newsSub !== null && s.newsSub.cadence !== "off");
 
-  const entityName = (id: string) => data?.entityById.get(id)?.name ?? "";
+  // Keep filters synced when navigating via hash (e.g. from an event card, or browser Back/Forward).
+  useEffect(() => {
+    setFilters(parseNewsHash(hash));
+  }, [hash]);
+
+  const updateFilters = (patch: Partial<NewsFilters>, opts?: { push?: boolean; scrollTop?: boolean }) => {
+    setFilters((prev) => {
+      const next: NewsFilters = { ...prev, ...patch, story: undefined };
+      if (!next.q) delete next.q;
+      if (!next.topic) delete next.topic;
+      if (!next.entity) delete next.entity;
+      if (!next.era) delete next.era;
+      if (!next.outlet) delete next.outlet;
+      if (!next.paper) delete next.paper;
+      if (!next.sort || next.sort === "newest") delete next.sort;
+      if (opts?.push) navigateToNews(next);
+      else replaceNewsHash(next);
+      return next;
+    });
+    if (opts?.scrollTop) pageRef.current?.scrollTo({ top: 0 });
+  };
+
+  const clearAll = () => {
+    setFilters({});
+    navigateToNews({});
+    pageRef.current?.scrollTo({ top: 0 });
+  };
+
   const stories = feed?.stories ?? [];
+  const eras = useMemo(() => (data ? erasFor(data.entities, TIMELINE_ERAS) : []), [data]);
+  const eraByLabel = useMemo(() => new Map(eras.map((e) => [e.label, e])), [eras]);
+  const entityName = (id: string) => data?.entityById.get(id)?.name ?? "";
+  const childIdsOf = (id: string) => {
+    const ent = data?.entityById.get(id);
+    if (!ent?.group) return undefined;
+    return data?.childrenOf.get(id)?.map((c) => c.id);
+  };
+
   const shown = useMemo(
-    () => stories.filter((s) => (!topic || s.topic === topic) && matches(s, query, entityName)),
-    // entityName only reads data.
+    () =>
+      filterStories(stories, filters, {
+        entityName,
+        childIdsOf,
+        eraByLabel: (label) => eraByLabel.get(label),
+      }),
+    // entityName / childIdsOf only read data.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [stories, topic, query, data],
+    [stories, filters, data, eraByLabel],
   );
-  const sections = useMemo(() => sectionsOf(shown), [shown]);
-  const counts = useMemo(() => {
+
+  // Scroll to and highlight a specific story when arriving from a card preview link (#/news?entity=...&story=...).
+  const targetStory = filters.story;
+  useEffect(() => {
+    if (!targetStory || !shown.some((s) => s.id === targetStory)) return;
+    const id = window.setTimeout(() => {
+      document.getElementById(`news-${targetStory}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+      setFlash(targetStory);
+      window.setTimeout(() => setFlash((f) => (f === targetStory ? null : f)), 1800);
+      const { story: _drop, ...rest } = filters;
+      replaceNewsHash(rest);
+    }, 60);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [targetStory, shown.length]);
+
+  const sort: NewsSort = filters.sort ?? "newest";
+  const sections = useMemo(() => sectionsOf(shown, new Date(), sort), [shown, sort]);
+
+  // Topic counts reflect all non-topic filters so counts stay helpful when narrowed to an event or era.
+  const withoutTopic = useMemo(
+    () =>
+      filterStories(
+        stories,
+        { ...filters, topic: undefined },
+        { entityName, childIdsOf, eraByLabel: (label) => eraByLabel.get(label) },
+      ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [stories, filters, data, eraByLabel],
+  );
+  const topicCounts = useMemo(() => {
     const c = new Map<NewsTopic, number>();
-    for (const s of stories) c.set(s.topic, (c.get(s.topic) ?? 0) + 1);
+    for (const s of withoutTopic) c.set(s.topic, (c.get(s.topic) ?? 0) + 1);
     return c;
+  }, [withoutTopic]);
+
+  // Entities present in the feed, grouped by category, for the Atlas item filter dropdown.
+  const entityOptions = useMemo(() => {
+    if (!data) return [];
+    const counts = new Map<string, number>();
+    for (const s of stories) {
+      const seen = new Set<string>();
+      for (const id of s.entities) {
+        if (!seen.has(id)) {
+          seen.add(id);
+          counts.set(id, (counts.get(id) ?? 0) + 1);
+        }
+        const parentId = data.entityById.get(id)?.parent_id;
+        if (parentId && !seen.has(parentId)) {
+          seen.add(parentId);
+          counts.set(parentId, (counts.get(parentId) ?? 0) + 1);
+        }
+      }
+    }
+    if (filters.entity && !counts.has(filters.entity) && data.entityById.has(filters.entity)) {
+      counts.set(filters.entity, 0);
+    }
+    const groups: { category: Category; label: string; items: { entity: Entity; count: number }[] }[] = [];
+    for (const category of CATEGORY_ORDER) {
+      const items: { entity: Entity; count: number }[] = [];
+      for (const [id, count] of counts) {
+        const entity = data.entityById.get(id);
+        if (entity?.category === category) items.push({ entity, count });
+      }
+      if (items.length) {
+        items.sort((a, b) => a.entity.name.localeCompare(b.entity.name));
+        groups.push({ category, label: CATEGORY_STYLE[category].label, items });
+      }
+    }
+    return groups;
+  }, [stories, data, filters.entity]);
+
+  // Outlets present in the feed, with story counts.
+  const outletOptions = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const s of stories) {
+      const seen = new Set([s.source, ...(s.also ?? []).map((c) => c.source)]);
+      for (const o of seen) counts.set(o, (counts.get(o) ?? 0) + 1);
+    }
+    return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   }, [stories]);
-  // The strip shows the last 30 days of what is listed.
-  const recent = useMemo(() => {
+
+  const eraCounts = useMemo(
+    () => eras.map((era) => ({ era, count: stories.filter((s) => matchesEra(s, era)).length })),
+    [eras, stories],
+  );
+  const paperCount = useMemo(() => stories.filter((s) => Boolean(s.doi)).length, [stories]);
+
+  // The strip shows the last 30 days of what is listed (or all filtered stories when filtered to a specific item).
+  const stripStories = useMemo(() => {
+    if (filters.entity || filters.era || filters.q) return shown;
     const since = new Date(Date.now() - 30 * 86_400_000).toISOString();
     return shown.filter((s) => s.published >= since);
-  }, [shown]);
+  }, [shown, filters.entity, filters.era, filters.q]);
 
   const pick = (id: string) => {
     document.getElementById(`news-${id}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -186,7 +326,14 @@ export default function NewsPage() {
     window.setTimeout(() => setFlash((f) => (f === id ? null : f)), 1600);
   };
 
-  const outlets = new Set(stories.flatMap((s) => [s.source, ...(s.also ?? []).map((c) => c.source)]));
+  const activeEntity = filters.entity ? data?.entityById.get(filters.entity) : undefined;
+  const advancedCount =
+    (filters.entity ? 1 : 0) +
+    (filters.era ? 1 : 0) +
+    (filters.outlet ? 1 : 0) +
+    (filters.paper ? 1 : 0) +
+    (filters.sort && filters.sort !== "newest" ? 1 : 0);
+  const hasAnyFilter = Boolean(filters.q?.trim() || filters.topic || advancedCount > 0);
 
   return (
     <div ref={pageRef} className="events-page br-page nw-page" style={{ "--accent": ACCENT } as CSSProperties}>
@@ -206,7 +353,7 @@ export default function NewsPage() {
             items={[
               { label: "Stories", value: stories.length },
               { label: "This month", value: stories.filter((s) => s.published >= new Date(Date.now() - 30 * 86_400_000).toISOString()).length },
-              { label: "Outlets", value: outlets.size },
+              { label: "Outlets", value: outletOptions.length },
             ]}
           />
         )}
@@ -219,33 +366,51 @@ export default function NewsPage() {
           </svg>
           <input
             type="search"
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              pageRef.current?.scrollTo({ top: 0 });
-            }}
+            value={filters.q ?? ""}
+            onChange={(e) => updateFilters({ q: e.target.value }, { scrollTop: true })}
             onKeyDown={(e) => {
-              if (e.key === "Escape" && query) {
+              if (e.key === "Escape" && filters.q) {
                 e.stopPropagation();
-                setQuery("");
+                updateFilters({ q: "" });
               }
             }}
             placeholder="Search news"
-            aria-label="Search news by headline, summary, place or period"
+            aria-label="Search news by headline, summary, place, period or atlas item"
           />
         </div>
-        <nav className="ev-filters" aria-label="Show one topic">
-          <button className={`chip${topic === null ? " active" : ""}`} aria-pressed={topic === null} onClick={() => setTopic(null)}>
-            All <span className="ev-chip-count">{stories.length}</span>
+        <nav className="ev-filters" aria-label="Filter news">
+          <button
+            className={`chip${!filters.topic ? " active" : ""}`}
+            aria-pressed={!filters.topic}
+            onClick={() => updateFilters({ topic: undefined }, { scrollTop: true })}
+          >
+            All <span className="ev-chip-count">{withoutTopic.length}</span>
           </button>
-          {NEWS_TOPICS.filter((t) => counts.get(t)).map((t) => (
-            <button key={t} className={`chip${topic === t ? " active" : ""}`} aria-pressed={topic === t} onClick={() => setTopic(topic === t ? null : t)}>
+          {NEWS_TOPICS.filter((t) => topicCounts.get(t) || filters.topic === t).map((t) => (
+            <button
+              key={t}
+              className={`chip${filters.topic === t ? " active" : ""}`}
+              aria-pressed={filters.topic === t}
+              onClick={() => updateFilters({ topic: filters.topic === t ? undefined : t }, { scrollTop: true })}
+            >
               <span className={`nw-chip-icon topic-${t}`} aria-hidden>
                 <TopicIcon topic={t} size={13} />
               </span>
-              {TOPIC_LABELS[t]} <span className="ev-chip-count">{counts.get(t)}</span>
+              {TOPIC_LABELS[t]} <span className="ev-chip-count">{topicCounts.get(t) ?? 0}</span>
             </button>
           ))}
+          <button
+            type="button"
+            className={`chip nw-filters-toggle${filtersOpen || advancedCount > 0 ? " active" : ""}`}
+            aria-expanded={filtersOpen}
+            onClick={() => setFiltersOpen((o) => !o)}
+          >
+            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" className="nw-filter-icon">
+              <path d="M2 3.5h12M4.5 8h7M6.5 12.5h3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+            </svg>
+            Filters
+            {advancedCount > 0 && <span className="ev-chip-count">{advancedCount}</span>}
+          </button>
           {signedIn && (
             <button
               type="button"
@@ -260,6 +425,180 @@ export default function NewsPage() {
       </div>
 
       <main className="ev-main nw-main">
+        {filtersOpen && (
+          <section className="nw-filter-tray" aria-label="Advanced news filters">
+            <div className="nw-filter-grid">
+              <label className="nw-field">
+                <span className="nw-field-label">Atlas item</span>
+                <select
+                  value={filters.entity ?? ""}
+                  onChange={(e) => updateFilters({ entity: e.target.value || undefined }, { push: true, scrollTop: true })}
+                >
+                  <option value="">All events, species &amp; items</option>
+                  {entityOptions.map((g) => (
+                    <optgroup key={g.category} label={g.label}>
+                      {g.items.map(({ entity, count }) => (
+                        <option key={entity.id} value={entity.id}>
+                          {entity.name} ({count})
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
+              </label>
+
+              <label className="nw-field">
+                <span className="nw-field-label">Time period</span>
+                <select
+                  value={filters.era ?? ""}
+                  onChange={(e) => updateFilters({ era: e.target.value || undefined }, { scrollTop: true })}
+                >
+                  <option value="">All eras</option>
+                  {eraCounts
+                    .filter((e) => e.count > 0 || filters.era === e.era.label)
+                    .map(({ era, count }) => (
+                      <option key={era.label} value={era.label}>
+                        {era.label} ({count})
+                      </option>
+                    ))}
+                </select>
+              </label>
+
+              <label className="nw-field">
+                <span className="nw-field-label">Outlet</span>
+                <select
+                  value={filters.outlet ?? ""}
+                  onChange={(e) => updateFilters({ outlet: e.target.value || undefined }, { scrollTop: true })}
+                >
+                  <option value="">All outlets</option>
+                  {outletOptions.map(([name, count]) => (
+                    <option key={name} value={name}>
+                      {name} ({count})
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="nw-field">
+                <span className="nw-field-label">Sort by</span>
+                <select
+                  value={sort}
+                  onChange={(e) => updateFilters({ sort: e.target.value as NewsSort }, { scrollTop: true })}
+                >
+                  {NEWS_SORTS.map((s) => (
+                    <option key={s} value={s}>
+                      {SORT_LABELS[s]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <div className="nw-filter-foot">
+              <label className="nw-check">
+                <input
+                  type="checkbox"
+                  checked={Boolean(filters.paper)}
+                  onChange={(e) => updateFilters({ paper: e.target.checked || undefined }, { scrollTop: true })}
+                />
+                <span>With research paper (DOI)</span>
+                <span className="muted">({paperCount})</span>
+              </label>
+              {hasAnyFilter && (
+                <button type="button" className="nw-clear-link" onClick={clearAll}>
+                  Clear all filters
+                </button>
+              )}
+            </div>
+          </section>
+        )}
+
+        {hasAnyFilter && stories.length > 0 && (
+          <div className="nw-active-bar" role="region" aria-label="Active news filters">
+            <div className="nw-active-chips">
+              {filters.entity && (
+                <span className="nw-active-pill nw-active-entity">
+                  {activeEntity && <CategoryBadge category={activeEntity.category} size={16} decorative />}
+                  <span>{activeEntity ? activeEntity.name : filters.entity}</span>
+                  {activeEntity && (
+                    <button
+                      type="button"
+                      className="nw-pill-goto"
+                      onClick={() => navigate(PAGE_OF[activeEntity.category], activeEntity.id)}
+                      title={`Open ${activeEntity.name} (${SINGULAR[activeEntity.category]} page)`}
+                    >
+                      View {SINGULAR[activeEntity.category].toLowerCase()} →
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="nw-pill-x"
+                    aria-label={`Remove ${activeEntity?.name ?? filters.entity} filter`}
+                    onClick={() => updateFilters({ entity: undefined }, { push: true })}
+                  >
+                    ✕
+                  </button>
+                </span>
+              )}
+              {filters.topic && (
+                <span className="nw-active-pill">
+                  <span>{TOPIC_LABELS[filters.topic]}</span>
+                  <button type="button" className="nw-pill-x" aria-label="Remove topic filter" onClick={() => updateFilters({ topic: undefined })}>
+                    ✕
+                  </button>
+                </span>
+              )}
+              {filters.era && (
+                <span className="nw-active-pill">
+                  <span>Era: {filters.era}</span>
+                  <button type="button" className="nw-pill-x" aria-label="Remove era filter" onClick={() => updateFilters({ era: undefined })}>
+                    ✕
+                  </button>
+                </span>
+              )}
+              {filters.outlet && (
+                <span className="nw-active-pill">
+                  <span>Outlet: {filters.outlet}</span>
+                  <button type="button" className="nw-pill-x" aria-label="Remove outlet filter" onClick={() => updateFilters({ outlet: undefined })}>
+                    ✕
+                  </button>
+                </span>
+              )}
+              {filters.paper && (
+                <span className="nw-active-pill">
+                  <span>Has research paper</span>
+                  <button type="button" className="nw-pill-x" aria-label="Remove research paper filter" onClick={() => updateFilters({ paper: undefined })}>
+                    ✕
+                  </button>
+                </span>
+              )}
+              {filters.sort && filters.sort !== "newest" && (
+                <span className="nw-active-pill">
+                  <span>{SORT_LABELS[filters.sort]}</span>
+                  <button type="button" className="nw-pill-x" aria-label="Reset sort order" onClick={() => updateFilters({ sort: undefined })}>
+                    ✕
+                  </button>
+                </span>
+              )}
+              {filters.q?.trim() && (
+                <span className="nw-active-pill">
+                  <span>“{filters.q.trim()}”</span>
+                  <button type="button" className="nw-pill-x" aria-label="Clear search text" onClick={() => updateFilters({ q: "" })}>
+                    ✕
+                  </button>
+                </span>
+              )}
+            </div>
+            <div className="nw-active-meta">
+              <span className="muted">
+                Showing {shown.length} of {stories.length}
+              </span>
+              <button type="button" className="nw-clear-link" onClick={clearAll}>
+                Clear all
+              </button>
+            </div>
+          </div>
+        )}
+
         {signedIn && alertsOpen && (
           <div className="nw-alerts-tray">
             <NewsAlertsCard compact />
@@ -268,18 +607,16 @@ export default function NewsPage() {
         {feed === undefined && <p className="muted">Loading…</p>}
         {feed === null && <p className="nw-empty muted">The news could not be loaded just now.</p>}
         {feed && stories.length === 0 && <p className="nw-empty muted">No news yet. The first stories will appear here.</p>}
-        {stories.length > 0 && <DeepTimeStrip stories={recent} onPick={pick} />}
+        {stories.length > 0 && <DeepTimeStrip stories={stripStories} onPick={pick} />}
         {stories.length > 0 && shown.length === 0 && (
           <div className="cu-empty">
-            <p>No story matches.</p>
-            <button
-              className="chip"
-              onClick={() => {
-                setQuery("");
-                setTopic(null);
-              }}
-            >
-              Show all
+            <p>
+              {activeEntity
+                ? `No news stories match ${activeEntity.name} with the current filters.`
+                : "No story matches these filters."}
+            </p>
+            <button className="chip" onClick={clearAll}>
+              Show all stories
             </button>
           </div>
         )}

@@ -25,6 +25,7 @@ import TourVideo from "./TourVideo";
 import { contemporaries } from "./contemporaries";
 import DnaCultureLink from "../dna/DnaCultureLink";
 import TourStopLinks from "../tours/TourStopLinks";
+import NewsLinks from "../news/NewsLinks";
 import { citiesOf } from "../browse/browse";
 import SaveButton from "../auth/SaveButton";
 
@@ -747,6 +748,7 @@ export default function InfoPanel({ view = "globe" }: { view?: View }) {
         </CardSection>
       )}
       {!isTouring && <TourStopLinks entityId={entity.id} />}
+      {!isTouring && <NewsLinks entity={entity} />}
       <SourcesDisclosure>
         {siteRefs && feature && (
           <div className="card-ref-group">

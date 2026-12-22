@@ -18,6 +18,7 @@ import PictureViewer from "../ui/PictureViewer";
 import { contemporaries } from "../ui/contemporaries";
 import DnaCultureLink from "../dna/DnaCultureLink";
 import TourStopLinks from "../tours/TourStopLinks";
+import NewsLinks from "../news/NewsLinks";
 import TourVideo from "../ui/TourVideo";
 import { CardHead, CardIcon, CardSection, ReadMore, SourcesDisclosure } from "../ui/CardParts";
 import { SINGULAR } from "../ui/CategoryIcon";
@@ -386,6 +387,7 @@ export default function EntityDetail({
           )}
 
           <TourStopLinks entityId={entity.id} />
+          <NewsLinks entity={entity} />
 
           {sources.length > 0 && (
             <SourcesDisclosure>

@@ -1,11 +1,12 @@
 import { useEffect } from "react";
-import { useOpenItem, useView, type View } from "./route";
+import { useHash, useOpenItem, useView, type View } from "./route";
 import { useStore } from "./store";
 import { useData } from "./map/data";
 import { tourById } from "./tours/tours";
 import { dnaSiteById, useDna } from "./dna/data";
 import { formatCoords } from "./region/region";
 import { skyById } from "./sky/sky";
+import { parseNewsHash } from "./news/news";
 
 const SITE_NAME = "Ancestor Atlas";
 
@@ -55,6 +56,7 @@ export function pageTitleFor(opts: {
 /** Keep `document.title` in sync with the active page, open entity, or guided tour. */
 export function usePageTitle() {
   const view = useView();
+  const hash = useHash();
   const openId = useOpenItem();
   const data = useData();
   const tourId = useStore((s) => s.tour?.id);
@@ -66,7 +68,12 @@ export function usePageTitle() {
   const place = useStore((s) => s.place);
   const dna = useDna(!!dnaSiteId);
 
-  const openItemName = openId ? data?.entityById.get(openId)?.name : undefined;
+  const newsEntityId = view === "news" ? parseNewsHash(hash).entity : undefined;
+  const openItemName = openId
+    ? data?.entityById.get(openId)?.name
+    : newsEntityId
+      ? data?.entityById.get(newsEntityId)?.name
+      : undefined;
   const tourTitle = tourId ? tourById(tourId)?.title : undefined;
   const selectedEntityId = groupId ?? (selectedId ? hits.find((h) => h.id === selectedId)?.entity_id : undefined);
   const selectedEntityName = selectedEntityId ? data?.entityById.get(selectedEntityId)?.name : skyById(skyId)?.name;

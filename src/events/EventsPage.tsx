@@ -16,6 +16,7 @@ import { CategoryBadge } from "../ui/CategoryIcon";
 import Totals from "../browse/Totals";
 import { useSectionNav } from "../browse/useSectionNav";
 import TourStopLinks from "../tours/TourStopLinks";
+import NewsLinks from "../news/NewsLinks";
 import { videoCount } from "../youtube";
 import SaveButton from "../auth/SaveButton";
 
@@ -237,6 +238,7 @@ function EventDetail({ event, events, era }: { event: Entity; events: Entity[]; 
           )}
 
           <TourStopLinks entityId={event.id} />
+          <NewsLinks entity={event} />
 
           {places.length > 0 && (
             <CardSection title={places.length === 1 ? "Place" : "Places"} count={places.length > 1 ? places.length : undefined}>
