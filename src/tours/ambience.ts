@@ -1181,5 +1181,13 @@ export const AMBIENCE: Record<string, Ambience> = {
     prompt: "Copper Age Sredny Stog encampment overlooking the Dnieper River on the Pontic-Caspian steppe: crackling stone-ringed campfire, a tethered steppe horse snorting softly, gentle steppe breeze through tall grass, and faint river water. No voices, no talking, no music",
     sound: { src: "ambience/cultures/sredny-stog-v1.mp3", credit: "AI-generated sound (Google Veo)", prompt_hash: "63155b75a4" },
   },
+  maidanetske: {
+    prompt: "Concentric rings of two-storey timber-and-clay houses at Maidanetske on the Ukrainian forest-steppe: warm afternoon breeze through grass and thatch, gentle crackling of a pottery kiln, soft cattle lowing in the open central green, and distant birdsong",
+    sound: { src: "ambience/cities/maidanetske-v1.mp3", credit: "AI-generated sound (Google Veo)", prompt_hash: "5c1da392f7" },
+  },
+  "trypillia-mega-sites": {
+    prompt: "Egalitarian Trypillia mega-settlement on the Ukrainian forest-steppe at golden hour: warm breeze sweeping over thatched roofs and meadow grass, faint crackling hearth fires, soft cattle grazing in the open green centre, and distant birdsong",
+    sound: { src: "ambience/events/trypillia-mega-sites-v1.mp3", credit: "AI-generated sound (Google Veo)", prompt_hash: "f6888e2a4e" },
+  },
 };
 
