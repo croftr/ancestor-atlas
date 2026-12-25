@@ -1177,5 +1177,9 @@ export const AMBIENCE: Record<string, Ambience> = {
     prompt: "High mountaintop Gran Plaza of Zapotec Monte Albán above the Valley of Oaxaca: sweeping high-altitude breeze across stone pyramids, soft crackling copal incense embers, rustling woven cloth, and distant mountain birds. No voices, no talking, no music",
     sound: { src: "ambience/cities/monte-alban-v1.mp3", credit: "AI-generated sound (Gemini Omni)", prompt_hash: "95e521ab0e" },
   },
+  "sredny-stog": {
+    prompt: "Copper Age Sredny Stog encampment overlooking the Dnieper River on the Pontic-Caspian steppe: crackling stone-ringed campfire, a tethered steppe horse snorting softly, gentle steppe breeze through tall grass, and faint river water. No voices, no talking, no music",
+    sound: { src: "ambience/cultures/sredny-stog-v1.mp3", credit: "AI-generated sound (Google Veo)", prompt_hash: "63155b75a4" },
+  },
 };
 
