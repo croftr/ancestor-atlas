@@ -816,7 +816,7 @@
   image_url: /images/events/trypillia-mega-sites.webp
   image_credit: AI-generated illustration
   image_caption: "Concentric oval rings of standardized two-storey timber-and-clay houses across the Ukrainian forest-steppe, surrounding an open green centre with no palace or temple, and villagers gathered beside a communal assembly house and spiral-painted pottery"
-  video: { src: video/events/trypillia-mega-sites-v1.mp4, credit: "AI-generated video (Google Veo)" }
+  video: { src: video/events/trypillia-mega-sites-v2.mp4, credit: "AI-generated video (Google Veo)" }
   extra_images:
     - { url: /images/events/extra/trypillia-mega-sites-1.webp, credit: "Susanne Beyer (CAU Kiel), CC BY 4.0, via Wikimedia Commons", caption: "Reconstruction of the Cucuteni–Trypillia mega-site at Maidanetske around 3800 BCE", source: "https://commons.wikimedia.org/wiki/File:Maidanetske_-_Cover_Ohlrau_Dissertation_by_Susanne_Beyer.jpg" }
     - { url: /images/events/extra/trypillia-mega-sites-2.webp, credit: "K. Rassmann, R. Ohlrau, R. Hofmann, C. Mischka, N. Burdo, M. Y. Videjko and J. Müller, CC BY-SA 3.0, via Wikimedia Commons", caption: "Geomagnetic survey plan of Maidanetske, mapping concentric rings of nearly 3,000 houses around an open centre", source: "https://commons.wikimedia.org/wiki/File:Maidanetske_ground_plan.jpg" }

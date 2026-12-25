@@ -1186,8 +1186,8 @@ export const AMBIENCE: Record<string, Ambience> = {
     sound: { src: "ambience/cities/maidanetske-v1.mp3", credit: "AI-generated sound (Google Veo)", prompt_hash: "5c1da392f7" },
   },
   "trypillia-mega-sites": {
-    prompt: "Egalitarian Trypillia mega-settlement on the Ukrainian forest-steppe at golden hour: warm breeze sweeping over thatched roofs and meadow grass, faint crackling hearth fires, soft cattle grazing in the open green centre, and distant birdsong",
-    sound: { src: "ambience/events/trypillia-mega-sites-v1.mp3", credit: "AI-generated sound (Google Veo)", prompt_hash: "f6888e2a4e" },
+    prompt: "Egalitarian Trypillia mega-settlement on the Ukrainian forest-steppe at golden hour: warm breeze sweeping over thatched roofs and meadow grass, steady crackling campfire embers, and distant birdsong. No voices, no talking, no music",
+    sound: { src: "ambience/events/trypillia-mega-sites-v2.mp3", credit: "AI-generated sound (Google Veo)", prompt_hash: "19285429bd" },
   },
 };
 
