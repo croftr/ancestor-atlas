@@ -804,6 +804,30 @@
   places:
     - { label: Pločnik, lat: 43.21056, lon: 21.36472, wikidata: Q12757361 }
 
+- id: trypillia-mega-sites
+  name: Egalitarian mega-settlements of Trypillia
+  year: -3699
+  start_year: -4099
+  end_year: -3599
+  date_text: c. 4100–3600 BCE (peaking c. 3700 BCE)
+  description: "On the fertile forest-steppe of what is now central Ukraine, farmers of the Cucuteni–Trypillia culture built enormous planned settlements—among them Talianki, Maidanetske and Dobrovody—covering 250 to 340 hectares and housing 10,000 to 20,000 or more people. Larger than the earliest cities of Mesopotamia, they are usually classed as proto-cities rather than true cities: their thousands of standardized two-storey timber-and-clay houses stood in concentric oval rings around a vast empty centre, with no palaces, temples, royal tombs or signs of a ruling elite. Instead, larger communal assembly houses served individual neighbourhoods. Every few generations houses were deliberately burned and rebuilt, and by about 3600 BCE the giant settlements were abandoned for smaller villages—showing that massive, organized towns emerged well before centralized states and monarchs."
+  related: [cucuteni-trypillia, maidanetske]
+  wikipedia_url: https://en.wikipedia.org/wiki/Settlements_of_the_Cucuteni%E2%80%93Trypillia_culture
+  image_url: /images/events/trypillia-mega-sites.webp
+  image_credit: AI-generated illustration
+  image_caption: "Concentric oval rings of standardized two-storey timber-and-clay houses across the Ukrainian forest-steppe, surrounding an open green centre with no palace or temple, and villagers gathered beside a communal assembly house and spiral-painted pottery"
+  video: { src: video/events/trypillia-mega-sites-v1.mp4, credit: "AI-generated video (Google Veo)" }
+  extra_images:
+    - { url: /images/events/extra/trypillia-mega-sites-1.webp, credit: "Susanne Beyer (CAU Kiel), CC BY 4.0, via Wikimedia Commons", caption: "Reconstruction of the Cucuteni–Trypillia mega-site at Maidanetske around 3800 BCE", source: "https://commons.wikimedia.org/wiki/File:Maidanetske_-_Cover_Ohlrau_Dissertation_by_Susanne_Beyer.jpg" }
+    - { url: /images/events/extra/trypillia-mega-sites-2.webp, credit: "K. Rassmann, R. Ohlrau, R. Hofmann, C. Mischka, N. Burdo, M. Y. Videjko and J. Müller, CC BY-SA 3.0, via Wikimedia Commons", caption: "Geomagnetic survey plan of Maidanetske, mapping concentric rings of nearly 3,000 houses around an open centre", source: "https://commons.wikimedia.org/wiki/File:Maidanetske_ground_plan.jpg" }
+    - { url: /images/events/extra/trypillia-mega-sites-3.webp, credit: "Kenny Arne Lang Antonsen, CC BY-SA 4.0, via Wikimedia Commons", caption: "Reconstruction of Talianki, the largest known Trypillia mega-settlement, around 3700 BCE", source: "https://commons.wikimedia.org/wiki/File:Cucuteni_-_Trypillian_Mega_settlement_Talianki_3700_BC.jpg" }
+    - { url: /images/events/extra/trypillia-mega-sites-4.webp, credit: "Kenny Arne Lang Antonsen, CC BY 4.0, via Wikimedia Commons", caption: "Reconstruction of linked two-storey timber-and-clay houses forming the outer ring of a Cucuteni–Trypillia settlement", source: "https://commons.wikimedia.org/wiki/File:Cucuteni_houses_1.jpg" }
+  date_source: wikipedia:Settlements_of_the_Cucuteni–Trypillia_culture@1385671757
+  places:
+    - { label: Talianki, lat: 48.80833, lon: 30.54833, wikidata: Q4450732, note: "Village beside the archaeological site" }
+    - { label: Maidanetske, lat: 48.81, lon: 30.70028, wikidata: Q5265879, note: "Village beside the archaeological site" }
+    - { label: Dobrovody, lat: 48.76611, lon: 30.38972, wikidata: Q4163579, note: "Village beside the archaeological site" }
+
 - id: invention-of-the-wheel
   name: Invention of the wheel
   year: -3499

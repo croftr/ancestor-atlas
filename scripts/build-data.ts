@@ -210,6 +210,7 @@ interface CuratedCity {
   date_text: string;
   description: string;
   part_of: string;
+  subtype?: string;
   related?: string[];
   /** Region on the Cities page; worked out from the point unless set here (one of REGIONS). */
   region?: string;
@@ -249,6 +250,7 @@ for (const c of curatedCities) {
     date_text: c.date_text,
     description: c.description,
     part_of: c.part_of,
+    subtype: c.subtype,
     region,
     related_ids: [...new Set([c.part_of, ...(c.related ?? [])])],
     wikidata: c.wikidata,

@@ -468,7 +468,7 @@ export default function InfoPanel({ view = "globe" }: { view?: View }) {
           decorative
           eyebrow={
             <>
-              <span>{SINGULAR[entity.category]}</span>
+              <span>{entity.subtype ?? SINGULAR[entity.category]}</span>
               {parent && (
                 <>
                   <span className="card-eyebrow-sep" aria-hidden="true">·</span>

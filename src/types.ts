@@ -38,6 +38,7 @@ export interface Entity {
   date_text?: string; // the date as written, e.g. "c. 3.3 million years ago"
   related_ids?: string[]; // events: the species / cultures / civilizations they concern; cities: part_of, then the others they were ruled by or grew out of
   part_of?: string; // cities: the civilization or culture the city belongs to (eyebrow, Cities page)
+  subtype?: string; // optional eyebrow label overriding the category noun (e.g. "Proto-city" for Neolithic/Chalcolithic towns)
   media?: MediaItem[]; // videos and audio, hosted outside the repo (see mediaUrl in config.ts)
   /**
    * Animated version of the main picture (`image_url`), played muted once a second after the picture

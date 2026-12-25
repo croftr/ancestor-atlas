@@ -258,7 +258,7 @@ export default function EntityDetail({
             titleId="br-detail-name"
             eyebrow={
               <>
-                <span>{kicker ?? SINGULAR[entity.category]}</span>
+                <span>{kicker ?? entity.subtype ?? SINGULAR[entity.category]}</span>
                 {parent && (
                   <>
                     <span className="card-eyebrow-sep" aria-hidden="true">·</span>

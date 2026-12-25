@@ -213,6 +213,7 @@
   description: "Ancient Jericho is the mound of Tell es-Sultan, beside the spring of Ein es-Sultan in the Jordan Valley, in Palestine. Natufian hunter-gatherers began to live there all year round between 10,000 and 9000 BCE, and from about 8500 BCE it became one of the first proto-cities: round houses of sun-dried mud brick, for perhaps a few hundred or a few thousand people. Around 8300 BCE they built a stone wall and a great stone tower, the tallest building in the world until the first pyramid. Later Neolithic villagers modelled faces in plaster on the skulls of their dead. The town was destroyed, abandoned and rebuilt many times; its largest Bronze Age city, a Canaanite one with walls and towers, flourished from about 1700 to 1550 BCE. The Babylonians destroyed Jericho in 587 BCE; it was rebuilt under the Persians, and soon after the mound was left for good."
   narration: { src: narration/cities/jericho-v1.mp3, credit: "AI-generated narration (ElevenLabs)", text_hash: "990dd4d874" }
   part_of: pre-pottery-neolithic
+  subtype: Proto-city
   related: [natufian, canaanite-city-states, neo-babylonian-empire, achaemenid-empire]
   wikipedia_url: https://en.wikipedia.org/wiki/Tell_es-Sultan
   wikidata: Q2402267
@@ -238,6 +239,7 @@
   description: "Çatalhöyük, on the Konya Plain in southern Turkey, was one of the largest and best-preserved Neolithic settlements, a proto-city lived in from around 7100 to 5600 BCE. Its mud-brick houses were packed so tightly together, like a honeycomb, that there were no streets: the rooftops served instead, and people climbed down into their homes by ladders through openings in the roof, which also let out the smoke of their hearths and ovens. There were no obvious public buildings, only houses, some with painted walls. Early estimates put its people at 5,000 to 7,000; newer work suggests 600 to 800 at any one time. Genetic studies published in 2025 suggest that households passed from mother to daughter. Among its many figurines is a woman seated between two lionesses, once taken for a mother goddess, a reading most archaeologists now doubt."
   narration: { src: narration/cities/catalhoyuk-v1.mp3, credit: "AI-generated narration (ElevenLabs)", text_hash: "79a8fb7990" }
   part_of: pre-pottery-neolithic
+  subtype: Proto-city
   wikipedia_url: https://en.wikipedia.org/wiki/%C3%87atalh%C3%B6y%C3%BCk
   wikidata: Q192522
   date_source: wikipedia:Çatalhöyük@1379818880
@@ -252,6 +254,30 @@
     - { url: /images/extra/catalhoyuk-2.webp, credit: "Wolfgang Sauber, CC BY-SA 4.0, via Wikimedia Commons", caption: "A museum model of Çatalhöyük, its flat-roofed mud-brick houses packed together (Museum for Prehistory, Weimar)", source: "https://commons.wikimedia.org/wiki/File:MUFT_-_Catal_H%C3%B6y%C3%BCk_Modell.jpg" }
     - { url: /images/extra/catalhoyuk-3.webp, credit: "Firatlal, CC BY-SA 4.0, via Wikimedia Commons", caption: "The Seated Woman of Çatalhöyük, a clay figure of a woman between two big cats (Museum of Anatolian Civilizations, Ankara)", source: "https://commons.wikimedia.org/wiki/File:%C3%87atalh%C3%B6y%C3%BCk_Ana_Tanr%C4%B1%C3%A7a_Fig%C3%BCrini_soldan_g%C3%B6r%C3%BCn%C3%BCm.jpg" }
     - { url: /images/extra/catalhoyuk-4.webp, credit: "Zde, CC BY-SA 4.0, via Wikimedia Commons", caption: "A wall painting of a deer hunt from Çatalhöyük (Museum of Anatolian Civilizations, Ankara)", source: "https://commons.wikimedia.org/wiki/File:Hunting_deer,_mural,_6th_millennium_BC,_MACA,_99003.jpg" }
+
+- id: maidanetske
+  name: Maidanetske
+  start_year: -3699
+  end_year: -3599
+  date_text: c. 3700 – c. 3600 BCE
+  description: "Maidanetske, on the forest-steppe plateau of central Ukraine, was one of the giant mega-settlements of the Cucuteni–Trypillia culture—as large as the earliest cities of Mesopotamia, yet built on a very different plan. Geomagnetic surveys have mapped nearly 3,000 two-storey timber-and-clay houses laid out in concentric oval rings across some 250 hectares, home to perhaps 12,000 to 29,000 people. Rather than a palace, ziggurat or royal quarter, its vast central space was left open and the dwellings were strikingly uniform, with shared neighbourhood assembly houses instead of monuments to rulers. Like neighbouring mega-sites such as Talianki and Dobrovody, its houses were periodically burned down and rebuilt before the whole town was abandoned around 3600 BCE—a large-scale, apparently egalitarian experiment in urban living that vanished before centralized state cities took hold."
+  part_of: cucuteni-trypillia
+  subtype: Proto-city
+  wikipedia_url: https://en.wikipedia.org/wiki/Maidanetske
+  wikidata: Q5265879
+  date_source: wikipedia:Maidanetske@1391763904
+  lat: 48.81
+  lon: 30.700278
+  note: "Village beside the archaeological site"
+  image_url: /images/cities/maidanetske.webp
+  image_credit: AI-generated illustration
+  video: { src: video/cities/maidanetske-v1.mp4, credit: "AI-generated video (Google Veo)" }
+  image_caption: "Maidanetske at golden hour: concentric rings of uniform two-storey painted timber-and-clay houses around a wide green open centre with grazing cattle, villagers gathering beside a communal assembly house, and potters tending a kiln with spiral-painted jars"
+  extra_images:
+    - { url: /images/extra/maidanetske-1.webp, credit: "K. Rassmann, R. Ohlrau, R. Hofmann, C. Mischka, N. Burdo, M. Y. Videjko and J. Müller, CC BY-SA 3.0, via Wikimedia Commons", caption: "Geomagnetic survey ground plan of Maidanetske, showing concentric oval rings of houses around an open centre", source: "https://commons.wikimedia.org/wiki/File:Maidanetske_ground_plan.jpg" }
+    - { url: /images/extra/maidanetske-2.webp, credit: "René Ohlrau, CC BY-SA 3.0, via Wikimedia Commons", caption: "3D archaeological reconstruction of the Maidanetske mega-settlement", source: "https://commons.wikimedia.org/wiki/File:Maidanetske_3D_model.jpg" }
+    - { url: /images/extra/maidanetske-3.webp, credit: "Kenny Arne Lang Antonsen, CC BY-SA 4.0, via Wikimedia Commons", caption: "Aerial reconstruction of Maidanetske around 3700 BCE", source: "https://commons.wikimedia.org/wiki/File:Mega_settlement_Maidanetske_Cucuteni_-_Trypillian_culture_3700_BC.jpg" }
+    - { url: /images/extra/maidanetske-4.webp, credit: "CristianChirita, CC BY-SA 3.0, via Wikimedia Commons", caption: "Reconstructed interior of a Cucuteni–Trypillia house with painted pottery and hearth (Piatra Neamț Museum)", source: "https://commons.wikimedia.org/wiki/File:CucuteniInteriorReconstruction.JPG" }
 
 - id: persepolis
   name: Persepolis
