@@ -70,11 +70,11 @@
   members: [baden, globular-amphora, corded-ware, bell-beaker, unetice]
 
 - id: bronze-age-steppe
-  label: Bronze Age steppe herders in general
+  label: Copper and Bronze Age steppe herders in general
   image_url: /images/cultures/bronze-age-steppe.webp
   image_credit: AI-generated illustration
   image_caption: "Covered wagons and herders on the open steppe beside a burial mound, cattle, sheep and horses grazing, a family round a fire"
-  members: [yamnaya, afanasievo, sintashta, andronovo]
+  members: [sredny-stog, yamnaya, afanasievo, sintashta, andronovo]
 
 
 - id: ancient-rome

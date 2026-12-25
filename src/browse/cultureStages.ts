@@ -101,9 +101,9 @@ export const CULTURE_STAGES: CultureStage[] = [
   },
   {
     id: "bronze-age-steppe",
-    title: "Bronze Age steppe herders",
-    blurb: "Herders with wagons, horses and later chariots, from the Pontic–Caspian steppe east to the Altai.",
+    title: "Copper and Bronze Age steppe herders",
+    blurb: "Steppe herders with horses, wagons and later chariots, from the Pontic–Caspian grasslands east to the Altai.",
     picture: painting("bronze-age-steppe"),
-    members: ["yamnaya", "afanasievo", "sintashta", "andronovo"],
+    members: ["sredny-stog", "yamnaya", "afanasievo", "sintashta", "andronovo"],
   },
 ];

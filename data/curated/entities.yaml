@@ -1589,6 +1589,7 @@
   video: { src: video/cultures/yamnaya-v1.mp4, credit: "AI-generated video (Google Veo)" }
   image_caption: "Pontic-Caspian steppe nomad encampment: solid-wheel ox wagons, horseback herders, and an ochre kurgan grave ritual"
   wikidata: Q426737
+  related_ids: [dnieper-donets, sredny-stog, afanasievo, corded-ware]
   source_ids: []
   extra_images:
     - { url: /images/extra/yamnaya-1.webp, credit: "Valeriy Sayenko, CC BY-SA 4.0, via Wikimedia Commons", caption: "Yamnaya pit grave excavation showing crouched skeleton sprinkled with red ochre (Zlatopillia, Ukraine)", source: "https://commons.wikimedia.org/wiki/File:Tomb_of_Yamnaya_(Ochre_Grave)_culture_2.jpg" }
@@ -2087,13 +2088,28 @@
   image_caption: "Dnieper–Donets riverside camp overlooking granite rapids on the Dnieper: a potter impressing comb-stamped motifs onto pointed-base clay jars beside a hearth, a hunter-herder in a boar-tusk necklace inspecting a polished stone mace head beside a dugout canoe, and semi-subterranean bark huts with cattle grazing along the forest-steppe bank"
   wikipedia_url: https://en.wikipedia.org/wiki/Dnieper%E2%80%93Donets_culture
   wikidata: Q2710557
-  related_ids: [elshanka, bug-dniester, cucuteni-trypillia, yamnaya]
+  related_ids: [elshanka, bug-dniester, cucuteni-trypillia, sredny-stog, yamnaya]
   source_ids: []
   extra_images:
     - { url: /images/extra/dnieper-donets-1.webp, credit: "Mariupol Local History Museum, CC BY 4.0, via Wikimedia Commons", caption: "Carved bone bull figurine from the Mariupol Neolithic cemetery excavated by Mykola Makarenko in 1930", source: "https://commons.wikimedia.org/wiki/File:Mariupol_Bull_Figurine.jpg" }
     - { url: /images/extra/dnieper-donets-2.webp, credit: "Mykola Makarenko (1933), public domain, via Wikimedia Commons", caption: "Polished porphyry ornament from Burial 109 of the Mariupol Neolithic cemetery, published in Makarenko's 1933 monograph", source: "https://commons.wikimedia.org/wiki/File:Porphyry_decoration_Burial_109_Mariupol_Cemetery_Makarenko_1933.jpg" }
     - { url: /images/extra/dnieper-donets-3.webp, credit: "Public domain, via Wikimedia Commons", caption: "Excavated Neolithic burial block from the Mariupol collective cemetery being transported to the museum in 1930", source: "https://commons.wikimedia.org/wiki/File:Transport_of_grave_from_Mariupol_Neolithic_Cemetery_to_Museum.jpg" }
     - { url: /images/extra/dnieper-donets-4.webp, credit: "YegorGeologist, CC BY-SA 4.0, via Wikimedia Commons", caption: "Sandstone outcrops of Kamyana Mohyla in the Molochna River valley, Zaporizhzhia Oblast, Ukraine, a petroglyph sanctuary with Dnieper–Donets layers", source: "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D1%80%D0%B0%D0%B7%D0%B2%D0%B0%D0%BB%D0%BE%D0%B2_%D0%BA%D1%80%D0%B5%D0%BC%D0%BD%D0%B8%D1%81%D1%82%D1%8B%D1%85_%D0%BF%D0%B5%D1%81%D1%87%D0%B0%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2_%D0%9A%D0%B0%D0%BC%D0%B5%D0%BD%D0%BD%D0%BE%D0%B9_%D0%9C%D0%BE%D0%B3%D0%B8%D0%BB%D1%8B_%D1%81_%D1%8E%D0%B3%D0%B0.jpg" }
+# Span from English Wikipedia: Sredny_Stog_culture@1388138035 (mid-5th to mid-4th millennia BC, c. 4500–3500 BCE).
+- id: sredny-stog
+  name: Sredny Stog culture
+  category: culture
+  start_year: -4499
+  end_year: -3499
+  description: "Across the forest-steppe and grasslands between the Dnieper, Donets and Don rivers, the Copper Age Sredny Stog culture—also known as Serednii Stih after a Dnieper river islet—bridged the worlds of riverine foragers and mobile steppe pastoralists. Living in light seasonal settlements between about 4500 and 3500 BCE, its communities herded cattle, sheep and goats, hunted and managed horses at sites such as Deriivka, fired shell-tempered pointed-base and early cord-impressed pottery, and traded for Balkan and Cucuteni–Trypillia copper ornaments alongside polished stone battle-axes. Replacing earlier collective trenches with individual ochre-dusted burials—bodies laid on their backs with flexed legs in flat graves and early mounds—Sredny Stog populations blended local steppe ancestry with Caucasus–Lower Volga lineages, forming the genetic crucible from which the Yamnaya culture emerged."
+  image_url: /images/cultures/sredny-stog.webp
+  image_credit: AI-generated illustration
+  video: { src: video/cultures/sredny-stog-v1.mp4, credit: "AI-generated video (Google Veo)" }
+  image_caption: "Copper Age Sredny Stog encampment overlooking the Dnieper River: a potter impressing cord patterns onto pointed-base clay jars beside a stone-ringed hearth, a bearded herder holding a stone battle-axe beside a tethered steppe horse and antler gear, and thatched seasonal huts with grazing herds across the sunlit steppe"
+  wikipedia_url: https://en.wikipedia.org/wiki/Sredny_Stog_culture
+  wikidata: Q604100
+  related_ids: [dnieper-donets, cucuteni-trypillia, yamnaya]
+  source_ids: []
 # Span from English Wikipedia: Gumelnița–Kodžadermen-Karanovo_VI_complex@1360731703 (c. 4500–4000 BC) and Varna_Necropolis@1359109704 (4600–4200 BC).
 - id: gumelnita
   name: Gumelnița–Karanovo VI culture
