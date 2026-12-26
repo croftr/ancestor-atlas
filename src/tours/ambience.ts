@@ -1189,5 +1189,9 @@ export const AMBIENCE: Record<string, Ambience> = {
     prompt: "Egalitarian Trypillia mega-settlement on the Ukrainian forest-steppe at golden hour: warm breeze sweeping over thatched roofs and meadow grass, steady crackling campfire embers, and distant birdsong. No voices, no talking, no music",
     sound: { src: "ambience/events/trypillia-mega-sites-v2.mp3", credit: "AI-generated sound (Google Veo)", prompt_hash: "19285429bd" },
   },
+  maikop: {
+    prompt: "Early Bronze Age Maikop settlement in the North Caucasus foothills: steady rhythmic metallic hammer taps on bronze, glowing charcoal smelting furnace crackling softly, gentle mountain breeze, and sheep bleating in the distance. No voices, no talking, no music",
+    sound: { src: "ambience/cultures/maikop-v1.mp3", credit: "AI-generated sound (Google Veo)", prompt_hash: "4557f3551e" },
+  },
 };
 

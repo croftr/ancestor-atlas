@@ -1589,7 +1589,7 @@
   video: { src: video/cultures/yamnaya-v1.mp4, credit: "AI-generated video (Google Veo)" }
   image_caption: "Pontic-Caspian steppe nomad encampment: solid-wheel ox wagons, horseback herders, and an ochre kurgan grave ritual"
   wikidata: Q426737
-  related_ids: [dnieper-donets, sredny-stog, afanasievo, corded-ware]
+  related_ids: [dnieper-donets, sredny-stog, maikop, afanasievo, corded-ware]
   source_ids: []
   extra_images:
     - { url: /images/extra/yamnaya-1.webp, credit: "Valeriy Sayenko, CC BY-SA 4.0, via Wikimedia Commons", caption: "Yamnaya pit grave excavation showing crouched skeleton sprinkled with red ochre (Zlatopillia, Ukraine)", source: "https://commons.wikimedia.org/wiki/File:Tomb_of_Yamnaya_(Ochre_Grave)_culture_2.jpg" }
@@ -2108,7 +2108,22 @@
   image_caption: "Copper Age Sredny Stog encampment overlooking the Dnieper River: a potter impressing cord patterns onto pointed-base clay jars beside a stone-ringed hearth, a bearded herder holding a stone battle-axe beside a tethered steppe horse and antler gear, and thatched seasonal huts with grazing herds across the sunlit steppe"
   wikipedia_url: https://en.wikipedia.org/wiki/Sredny_Stog_culture
   wikidata: Q604100
-  related_ids: [dnieper-donets, cucuteni-trypillia, yamnaya]
+  related_ids: [dnieper-donets, cucuteni-trypillia, maikop, yamnaya]
+  source_ids: []
+# Span from English Wikipedia: Maykop_culture@1389219224 (c. 3700–3000 BC).
+- id: maikop
+  name: Maikop culture
+  category: culture
+  start_year: -3699
+  end_year: -2999
+  description: "Along the fertile northern foothills of the Caucasus, from the Taman Peninsula and the Kuban River valley to Kabardino-Balkaria, the Early Bronze Age Maikop culture flourished between about 3700 and 3000 BCE as a dazzling bridge between Mesopotamia and the Pontic–Caspian steppe. Named after the monumental royal kurgan excavated at Maikop in 1897, its elite tombs held solid gold and silver bull figurines, engraved silver vessels, carnelian and Afghan lapis lazuli beads, wheel-thrown pottery, and some of the earliest arsenical bronze daggers, axes and swords known—culminating in the megalithic stone tombs of its late Novosvobodnaya phase. Ancient DNA links Maikop populations to southern Caucasus and Anatolian–Iranian Chalcolithic farmers who interacted closely with neighbouring steppe herders, transmitting advanced metallurgy, prestige kurgan architecture and early wheeled vehicles to the edge of the Eurasian grasslands."
+  image_url: /images/cultures/maikop.webp
+  image_credit: AI-generated illustration
+  video: { src: video/cultures/maikop-v1.mp4, credit: "AI-generated video (Google Veo)" }
+  image_caption: "Early Bronze Age Maikop settlement in the North Caucasus foothills: a bronzesmith hammering a shaft-hole axe beside a glowing clay furnace, a chieftain in carnelian and lapis lazuli beads inspecting a gold bull figurine and engraved silver vessel beside burnished red pottery, and a stone-ringed royal kurgan with a solid-wheel ox wagon below the snow-dusted Caucasus peaks"
+  wikipedia_url: https://en.wikipedia.org/wiki/Maykop_culture
+  wikidata: Q1257373
+  related_ids: [sredny-stog, yamnaya, sumerian-city-states]
   source_ids: []
 # Span from English Wikipedia: Gumelnița–Kodžadermen-Karanovo_VI_complex@1360731703 (c. 4500–4000 BC) and Varna_Necropolis@1359109704 (4600–4200 BC).
 - id: gumelnita
